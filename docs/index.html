@@ -727,6 +727,7 @@
   #insider .dek { color: var(--muted); margin: 0 0 12px; }
   #view-archive .arch-h { font-size: 16px; margin: 24px 0 8px; }
 </style>
+<link rel="stylesheet" href="review.css">
 </head>
 <body>
 <div class="topbar" id="topbar"><header>
@@ -743,10 +744,11 @@
 
   <!-- Per-sport views (shown when a single sport is selected) -->
   <div class="pagetabs hidden" id="pagetabs" role="tablist" aria-label="Report">
-    <button type="button" role="tab" data-t="sum">Summary</button><button type="button" role="tab" data-t="det">Details</button><button type="button" role="tab" data-t="road">Roadmap</button>
+    <button type="button" role="tab" data-t="sum">Summary</button><button type="button" role="tab" data-t="det">Details</button><button type="button" role="tab" data-t="road">Roadmap</button><button type="button" role="tab" data-t="rev" id="pt-rev" class="hidden">Review</button>
   </div>
   <section id="sum" aria-label="Summary"></section>
   <section id="road" aria-label="Roadmap"></section>
+  <section id="rev" aria-label="Template review"></section>
   <section id="audience-top" class="hidden"></section>
   <section class="lead timing-lead hidden" id="lead"></section>
   <button type="button" class="dsec-h" data-g="work" aria-expanded="false"><span class="dsec-t">Is it working? Shipped changes and step tickets</span><span class="dsec-s" id="dsec-work"></span></button>
@@ -931,7 +933,7 @@ function setMode(isAll) {
   document.getElementById("view-all").classList.toggle("hidden", !isAll);
   document.getElementById("kpis").classList.toggle("hidden", isAll);
   document.getElementById("trend").classList.toggle("hidden", isAll);
-  if (isAll) { document.body.classList.remove("sp-sum", "sp-det", "sp-road"); document.getElementById("pagetabs").classList.add("hidden"); document.getElementById("desk").classList.add("hidden"); document.getElementById("credits").classList.add("hidden"); document.getElementById("edits").classList.add("hidden"); document.getElementById("day").classList.add("hidden"); }
+  if (isAll) { document.body.classList.remove("sp-sum", "sp-det", "sp-road", "sp-rev"); document.getElementById("pagetabs").classList.add("hidden"); document.getElementById("desk").classList.add("hidden"); document.getElementById("credits").classList.add("hidden"); document.getElementById("edits").classList.add("hidden"); document.getElementById("day").classList.add("hidden"); }
   document.getElementById("tabs-wrap").classList.toggle("hidden", isAll);
   applyTopMode();
   if (isAll) {
@@ -3834,10 +3836,16 @@ function applySpeedTab() {
   if (!state.speedTab) { try { state.speedTab = localStorage.getItem("pst-tab") || "sum"; } catch (e) { state.speedTab = "sum"; } }
   const on = state.sport !== ALL && !!(state.desk && state.desk.summary) && !document.body.classList.contains("page-audience");
   tabs.classList.toggle("hidden", !on);
-  const tab = ["sum", "det", "road"].includes(state.speedTab) ? state.speedTab : "sum";
+  // Review: private (template review with KOB), NFL only, shown once unlocked on this device or with ?review in the URL.
+  const revOk = state.sport === "nfl" && typeof window.reviewTabAllowed === "function" && window.reviewTabAllowed();
+  document.getElementById("pt-rev").classList.toggle("hidden", !revOk);
+  if (revOk && window.reviewRequested() && !state.revHashSeen) { state.revHashSeen = true; state.speedTab = "rev"; }
+  const tab = ["sum", "det", "road"].concat(revOk ? ["rev"] : []).includes(state.speedTab) ? state.speedTab : "sum";
   document.body.classList.toggle("sp-sum", on && tab === "sum");
   document.body.classList.toggle("sp-det", on && tab === "det");
   document.body.classList.toggle("sp-road", on && tab === "road");
+  document.body.classList.toggle("sp-rev", on && tab === "rev");
+  if (on && tab === "rev" && window.renderReview) window.renderReview();
   tabs.querySelectorAll("button").forEach(b => {
     const sel = b.dataset.t === tab;
     b.classList.toggle("on", sel); b.setAttribute("aria-selected", sel);
@@ -3847,7 +3855,7 @@ function applySpeedTab() {
       try { localStorage.setItem("pst-tab", b.dataset.t); } catch (e) { /* private window */ }
       applySpeedTab(); window.scrollTo(0, 0);
       // Charts measure their panel, so redraw whatever just became visible.
-      if (state.speedTab === "sum") renderSummary(); else if (state.speedTab === "road") renderRoad(); else { renderSummaryOld(); renderTrend(); renderDay(); renderDesk(); renderEdits(); updateTabFade(); }
+      if (state.speedTab === "sum") renderSummary(); else if (state.speedTab === "road") renderRoad(); else if (state.speedTab === "rev") { /* applySpeedTab rendered it */ } else { renderSummaryOld(); renderTrend(); renderDay(); renderDesk(); renderEdits(); updateTabFade(); }
     };
   });
 }
@@ -3898,5 +3906,6 @@ function renderRoad() {
     ${closed.length ? `<details class="sm-card" style="margin-top:12px"><summary style="cursor:pointer">Completed epics (${closed.length})</summary><div class="rm-epics" style="margin-top:10px">${closed.map(epic).join("")}</div></details>` : ""}`;
 }
 </script>
+<script src="review.js"></script>
 </body>
 </html>

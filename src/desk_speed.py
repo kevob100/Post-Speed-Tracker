@@ -134,8 +134,10 @@ def sync_edits(data_dir: Path, league: str) -> str:
         day = (today - timedelta(days=i)).isoformat()
         for e in _call("x_post_edits", {"from": day, "to": day, "leagues": [league], "examples": True}).get("examples", []):
             ex[e["article_id"]] = e
-    kept = sorted(ex.values(), key=lambda e: e["posted_at"], reverse=True)
-    write_jsonl(ex_path, kept[:EXAMPLES_KEPT * 4])
+    # Kept 90 days (was the latest 240): the private Review tab reads back any range in that window.
+    cutoff = (today - timedelta(days=EDIT_DAYS)).isoformat()
+    kept = sorted((e for e in ex.values() if e["posted_at"][:10] >= cutoff), key=lambda e: e["posted_at"], reverse=True)
+    write_jsonl(ex_path, kept)
     return f"{len(fresh)} edit rows, {len(kept)} examples"
 
 
