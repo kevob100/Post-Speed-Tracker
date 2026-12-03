@@ -288,6 +288,27 @@
     return out;
   }
 
+  // Edits the desk keeps making after KOB (or you) already said send the draft as is.
+  function stillFixing(items) {
+    const calls = new Map();
+    items.forEach(it => {
+      const d = decidedBy(it); if (!d) return;
+      const fine = it.standing || ["either", "desk", "fine"].includes((dec[it.id] || {}).choice); if (!fine) return;
+      const key = it.standing ? it.standing.call : d.text;
+      const o = calls.get(key) || calls.set(key, { call: key, who: d.by === "KOB" ? `KOB, ${day(d.when)}` : `You, ${day(d.when)}`, list: [] }).get(key);
+      o.list.push(...it.list);
+    });
+    const rows = [...calls.values()].sort((a, b) => b.list.length - a.list.length), n = rows.reduce((a, o) => a + o.list.length, 0);
+    if (!n) return "";
+    const eds = l => { const c = {}; l.forEach(p => { const k = p.ed || "Unknown"; c[k] = (c[k] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${h(k)} ${v}`).join(", "); };
+    return `<section class="rv-step" aria-labelledby="rv-sf"><h3 class="rv-h rv-hot" id="rv-sf">Still fixing what's already been called fine</h3>
+      <div class="sm-card rv-still"><p class="rv-still-lede"><b>${n} edit${n === 1 ? "" : "s"}</b> this range changed a draft that was already called fine to send as is. These are pure desk habit: no template change will remove them.</p>
+      <table><thead><tr><th class="rv-l">The call</th><th>Edits</th><th class="rv-l">Who made them</th><th class="rv-l">Example</th></tr></thead>
+      <tbody>${rows.map(o => { const p = o.list.find(x => x.ed === "Kevin O'Brien") || o.list[0];
+        return `<tr><td class="rv-l"><b>${h(o.call)}</b><div class="rv-sub">${h(o.who)}</div></td><td>${o.list.length}</td><td class="rv-l">${eds(o.list)}</td>
+          <td class="rv-l rv-still-ex"><div class="rv-sub">${h(p.d)}</div><div>${h(p.p)}</div></td></tr>`; }).join("")}</tbody></table></div></section>`;
+  }
+
   // ------------------------------------------------------------ wizard
   let WZ = { open: false, queue: [], i: 0, items: [] };
   // Impact = posts the item touches in the range. High first, then medium; low only on request or once it's all that's left.
@@ -473,6 +494,7 @@
       <h3 class="rv-h" id="rv-s3">Takeaways</h3>
       <ul class="sm-card rv-take">${takeaways(cur, prev, caseRows, judged, items).map(t => `<li>${t}</li>`).join("")}</ul>
     </section>
+    ${stillFixing(items)}
 
     <section class="rv-step" aria-labelledby="rv-s1">
       <h3 class="rv-h" id="rv-s1">Step 1 · Did a template write it?</h3>

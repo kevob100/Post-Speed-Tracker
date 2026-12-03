@@ -197,3 +197,11 @@ html.rv-noscroll, html.rv-noscroll body { overflow: hidden; }
 #rev #rv-wz.rv-wz-full > .sm-card { min-height: calc(100vh - 180px); display: flex; flex-direction: column; }
 #rev #rv-wz.rv-wz-full .rv-wz-body { flex: 1; }
 #rev #rv-wz.rv-wz-full .rv-ex { font-size: 17px; }
+#rev .rv-hot { color: var(--red); }
+#rev .rv-still { border-color: color-mix(in srgb, var(--red) 45%, transparent); }
+#rev .rv-still-lede { margin: 0 0 12px; font-size: 15px; }
+#rev .rv-still table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+#rev .rv-still th { color: var(--muted); font-weight: 500; font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+#rev .rv-still td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; }
+#rev .rv-still .rv-l { text-align: left; }
+#rev .rv-still-ex { max-width: 420px; }
