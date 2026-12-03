@@ -588,8 +588,9 @@
   .hl-d { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
   .hl-vs { color: var(--muted); }
   #sum svg.hl-chart { width: 100%; height: 180px; margin-top: 10px; }
-  #sum svg.hl-chart.sm { height: 130px; }
+  #sum svg.hl-chart.sm { height: 160px; }
   #sum svg.hl-chart text { font-size: 10.5px; }
+  .hl-key i.hl-trend-key { background: none !important; border-top: 1.5px dashed var(--muted); height: 0; opacity: .7; }
   .hl-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin-top: 6px; }
   .hl-key i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
   .hl-weeks { margin-top: 12px; display: grid; gap: 6px; }
@@ -3457,7 +3458,15 @@ function hlDelta(cur, prior, { time = false, lowerBetter = false, w, priorN, non
   return `<span class="${good ? "up" : "worse"}">${v < 0 ? "▼" : "▲"} ${time ? dkFmt(Math.abs(v)) : Math.abs(v) + " pt" + (Math.abs(v) === 1 ? "" : "s")}</span> <span class="hl-vs">vs prior ${w} days (${was})</span>`;
 }
 // Line chart drawn at the host's real pixel width, so text and strokes never stretch.
-function hlChart(el, { rows, lo, hi, ticks, tf, vf, goal, series, dots, dotTip, invert }) {
+// Y axis fitted to the data: the coarsest "nice" step that still gives at most `max` gridlines' worth of intervals.
+function hlAxis(vals, steps, max = 4) {
+  const v = vals.filter(x => x != null); if (!v.length) return { lo: 0, hi: steps[0], ticks: [0, steps[0]] };
+  const mn = Math.min(...v), mx = Math.max(...v);
+  const st = steps.find(s => Math.max(1, Math.ceil(mx / s) - Math.floor(mn / s)) <= max) || steps[steps.length - 1];
+  const lo = Math.floor(mn / st) * st, hi = Math.max(lo + st, Math.ceil(mx / st) * st);
+  return { lo, hi, ticks: Array.from({ length: Math.round((hi - lo) / st) + 1 }, (_, i) => lo + i * st) };
+}
+function hlChart(el, { rows, lo, hi, ticks, tf, vf, goal, series, dots, dotTip, invert, trend }) {
   if (!el) return;
   const W = el.clientWidth || 300, H = el.clientHeight || 160, L = 40, R = 10, T = 12, B = 20, n = rows.length;
   if (n < 2) { el.innerHTML = ""; return; }
@@ -3477,6 +3486,12 @@ function hlChart(el, { rows, lo, hi, ticks, tf, vf, goal, series, dots, dotTip, 
     s += segs.map(p => `<polyline fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round" points="${p.join(" ")}"/>`).join("");
     const last = get(rows[n - 1]); if (width > 2 && last != null) s += `<circle cx="${x(n - 1)}" cy="${y(last)}" r="3.5" fill="${color}"/>`;
   });
+  // Trend: least-squares line through the first series over the visible window, drawn faint and dashed under the hover layer.
+  if (trend) { const get = series[0].get, pts = rows.map((r, i) => [i, get(r)]).filter(p => p[1] != null);
+    if (pts.length > 2) { const k = pts.length, mx = pts.reduce((a, p) => a + p[0], 0) / k, my = pts.reduce((a, p) => a + p[1], 0) / k;
+      const sxx = pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0), b = sxx ? pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0) / sxx : 0;
+      const i0 = pts[0][0], i1 = pts[k - 1][0], v = i => my + b * (i - mx);
+      s += `<line x1="${x(i0)}" y1="${y(v(i0))}" x2="${x(i1)}" y2="${y(v(i1))}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4" opacity=".7"/>`; } }
   // Hover: crosshair on the nearest day, a dot on each line, and a tooltip with the date and exact values.
   s += `<g class="hl-hov" style="display:none"><line y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="2 3"/>${series.map(({ color }) => `<circle r="4" fill="${color}" stroke="var(--panel)" stroke-width="1.5"/>`).join("")}</g>`;
   s += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" style="pointer-events:all;cursor:crosshair"/>`;
@@ -3586,12 +3601,12 @@ function renderSummary() {
       <div class="sm-card"><div class="lbl">Median behind Underdog</div><div class="hl-big">${hlGap(rc.median)}</div>
         <div class="hl-d">${hlDelta(rc.median, rp.median, { time: true, lowerBetter: true, w, priorN: rp.n })}</div>
         <svg class="hl-chart sm" id="hl-gap" role="img" aria-label="Median gap behind Underdog, last ${hlSpan} days"></svg>
-        <div class="hl-key"><span><i style="background:var(--red)"></i>${hlLine === "day" ? "Each day" : "7-day median"}, last ${hlSpan} days</span></div></div>
+        <div class="hl-key"><span><i style="background:var(--red)"></i>${hlLine === "day" ? "Each day" : "7-day median"}, last ${hlSpan} days</span><span><i class="hl-trend-key"></i>Trend</span></div></div>
       <div class="sm-card"><div class="lbl">Stories we post first</div><div class="hl-big">${hlPct(rc.rw_first_pct)}</div>
         <div class="hl-d">${hlDelta(rc.rw_first_pct, rp.rw_first_pct, { w, priorN: rp.n })}</div>
         <div class="hl-d hl-vs">Tied within a minute: ${hlPct(rc.tie_pct)} (was ${hlPct(rp.tie_pct)}) · Underdog first: ${hlPct(rc.ud_first_pct)}</div>
         <svg class="hl-chart sm" id="hl-first" role="img" aria-label="Share of stories we post first, last ${hlSpan} days"></svg>
-        <div class="hl-key"><span><i style="background:var(--green)"></i>${hlLine === "day" ? "Each day" : "7-day share"}, last ${hlSpan} days</span></div></div>
+        <div class="hl-key"><span><i style="background:var(--green)"></i>${hlLine === "day" ? "Each day" : "7-day share"}, last ${hlSpan} days</span><span><i class="hl-trend-key"></i>Trend</span></div></div>
     </div>
 
     ${H.uses_templates === false ? hlNoTpl(tc, tpr, tpN, sc, sp, rc, rp, w) : `<h3 class="hl-h">How we close the gap</h3>
@@ -3664,10 +3679,10 @@ function hlDraw() {
   // rolling rows: [day, gap 7d, gap 30d, first% 7d, first% 30d, gap that day, first% that day, stories that day]
   const day = hlLine === "day", gi = day ? 5 : 1, fi = day ? 6 : 3, nTip = r => day ? `${r[7] || 0} stor${r[7] === 1 ? "y" : "ies"} both posted that day` : "";
   const span = H.race.rolling.slice(-hlSpan), roll = span.slice(Math.max(0, span.findIndex(r => r[gi] != null || r[fi] != null)));
-  const gstep = day ? 120 : 60, gmax = Math.max(120, ...roll.map(r => r[gi] || 0)), gtop = Math.ceil(gmax / gstep) * gstep;
-  hlChart(document.getElementById("hl-gap"), { rows: roll, lo: -gstep, hi: gtop, invert: true, ticks: Array.from({ length: gtop / gstep + 2 }, (_, i) => (i - 1) * gstep), tf: v => v > 0 ? "+" + dkFmt(v) : v < 0 ? "−" + dkFmt(-v) : "0:00", vf: v => { const r = Math.round(v); return r > 0 ? `${dkFmt(r)} behind` : r < 0 ? `${dkFmt(-r)} ahead` : "tied"; }, dotTip: nTip, series: [{ get: r => r[gi], color: "var(--red)", name: day ? "That day's median" : "7-day median" }] });
-  const fmax = Math.max(10, ...roll.map(r => r[fi] || 0)), ftop = Math.ceil(fmax / 5) * 5;
-  hlChart(document.getElementById("hl-first"), { rows: roll, lo: 0, hi: ftop, ticks: [0, ftop / 2, ftop], tf: v => v + "%", vf: hlPctX, dotTip: nTip, series: [{ get: r => r[fi], color: "var(--green)", name: day ? "That day" : "7-day share" }] });
+  const ga = hlAxis(roll.map(r => r[gi]), [30, 60, 120, 300, 600], 5);
+  hlChart(document.getElementById("hl-gap"), { rows: roll, lo: ga.lo, hi: ga.hi, invert: true, ticks: ga.ticks, trend: true, tf: v => v > 0 ? "+" + dkFmt(v) : v < 0 ? "−" + dkFmt(-v) : "0:00", vf: v => { const r = Math.round(v); return r > 0 ? `${dkFmt(r)} behind` : r < 0 ? `${dkFmt(-r)} ahead` : "tied"; }, dotTip: nTip, series: [{ get: r => r[gi], color: "var(--red)", name: day ? "That day's median" : "7-day median" }] });
+  const fa = hlAxis(roll.map(r => r[fi]).concat(0), [1, 2, 5, 10, 20, 25]);
+  hlChart(document.getElementById("hl-first"), { rows: roll, lo: fa.lo, hi: fa.hi, ticks: fa.ticks, trend: true, tf: v => v + "%", vf: hlPctX, dotTip: nTip, series: [{ get: r => r[fi], color: "var(--green)", name: day ? "That day" : "7-day share" }] });
   if (H.templates && H.uses_templates !== false) {
     const td2 = H.templates.daily, o = w === 7 ? 3 : 6, t100 = [0, 25, 50, 75, 100], pf = v => v + "%";
     hlChart(document.getElementById("hl-c1"), { rows: td2, lo: 0, hi: 100, ticks: t100, tf: pf, vf: hlPctX, goal: G.template_share, dots: r => r[1] + r[2] ? 100 * r[1] / (r[1] + r[2]) : null,
