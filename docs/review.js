@@ -9,6 +9,7 @@
     ["template", "Template wording", "#4493f8", "Right template, wording off or a detail missing", "Fix with Kulina"],
     ["wrong_match", "Wrong template", "#8b6cf0", "The news called for another template or case", "Fix with Kulina"],
     ["other", "Other", "#6b7888", "Typos, facts the template couldn't know", "Look into"],
+    ["expected", "Expected", "#3fa58b", "Added a second injury or the game quarter: the data can't supply these yet", "Measured separately"],
   ];
   const RC = Object.fromEntries(REASONS.map(r => [r[0], r]));
   const CHOICES = {
@@ -37,7 +38,21 @@
   }
   async function load(pass) {
     const blob = await fetch("./data/nfl/review.enc.json?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("missing"); return r.json(); });
-    return decrypt(blob, pass);
+    return markExpected(await decrypt(blob, pass));
+  }
+  // Edits we expect until the data catches up (KOB review 12/3): a second injury the player database can't hold
+  // ('(knee)' -> '(knee/calf)'), and the game quarter on in-game posts (no live game feed yet). Counted on their own.
+  function expectedKind(p) {
+    if (!p.x || p.t === "freeform") return null;
+    const q = /\b(first|second|third|fourth) quarter\b|\bovertime\b|\bhalftime\b/i;
+    if (q.test(p.p) && !q.test(p.d || "")) return "quarter";
+    const a = /\(([^)]+)\)/.exec(p.d || ""), b = /\(([^)]+)\)/.exec(p.p || "");
+    if (a && b && b[1].includes("/") && !a[1].includes("/") && b[1].toLowerCase().split("/").map(x => x.trim()).includes(a[1].toLowerCase().trim())) return "second injury";
+    return null;
+  }
+  function markExpected(R) {
+    (R.posts || []).forEach(p => { const k = expectedKind(p); if (k) { p.reason0 = p.reason; p.reason = "expected"; p.exp = k; } });
+    return R;
   }
   function gate(msg) {
     $("rev").innerHTML = `<form class="rv-gate sm-card" id="rv-gate">
