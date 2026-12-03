@@ -306,7 +306,9 @@
       <table><thead><tr><th class="rv-l">The call</th><th>Edits</th><th class="rv-l">Who made them</th><th class="rv-l">Example</th></tr></thead>
       <tbody>${rows.map(o => { const p = o.list.find(x => x.ed === "Kevin O'Brien") || o.list[0];
         return `<tr><td class="rv-l"><b>${h(o.call)}</b><div class="rv-sub">${h(o.who)}</div></td><td>${o.list.length}</td><td class="rv-l">${eds(o.list)}</td>
-          <td class="rv-l rv-still-ex"><div class="rv-sub">${h(p.d)}</div><div>${h(p.p)}</div></td></tr>`; }).join("")}</tbody></table></div></section>`;
+          <td class="rv-l rv-still-ex"><div class="rv-sub">${h(p.d)}</div><div>${h(p.p)}</div>
+            ${o.list.length > 1 ? `<details class="rv-still-all"><summary>All ${o.list.length} examples</summary>${[...o.list].sort((a, b) => a.at < b.at ? 1 : -1).map(x =>
+              `<div class="rv-still-one"><div class="rv-sub">${h([x.ed, day(x.at)].filter(Boolean).join(" · "))}${x.src ? ` · <a href="https://x.com/i/status/${h(x.src)}" target="_blank" rel="noopener">Source ↗</a>` : ""}</div><div>${diff(x.d, x.p)}</div></div>`).join("")}</details>` : ""}</td></tr>`; }).join("")}</tbody></table></div></section>`;
   }
 
   // ------------------------------------------------------------ wizard
