@@ -222,9 +222,15 @@
       <div class="rv-rule-body">${r.lines.map(l => `<p>${h(l)}</p>`).join("")}</div></details>`;
   }
   // A call made before this tool existed (config review_standing_calls), matched on the pattern's words.
+  // A KOB call covers a style swap 'A' -> 'B' only when it swaps one of the call's terms for another
+  // ('injury report' -> 'practice report'), or only adds a term ('remained' -> 'remained listed as').
   function standingFor(pattern) {
-    const p = (pattern || "").toLowerCase();
-    return (R.standing || []).find(x => (x.match || []).some(m => p.includes(String(m).toLowerCase()))) || null;
+    const m = /'([^']+)'\s*->\s*'([^']+)'/.exec(pattern || ""); if (!m) return null;
+    const A = m[1].toLowerCase(), B = m[2].toLowerCase(), words = x => x.split(/\W+/).filter(Boolean);
+    return (R.standing || []).find(x => { const T = (x.match || []).map(t => String(t).toLowerCase());
+      const swap = T.some(ti => A.includes(ti) && !B.includes(ti)) && T.some(tj => B.includes(tj) && !A.includes(tj));
+      const adds = words(A).every(w => words(B).includes(w)) && T.some(t => B.includes(t) && !A.includes(t));
+      return swap || adds; }) || null;
   }
   const NOT_GROUPED = "Not grouped yet (labels come with the nightly run)";
   const group = (xs, key) => { const m = new Map(); xs.forEach(x => { const k = key(x) || NOT_GROUPED; (m.get(k) || m.set(k, []).get(k)).push(x); }); return [...m.entries()].sort((a, b) => b[1].length - a[1].length); };
