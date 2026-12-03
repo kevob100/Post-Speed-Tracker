@@ -205,3 +205,9 @@ html.rv-noscroll, html.rv-noscroll body { overflow: hidden; }
 #rev .rv-still td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; }
 #rev .rv-still .rv-l { text-align: left; }
 #rev .rv-still-ex { max-width: 420px; }
+#rev .rv-still table { table-layout: fixed; }
+#rev .rv-still th, #rev .rv-still td { white-space: normal; overflow-wrap: anywhere; }
+#rev .rv-still th:nth-child(1) { width: 30%; }
+#rev .rv-still th:nth-child(2) { width: 64px; }
+#rev .rv-still th:nth-child(3) { width: 18%; }
+#rev .rv-still-ex { max-width: none; }
