@@ -41,11 +41,11 @@
     return markExpected(await decrypt(blob, pass));
   }
   // Edits we expect until the data catches up (KOB review 12/3): a second injury the player database can't hold
-  // ('(knee)' -> '(knee/calf)'), and the game quarter on in-game posts (no live game feed yet). Counted on their own.
+  // ('(knee)' -> '(knee/calf)'), and the game quarter when a player leaves a game (no live game feed yet). Counted on their own.
   function expectedKind(p) {
     if (!p.x || p.t === "freeform") return null;
     const q = /\b(first|second|third|fourth) quarter\b|\bovertime\b|\bhalftime\b/i;
-    if (q.test(p.p) && !q.test(p.d || "")) return "quarter";
+    if (q.test(p.p) && !q.test(p.d || "") && p.c !== "returned") return "quarter";  // exits only: returns don't need the quarter
     const a = /\(([^)]+)\)/.exec(p.d || ""), b = /\(([^)]+)\)/.exec(p.p || "");
     if (a && b && b[1].includes("/") && !a[1].includes("/") && b[1].toLowerCase().split("/").map(x => x.trim()).includes(a[1].toLowerCase().trim())) return "second injury";
     return null;
