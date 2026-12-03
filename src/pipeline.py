@@ -21,10 +21,10 @@ Run: python -m src.pipeline [--sport mlb]
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 import os
 
-from . import (template_edits, aggregate, classify, collect, credits, desk_speed, desk_summary, news_recap, develop, games, match, positions, practice,
+from . import (template_edits, template_review, aggregate, classify, collect, credits, desk_speed, desk_summary, news_recap, develop, games, match, positions, practice,
                source, sprout, staffing_import, xapi)
 from .config import (
     DOCS_DATA_DIR,
@@ -159,6 +159,11 @@ def run_sport(sport: str, cfg: dict | None = None) -> dict:
                 print(f"[desk]      {template_edits.classify(data_dir)}")
             except Exception as e:
                 print(f"[desk]      template edit reasons skipped: {e}")
+            if ds_cfg.get("templates", True):
+                try:  # Review tab: should a template have written it, and the pattern behind each edit
+                    print(f"[desk]      {template_review.judge(data_dir, datetime.now(timezone.utc))}")
+                except Exception as e:
+                    print(f"[desk]      review judges skipped: {e}")
         try:
             stories_out = json.loads((docs_dir / "stories.json").read_text())
             keys = [t["key"] for st in ds_cfg.get("roadmap", []) for t in st.get("tickets", [])]
@@ -177,6 +182,11 @@ def run_sport(sport: str, cfg: dict | None = None) -> dict:
                   f"{built['paths']['manual_pct'] if built else '-'}% added by hand")
         except Exception as e:  # never fail the run over the desk panel
             print(f"[desk]      build skipped: {e}")
+        if ds_cfg.get("templates", True):
+            try:  # private Review tab data, encrypted
+                print(f"[desk]      {template_review.build(data_dir, docs_dir, datetime.now(timezone.utc), ds_cfg)}")
+            except Exception as e:
+                print(f"[desk]      review build skipped: {e}")
 
     # Who Underdog credits, checked against the X list our Monitor ingests.
     cc = meta.get("underdog_credits")
