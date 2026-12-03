@@ -388,19 +388,23 @@
     const by = {};
     E.forEach(([, who, ed]) => { const o = by[who] || (by[who] = { who, posts: 0, edited: 0, r: [0, 0, 0, 0] }); o.posts++; if (ed) o.edited++; });
     judged.forEach(p => { if (p.ed && by[p.ed]) by[p.ed].r[REASONS.findIndex(x => x[0] === p.reason)]++; });
+    (R.races || []).filter(x => x[0] >= b.from && x[0] <= b.to && by[x[1]]).forEach(([, who, d]) => (by[who].g || (by[who].g = [])).push(d));
+    const med = xs => { const a = [...xs].sort((x, y) => x - y), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+    const gap = o => { if (!o.g || !o.g.length) return "–"; const m = -med(o.g), s = Math.round(Math.abs(m)), t = s >= 60 ? `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s` : `${s}s`;
+      return `${m > 0 ? t + " behind" : m < 0 ? t + " ahead" : "even"} <span class="rv-sub">(${o.g.length})</span>`; };
     const rows = Object.values(by).filter(o => o.posts >= 3).sort((a, b) => b.posts - a.posts);
     const verdict = o => { const n = o.r.reduce((a, b) => a + b, 0); if (n < 3) return `<span class="rv-sub">too few judged</span>`;
       const st = o.r[0] / n, fx = (o.r[1] + o.r[2]) / n;
       return st >= .5 ? `<span class="rv-bad-s">Mostly style: send more as is</span>` : fx >= .5 ? "Mostly template fixes" : "Mixed"; };
     return `<div class="rv-cases-h"><h4 class="rv-h4">Who's editing</h4>${key}</div>
       <div class="sm-card hl-tbl rv-cases"><table>
-        <thead><tr><th>Editor</th><th>Posts to X</th><th>Edited</th><th class="rv-l">Why edited (sample)</th><th>Judged</th><th>Style</th><th>Read</th></tr></thead>
+        <thead><tr><th>Editor</th><th>Posts to X</th><th>Gap to UD (races)</th><th>Edited</th><th class="rv-l">Why edited (sample)</th><th>Judged</th><th>Style</th><th>Read</th></tr></thead>
         <tbody>${rows.map(o => { const n = o.r.reduce((a, b) => a + b, 0);
-          return `<tr><td>${h(o.who)}</td><td>${o.posts}</td><td>${fp(pct(o.edited, o.posts))}</td>
+          return `<tr><td>${h(o.who)}</td><td>${o.posts}</td><td>${gap(o)}</td><td>${fp(pct(o.edited, o.posts))}</td>
             <td class="rv-l"><span class="rv-mini wide">${o.r.map((v, i) => v ? `<i style="flex:${v};background:${REASONS[i][2]}" title="${REASONS[i][1]}: ${v}"></i>` : "").join("")}</span></td>
             <td>${n || "–"}</td><td>${n ? fp(pct(o.r[0], n)) : "–"}</td>
             <td>${verdict(o)}</td></tr>`; }).join("")}</tbody></table>
-        <p class="rv-sub">Posts and Edited count every post the editor sent to X, any template or none. The reasons come from the judged sample.</p></div>`;
+        <p class="rv-sub">Posts and Edited count every post the editor sent to X, any template or none. Gap to UD is the typical time behind Underdog on stories both posted within 30 minutes. The reasons come from the judged sample.</p></div>`;
   }
 
   // ------------------------------------------------------------ render

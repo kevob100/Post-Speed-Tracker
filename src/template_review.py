@@ -196,7 +196,7 @@ def build(data_dir: Path, docs_dir: Path, now: datetime, cfg: dict | None = None
     posts.sort(key=lambda p: p["at"], reverse=True)
 
     # Who posted it: the desk timeline's X post time matched to the example's post time (within 2s, one match only).
-    eds = []
+    eds, races = [], []
     ep = data_dir / "desk_editors.enc.json"
     if ep.exists():
         rows_e = sorted(review_crypto.decrypt(json.loads(ep.read_text()), pw).values(), key=lambda r: r["at"])
@@ -210,8 +210,18 @@ def build(data_dir: Path, docs_dir: Path, now: datetime, cfg: dict | None = None
                 p["ed"] = hits[0]
         # Every post (not just the sample): [UTC day, editor, edited yes/no, Add Line].
         eds = [[r["at"][:10], r["by"], r.get("edited") == "yes", r.get("manual")] for r in rows_e if r["at"][:10] >= start]
+        # Races with Underdog (both posted, within the score window): [UTC day, editor, seconds RW ahead (+) or behind (-)].
+        for st in load_jsonl(data_dir / "stories.jsonl"):
+            rw, ud, dlt = st.get("rotowire"), st.get("underdog"), st.get("time_delta_seconds")
+            if not (rw and ud) or dlt is None or st.get("other_side_later") or rw["created_at"][:10] < start:
+                continue
+            t = parse_dt(rw["created_at"])
+            i = bisect.bisect_left(times, t - timedelta(seconds=5))
+            hits = {rows_e[j]["by"] for j in range(i, len(times)) if times[j] <= t + timedelta(seconds=5)}
+            if len(hits) == 1:
+                races.append([rw["created_at"][:10], hits.pop(), dlt])
 
-    payload = {"generated": now.isoformat(), "days": DAYS, "cases": cases, "posts": posts, "editors": eds,
+    payload = {"generated": now.isoformat(), "days": DAYS, "cases": cases, "posts": posts, "editors": eds, "races": races,
                "catalog": catalog_mod.load(data_dir),
                "standing": (cfg or {}).get("review_standing_calls") or [],
                "goals": (cfg or {}).get("goals") or {}}
