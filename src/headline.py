@@ -137,8 +137,29 @@ def steps(rows: list[dict], manual_pct, now: datetime) -> dict:
         return {"s1": st["sent_to_monitor"]["median"], "s2": st["monitor_to_open"]["median"],
                 "s3": st["open_to_x"]["median"], "total": _med([x.get("tweet_to_x_seconds") for x in mon]),
                 "n": st["open_to_x"]["n"], "hand_pct": manual_pct(a, b)["value"]}
-    return {f"d{w}": {"cur": win(now - timedelta(days=w), now),
-                      "prior": win(now - timedelta(days=2 * w), now - timedelta(days=w))} for w in WINDOWS}
+    out = {f"d{w}": {"cur": win(now - timedelta(days=w), now),
+                     "prior": win(now - timedelta(days=2 * w), now - timedelta(days=w))} for w in WINDOWS}
+    # Per Central day, last 90 days: [day, s1, s2, s3, total over the 7 days ending that day,
+    # then the same four for that day alone, then Monitor posts that day]. Steps 2 and 3 need
+    # open times (tracked since 2026-10-13); a window with fewer than 20 posts is left blank.
+    by_day: dict[str, list[dict]] = {}
+    for x in rows:
+        by_day.setdefault(parse_dt(x["posted_to_x_at"]).astimezone(ds.TZ).date().isoformat(), []).append(x)
+
+    def meds(r, floor):
+        st, mon = _steps(r), [x for x in r if not x.get("manual")]
+        ok = lambda k: st[k]["median"] if st[k]["n"] >= floor else None  # noqa: E731
+        tot = [x.get("tweet_to_x_seconds") for x in mon if x.get("tweet_to_x_seconds") is not None]
+        return [ok("sent_to_monitor"), ok("monitor_to_open"), ok("open_to_x"), _med(tot) if len(tot) >= floor else None]
+    daily, last = [], now.date()
+    for i in range(90, 0, -1):
+        d = last - timedelta(days=i)
+        wk = [x for k in range(7) for x in by_day.get((d - timedelta(days=k)).isoformat(), [])]
+        day = by_day.get(d.isoformat(), [])
+        if wk:
+            daily.append([d.isoformat(), *meds(wk, 20), *meds(day, 3), sum(not x.get("manual") for x in day)])
+    out["daily"] = daily
+    return out
 
 
 def by_template(data_dir: Path, rows: list[dict], stories: list[dict], now: datetime) -> dict:

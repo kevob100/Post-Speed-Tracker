@@ -370,7 +370,7 @@
   .go { color: var(--muted); font-size: 12px; }
 
   /* Desk Speed: where our time goes, step by step (data: desk_speed.json) */
-  #desk { padding: 16px 18px 18px; margin: 0 0 20px; --s1: #8fdbe6; --s2: #1fa2b8; --s3: #157f92; }
+  #desk { padding: 16px 18px 18px; margin: 0 0 20px; --s1: #8fdbe6; --s2: #b392f0; --s3: #2f81f7; }
   @media (max-width: 640px) { #desk { padding: 14px 14px 16px; } }
   #desk h2 { font-size: 20px; font-weight: 650; margin: 0 0 4px; line-height: 1.25; }
   #desk .dek { color: var(--muted); margin: 0 0 14px; }
@@ -494,7 +494,7 @@
   .pagetabs button:hover { color: var(--text); }
   .pagetabs button.on { color: var(--text); border-bottom-color: var(--accent); }
   .pagetabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  #sum, #sum-old { --s1: #8fdbe6; --s2: #1fa2b8; --s3: #157f92; --hand: #a7b4c2; --good: #4fbf8a; }
+  #sum, #sum-old { --s1: #8fdbe6; --s2: #b392f0; --s3: #2f81f7; --hand: #a7b4c2; --good: #4fbf8a; }
   #sum, #sum-old { display: none; }
   body.sp-sum #sum, body.sp-det #sum-old { display: block; }
   body.sp-sum .wrap > :not(#pagetabs):not(#sum) { display: none !important; }
@@ -677,7 +677,7 @@
   .sm-bar .trk i { display: block; height: 100%; border-radius: 4px; }
   .sm-bar b { text-align: right; font-variant-numeric: tabular-nums; }
   .sm-chg { font-size: 12px; margin-top: 2px; font-variant-numeric: tabular-nums; }
-  #det-cols { --s1: #8fdbe6; --s2: #1fa2b8; --s3: #157f92; --hand: #a7b4c2; margin: 0 0 20px; }
+  #det-cols { --s1: #8fdbe6; --s2: #b392f0; --s3: #2f81f7; --hand: #a7b4c2; margin: 0 0 20px; }
   .dc-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 900px) { .dc-cols { grid-template-columns: minmax(0, 1fr); } }
   .dc-col { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 10px; padding: 12px 14px; }
@@ -3488,11 +3488,11 @@ function hlChart(el, { rows, lo, hi, ticks, tf, vf, goal, series, dots, dotTip, 
     const last = get(rows[n - 1]); if (width > 2 && last != null) s += `<circle cx="${x(n - 1)}" cy="${y(last)}" r="3.5" fill="${color}"/>`;
   });
   // Trend: least-squares line through the first series over the visible window, drawn faint and dashed under the hover layer.
-  if (trend) { const get = series[0].get, pts = rows.map((r, i) => [i, get(r)]).filter(p => p[1] != null);
+  if (trend) (trend === "all" ? series : series.slice(0, 1)).forEach(({ get, color }) => { const pts = rows.map((r, i) => [i, get(r)]).filter(p => p[1] != null);
     if (pts.length > 2) { const k = pts.length, mx = pts.reduce((a, p) => a + p[0], 0) / k, my = pts.reduce((a, p) => a + p[1], 0) / k;
       const sxx = pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0), b = sxx ? pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0) / sxx : 0;
       const i0 = pts[0][0], i1 = pts[k - 1][0], v = i => my + b * (i - mx);
-      s += `<line x1="${x(i0)}" y1="${y(v(i0))}" x2="${x(i1)}" y2="${y(v(i1))}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4" opacity=".7"/>`; } }
+      s += `<line x1="${x(i0)}" y1="${y(v(i0))}" x2="${x(i1)}" y2="${y(v(i1))}" stroke="${trend === "all" ? color : "var(--muted)"}" stroke-width="1.5" stroke-dasharray="5 4" opacity="${trend === "all" ? ".55" : ".7"}"/>`; } });
   // Hover: crosshair on the nearest day, a dot on each line, and a tooltip with the date and exact values.
   s += `<g class="hl-hov" style="display:none"><line y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="2 3"/>${series.map(({ color }) => `<circle r="4" fill="${color}" stroke="var(--panel)" stroke-width="1.5"/>`).join("")}</g>`;
   s += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" style="pointer-events:all;cursor:crosshair"/>`;
@@ -3648,6 +3648,15 @@ function renderSummary() {
     </div>
     <div class="hl-tbar" role="img" aria-label="Share of the typical post each step takes"><i style="flex:${s1};background:var(--s1)"></i><i style="flex:${s2};background:var(--s2)"></i><i style="flex:${s3};background:var(--s3)"></i></div>
     <div class="hl-key"><span><i style="background:var(--s1)"></i>Step 1</span><span><i style="background:var(--s2)"></i>Step 2</span><span><i style="background:var(--s3)"></i>Step 3</span><span>each step's share of the typical post</span></div>
+    ${(H.steps.daily || []).length > 1 ? `<div class="hl-g2" style="margin-top:14px">
+      <div class="sm-card"><div class="lbl">End to end · source tweet to on X</div>
+        <svg class="hl-chart sm" id="hl-tot" role="img" aria-label="Median time from source tweet to our post on X, last ${hlSpan} days"></svg>
+        <div class="hl-key"><span><i style="background:var(--text)"></i>${hlLine === "day" ? "Each day's median" : "7-day median"}, last ${hlSpan} days</span><span><i class="hl-trend-key"></i>Trend</span></div></div>
+      <div class="sm-card"><div class="lbl">Each step</div>
+        <svg class="hl-chart sm" id="hl-stp" role="img" aria-label="Median time per step, last ${hlSpan} days"></svg>
+        <div class="hl-key"><span><i style="background:var(--s1)"></i>1 · Sent → in Monitor</span><span><i style="background:var(--s2)"></i>2 · In Monitor → opened</span><span><i style="background:var(--s3)"></i>3 · Opened → posted</span><span><i class="hl-trend-key"></i>Trends</span></div></div>
+    </div>
+    <p class="sm-note">Monitor posts only. Steps 2 and 3 start 10/13, when News Admin began tracking opens.</p>` : ""}
     <p class="sm-note">Medians don't add up: each step is the middle value of its own step. The gap counts every story both accounts posted; steps count Monitor posts only. ${H.uses_templates === false ? "Edit numbers come from News Admin's post edit data." : `Template numbers come from News Admin's post edit data, tracked since ${since || "–"}.`} What each shipped change did, the step tickets and every story are in <a href="#" id="hl-to-det">Details</a>.</p>
     ${hlPre(state.agg && state.agg.practice)}`;
   host.querySelectorAll(".hl-csv").forEach(b => b.onclick = () => {
@@ -3678,6 +3687,16 @@ function hlDraw() {
   const span = H.race.rolling.slice(-hlSpan), roll = span.slice(Math.max(0, span.findIndex(r => r[gi] != null || r[fi] != null)));
   const ga = hlAxis(roll.map(r => r[gi]), [30, 60, 120, 300, 600], 5);
   hlChart(document.getElementById("hl-gap"), { rows: roll, lo: ga.lo, hi: ga.hi, invert: true, ticks: ga.ticks, trend: true, tf: v => v > 0 ? "+" + dkFmt(v) : v < 0 ? "−" + dkFmt(-v) : "0:00", vf: v => { const r = Math.round(v); return r > 0 ? `${dkFmt(r)} behind` : r < 0 ? `${dkFmt(-r)} ahead` : "tied"; }, dotTip: nTip, series: [{ get: r => r[gi], color: "var(--red)", name: day ? "That day's median" : "7-day median" }] });
+  const SD = (H.steps.daily || []).slice(-hlSpan);
+  if (SD.length > 1) {
+    const o = day ? 4 : 0, tTip = r => day ? `${r[9] || 0} Monitor post${r[9] === 1 ? "" : "s"} that day` : "";
+    const tf = v => dkFmt(v), ta = hlAxis(SD.map(r => r[o + 4]).concat(0), [30, 60, 120, 300, 600, 1200], 5);
+    hlChart(document.getElementById("hl-tot"), { rows: SD, lo: ta.lo, hi: ta.hi, ticks: ta.ticks, trend: true, tf, dotTip: tTip,
+      series: [{ get: r => r[o + 4], color: "var(--text)", name: "End to end" }] });
+    const sa = hlAxis(SD.flatMap(r => [r[o + 1], r[o + 2], r[o + 3]]).concat(0), [15, 30, 60, 120, 300, 600], 5);
+    hlChart(document.getElementById("hl-stp"), { rows: SD, lo: sa.lo, hi: sa.hi, ticks: sa.ticks, trend: "all", tf, dotTip: tTip,
+      series: [{ get: r => r[o + 1], color: "var(--s1)", name: "Step 1" }, { get: r => r[o + 2], color: "var(--s2)", name: "Step 2" }, { get: r => r[o + 3], color: "var(--s3)", name: "Step 3" }] });
+  }
   if (H.templates && H.uses_templates !== false) {
     const td2 = H.templates.daily, o = w === 7 ? 3 : 6, t100 = [0, 25, 50, 75, 100], pf = v => v + "%";
     hlChart(document.getElementById("hl-c1"), { rows: td2, lo: 0, hi: 100, ticks: t100, tf: pf, vf: hlPctX, goal: G.template_share, dots: r => r[1] + r[2] ? 100 * r[1] / (r[1] + r[2]) : null,
