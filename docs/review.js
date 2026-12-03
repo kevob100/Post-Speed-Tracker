@@ -305,6 +305,8 @@
   }
   function renderWizard() {
     const host = $("rv-wz"); if (!host) return;
+    host.classList.toggle("rv-wz-full", WZ.open); document.documentElement.classList.toggle("rv-noscroll", WZ.open);
+    if (WZ.open) host.scrollTop = 0;
     const items = WZ.items, open = items.filter(it => !decidedBy(it)), done = items.filter(it => decidedBy(it));
     if (!WZ.open) {
       const t = k => open.filter(it => TIER(it) === k), hi = t("high"), md = t("medium"), lo = t("low");
@@ -317,7 +319,7 @@
         <div class="rv-wz-start-c"><p>${open.length ? `Biggest first: ${hi.length + md.length ? `${hi.length + md.length} high and medium items cover ${main.reduce((a, it) => a + it.n, 0)} posts.` : "Only low-impact items are left."}` : "Nothing new to decide in this range."}</p>
           <div class="rv-wz-go"><button type="button" class="rv-btn primary" id="rv-wz-go" ${open.length ? "" : "disabled"}>${main.length ? "Start: high and medium" : "Start: low"}</button>
           ${main.length && lo.length ? `<button type="button" class="rv-btn quiet" id="rv-wz-all">Include the ${lo.length} low</button>` : ""}</div></div></div>`;
-      const startWith = list => { WZ.queue = list.map(it => it.id); WZ.i = 0; WZ.ex = 0; WZ.open = true; renderWizard(); $("rv-wz").scrollIntoView({ block: "start" }); };
+      const startWith = list => { WZ.queue = list.map(it => it.id); WZ.i = 0; WZ.ex = 0; WZ.open = true; renderWizard(); };
       const go = $("rv-wz-go"); if (go) go.onclick = () => startWith(main.length ? main : all);
       const al = $("rv-wz-all"); if (al) al.onclick = () => startWith(all);
       return;
@@ -369,6 +371,7 @@
     if (!WZ.open || !document.body.classList.contains("sp-rev") || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.matches("textarea, input")) { if (e.key === "Escape") e.target.blur(); return; }
     const inCard = WZ.i < WZ.queue.length;
+    if (e.key === "Escape") { e.preventDefault(); WZ.open = false; render(); return; }
     if (inCard && /^[1-9]$/.test(e.key) && +e.key <= WZ.nOpts) { e.preventDefault(); WZ.pick(CHOICES[(WZ.items.find(x => x.id === WZ.queue[WZ.i]) || {}).kind][+e.key - 1][0]); }
     else if (inCard && +e.key === WZ.nOpts + 1) { e.preventDefault(); WZ.i++; WZ.ex = 0; renderWizard(); }
     else if (e.key === "Enter") { e.preventDefault(); WZ.i = Math.min(WZ.queue.length, WZ.i + 1); WZ.ex = 0; renderWizard(); }

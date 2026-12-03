@@ -95,7 +95,7 @@ body.sp-rev .wrap > :not(#pagetabs):not(#rev) { display: none !important; }
 .rv-dec textarea::placeholder { color: #6f7c89; }
 
 .rv-foot { color: var(--muted); font-size: 12px; margin-top: 28px; }
-.rv-tray { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+.rv-tray { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 70; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   width: min(760px, calc(100% - 24px)); padding: 10px 12px 10px 16px; background: var(--panel2); border: 1px solid #3a4654; border-radius: 12px;
   box-shadow: 0 8px 28px rgba(0, 0, 0, .45); }
 .rv-tray-n { flex: 1; font-weight: 600; font-size: 13.5px; }
@@ -191,3 +191,9 @@ body.sp-rev .wrap > :not(#pagetabs):not(#rev) { display: none !important; }
 #rev .rv-tier.high { color: var(--red); }
 #rev .rv-tier.medium { color: #d29922; }
 #rev .rv-tier.low { color: var(--muted); }
+/* Wizard goes full screen while open */
+html.rv-noscroll, html.rv-noscroll body { overflow: hidden; }
+#rev #rv-wz.rv-wz-full { position: fixed; inset: 0; z-index: 60; overflow: auto; background: var(--bg, #0d1117); padding: 32px max(24px, calc((100vw - 980px) / 2)) 120px; }
+#rev #rv-wz.rv-wz-full > .sm-card { min-height: calc(100vh - 180px); display: flex; flex-direction: column; }
+#rev #rv-wz.rv-wz-full .rv-wz-body { flex: 1; }
+#rev #rv-wz.rv-wz-full .rv-ex { font-size: 17px; }
