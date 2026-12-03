@@ -131,7 +131,9 @@ def judge(data_dir: Path, now: datetime, client=None, limit: int = 200) -> str:
     det_path = data_dir / DETAIL_CACHE
     dets = {r["article_id"]: r for r in load_jsonl(det_path) if r.get("pattern")}
     reasons = _recent(load_jsonl(data_dir / "template_edit_reasons.jsonl"), now)
-    todo = [r for r in reasons if r["article_id"] not in dets and not r.get("parse_error")][:limit]
+    # Re-detail when the reason was relabeled since (template_edits.PROMPT_V).
+    todo = [r for r in reasons if not r.get("parse_error")
+            and (r["article_id"] not in dets or dets[r["article_id"]].get("reason", r.get("reason")) != r.get("reason"))][:limit]
     if todo:
         client = _client(client)
         for r in todo:
@@ -144,7 +146,7 @@ def judge(data_dir: Path, now: datetime, client=None, limit: int = 200) -> str:
             v = _json(resp.content[0].text) or {}
             if not v.get("pattern"):
                 continue
-            dets[r["article_id"]] = {"article_id": r["article_id"], "posted_at": r["posted_at"],
+            dets[r["article_id"]] = {"article_id": r["article_id"], "posted_at": r["posted_at"], "reason": r.get("reason"),
                                      "pattern": v["pattern"].strip()[:90], "suggestion": (v.get("suggestion") or "").strip()[:220]}
         write_jsonl(det_path, sorted(dets.values(), key=lambda r: r["posted_at"]))
     msgs.append(f"{len(todo)} edits detailed ({len(dets)} total)")

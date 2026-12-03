@@ -35,16 +35,20 @@ SYSTEM = (
     "template: the template and case were the right ones, but the template's wording is wrong or "
     "awkward, or it leaves out a detail that belongs in the post, including the player's full name such as a missing Jr. (e.g. the editor wrote 'is being "
     "evaluated for a concussion and is questionable to return' where the draft had '(concussion) "
-    "is questionable to return', or added the quarter he left in). The fix is to change the "
-    "template.\n"
+    "is questionable to return', or added the quarter he left in). Also template when the editor added a "
+    "detail that was in the source but the draft left out: the coach or reporter credited ('per head coach Sean McVay'), "
+    "the opponent or matchup, the quarter, which week's bye, or a short direct quote from the source. The fix is to "
+    "change the template.\n"
     "wrong_match: the news called for a different template or case, or no template (e.g. the "
     "draft says he returned but the post says he was cleared to return; the draft says "
     "questionable but he was ruled out; the draft's status or injury is wrong). The fix is the "
     "rules that pick the template.\n"
     "style: the facts and meaning are the same and nothing was missing; the editor only reworded "
     "it to taste (word order, 'for Sunday' vs 'Sunday', '(ankle)' vs 'due to an ankle injury', "
-    "'headed' vs 'has gone'). The fix is training the desk to send good drafts as they are.\n"
-    "other: anything else (a typo fix, a correction the template could not have known).\n\n"
+    "'headed' vs 'has gone', 'injury report' vs 'practice report', 'rest' vs 'remainder'). Adding or refining the "
+    "injury in parentheses ('(hamstring)' to '(hamstring/wrist)', '(knee)' to '(left knee)') also counts as style. The fix "
+    "is the desk sending good drafts as they are.\n"
+    "other: only a typo fix, or a fact that was not in the source at all.\n\n"
     "If the editor both added a missing detail and reworded, pick template. If a fact changed, "
     "pick wrong_match. Never use double quotes inside why; use single quotes. Respond with JSON ONLY, no prose, no fences: "
     '{"reason": "template|wrong_match|style|other", "why": "<under 15 words: what the editor changed>"}'
@@ -73,16 +77,21 @@ def _parse(raw: str) -> dict:
     return {"reason": r, "why": str(d.get("why") or "")[:160]}
 
 
+# Bump when SYSTEM changes: older labels are judged again (newest first), keeping the old label until then.
+PROMPT_V = 2  # 2026-12-03: injury-label tweaks and report naming count as style; source details left out count as template
+
+
 def _edited_template(e: dict) -> bool:
     return e.get("template") not in (None, "freeform") and (e.get("distance") or 0) > 0
 
 
-def classify(data_dir: Path, client=None, limit: int = 150) -> str:
+def classify(data_dir: Path, client=None, limit: int = 250) -> str:
     """Judge every cached example not judged yet. Needs ANTHROPIC_API_KEY."""
     path = data_dir / CACHE
     done = {r["article_id"]: r for r in load_jsonl(path) if not r.get("parse_error")}
     todo = [e for e in load_jsonl(data_dir / "x_post_examples.jsonl")
-            if _edited_template(e) and e["article_id"] not in done][:limit]
+            if _edited_template(e) and (done.get(e["article_id"]) or {}).get("v") != PROMPT_V]
+    todo = sorted(todo, key=lambda e: e["posted_at"], reverse=True)[:limit]
     if not todo:
         return f"template edits: nothing new ({len(done)} judged)"
     if client is None:
@@ -96,9 +105,9 @@ def classify(data_dir: Path, client=None, limit: int = 150) -> str:
         done[e["article_id"]] = {"article_id": e["article_id"], "posted_at": e["posted_at"],
                                  "template": e.get("template"), "template_case": e.get("template_case"),
                                  "manual": e.get("manual"), "draft": e.get("draft"), "posted": e.get("posted"),
-                                 "distance": e.get("distance"), **v}
+                                 "distance": e.get("distance"), "v": PROMPT_V, **v}
     write_jsonl(path, sorted(done.values(), key=lambda r: r["posted_at"]))
-    return f"template edits: judged {len(todo)} new ({len(done)} total)"
+    return f"template edits: judged {len(todo)} new or relabeled ({len(done)} total)"
 
 
 def _edited_total(data_dir: Path, a: datetime, b: datetime) -> int:

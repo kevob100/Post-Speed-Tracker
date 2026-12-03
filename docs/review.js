@@ -14,6 +14,7 @@
   const CHOICES = {
     style: [["template", "Fix the template"], ["either", "Draft was fine"]],
     fix: [["change", "Fix the template"], ["desk", "Draft was fine"]],
+    other: [["template", "Fix the template"], ["fine", "Nothing to fix"]],
     ff: [["template", "Should have used a template"], ["fine", "Fine as freeform"]],
   };
   let R = null, pw = null, range = { days: 7, from: null, to: null }, dec = {};
@@ -164,7 +165,7 @@
     save();
   }
   function label(kind, v) { const o = (CHOICES[kind] || []).find(x => x[0] === v); return o ? o[1] : ""; }
-  const SEC = { style: "Style edits", fix: "Template wording and matching", ff: "Freeform posts" };
+  const SEC = { style: "Style edits", fix: "Template wording and matching", other: "Other edits", ff: "Freeform posts" };
   function markdown(all) {
     const b = bounds(), items = Object.values(dec).filter(x => all || x.day === today());
     let md = `Template review, NFL, ${day(b.from)}–${day(b.to)}${all ? " (every decision on file)" : ""}\n`;
@@ -240,6 +241,10 @@
       items.push({ id: "fix:" + k, kind: "fix", title: caseName(t, c), list: xs, t, c, pats: group(xs, p => p.pat),
         mix: ["template", "wrong_match"].map(r => [r, xs.filter(p => p.reason === r).length]).filter(x => x[1]) });
     });
+    group(judged.filter(p => p.reason === "other"), p => p.t + "|" + p.c).forEach(([k, xs]) => {
+      const [t, c] = k.split("|");
+      items.push({ id: "other:" + k, kind: "other", title: caseName(t, c), list: xs, t, c });
+    });
     // Last: each freeform post on its own. Should a template have written it?
     ffPosts.forEach(p => items.push({ id: "ff:" + p.id, kind: "ff", title: "Freeform", list: [p],
       t: p.fit === "existing" && p.ftype ? "catalog" : null, c: p.ftype }));
@@ -296,7 +301,7 @@
       host.innerHTML = `<div class="sm-card rv-wz-start">
         <div><div class="rv-wz-n">${open.length}</div><div class="rv-sub">to decide</div></div>
         <div><div class="rv-wz-n quiet">${done.length}</div><div class="rv-sub">already decided</div></div>
-        <div class="rv-wz-start-c"><p>${open.length ? `One at a time: ${["style", "fix", "ff"].map(k => [k, open.filter(it => it.kind === k).length]).filter(x => x[1]).map(([k, v]) => `${v} ${SEC[k].toLowerCase()}`).join(", ")}.` : "Nothing new to decide in this range."}</p>
+        <div class="rv-wz-start-c"><p>${open.length ? `One at a time: ${["style", "fix", "other", "ff"].map(k => [k, open.filter(it => it.kind === k).length]).filter(x => x[1]).map(([k, v]) => `${v} ${SEC[k].toLowerCase()}`).join(", ")}.` : "Nothing new to decide in this range."}</p>
           <button type="button" class="rv-btn primary" id="rv-wz-go" ${open.length ? "" : "disabled"}>Start review</button></div></div>`;
       const go = $("rv-wz-go"); if (go) go.onclick = () => { WZ.queue = open.map(it => it.id); WZ.i = 0; WZ.ex = 0; WZ.open = true; renderWizard(); $("rv-wz").scrollIntoView({ block: "start" }); };
       return;
@@ -433,6 +438,11 @@
       </div>
     </div>
 
+    <section class="rv-step" aria-labelledby="rv-s3">
+      <h3 class="rv-h" id="rv-s3">Takeaways</h3>
+      <ul class="sm-card rv-take">${takeaways(cur, prev, caseRows, judged, items).map(t => `<li>${t}</li>`).join("")}</ul>
+    </section>
+
     <section class="rv-step" aria-labelledby="rv-s1">
       <h3 class="rv-h" id="rv-s1">Step 1 · Did a template write it?</h3>
       <div>
@@ -465,10 +475,6 @@
       ${editorTable(b, judged, reasonKey)}
     </section>
 
-    <section class="rv-step" aria-labelledby="rv-s3">
-      <h3 class="rv-h" id="rv-s3">Takeaways</h3>
-      <ul class="sm-card rv-take">${takeaways(cur, prev, caseRows, judged, items).map(t => `<li>${t}</li>`).join("")}</ul>
-    </section>
 
     <section class="rv-step" aria-labelledby="rv-s4">
       <h3 class="rv-h" id="rv-s4">Decide</h3>
@@ -479,7 +485,6 @@
           return `<li><div><b>${h(it.title)}</b> <span class="rv-count">${it.n} this range · ${h(SEC[it.kind])}</span>
             <div class="rv-sub">${d.by === "KOB" ? "KOB" : "You"}${d.when ? `, ${day(d.when)}` : ""}: ${h(d.text)}${d.note ? `. ${h(d.note)}` : ""}</div></div>
             <button type="button" class="rv-btn quiet" data-reopen="${h(it.id)}">Reopen</button></li>`; }).join("")}</ul></details>` : ""}
-      ${cnt(judged, "other") ? `<details class="rv-fold sm-card"><summary>${cnt(judged, "other")} other edit${cnt(judged, "other") === 1 ? "" : "s"} (typos, facts the template couldn't know)</summary>${posts(judged.filter(p => p.reason === "other"), {}, 99)}</details>` : ""}
     </section>
 
     <p class="rv-foot">Template rules: catalog ${h(C.version || "–")}, prompt ${h(C.prompt_version || "–")}. Data built ${h((R.generated || "").slice(0, 16).replace("T", " "))} UTC.</p>
