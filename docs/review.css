@@ -182,3 +182,7 @@ body.sp-rev .wrap > :not(#pagetabs):not(#rev) { display: none !important; }
 #rev .rv-mini.wide { width: 180px; margin: 0; }
 .rv-bad-s { color: var(--red); }
 #rev .rv-ex-meta a { color: #4493f8; text-decoration: none; } #rev .rv-ex-meta a:hover { text-decoration: underline; }
+#rev .rv-via { margin: 6px 0 0 76px; font-size: 13px; color: var(--muted); }
+#rev .rv-wz .rv-srcbox { margin-left: 76px; }
+#rev .rv-srcbox iframe { display: block; width: 100%; max-width: 550px; height: 420px; border: 0; margin-top: 8px; border-radius: 12px; background: transparent; }
+@media (max-width: 560px) { #rev .rv-via, #rev .rv-wz .rv-srcbox { margin-left: 0; } }

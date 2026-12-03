@@ -294,6 +294,8 @@
         <dt>Posted</dt><dd>${h(p.p)}</dd></dl>
       <div class="rv-ex-meta"><span>${h(who)}${p.src ? ` · <a href="https://x.com/i/status/${h(p.src)}" target="_blank" rel="noopener">Source tweet ↗</a>` : ""}</span>${xs.length > 1 ? `<span class="rv-ex-nav"><button type="button" class="rv-icon" id="rv-ex-prev" aria-label="Previous example" ${k ? "" : "disabled"}>‹</button>${k + 1} of ${xs.length} examples<button type="button" class="rv-icon" id="rv-ex-next" aria-label="Next example" ${k < xs.length - 1 ? "" : "disabled"}>›</button></span>` : ""}</div>
       ${sug ? `<p class="rv-sug">${h(sug)}</p>` : ""}
+      ${p.via ? `<p class="rv-via">Via ${h(p.via)}${p.dvia && p.dvia !== p.via ? ` <span class="rv-sub">(draft had ${h(p.dvia)})</span>` : ""}</p>` : ""}
+      ${p.src ? `<details class="rv-rule rv-srcbox"><summary>Show source tweet</summary><iframe loading="lazy" title="Source tweet" src="https://platform.twitter.com/embed/Tweet.html?id=${h(p.src)}&theme=dark&dnt=true"></iframe></details>` : ""}
       ${it.t ? ruleBox(it.t, it.c).replace("Template rule:", "Show rule:") : ""}`;
   }
   function renderWizard() {

@@ -185,7 +185,9 @@ def build(data_dir: Path, docs_dir: Path, now: datetime, cfg: dict | None = None
         aid, rs, dt, ft = e["article_id"], reasons.get(e["article_id"]), dets.get(e["article_id"]), fits.get(e["article_id"])
         p = {"id": aid, "at": e["posted_at"], "t": e.get("template") or "freeform", "c": e.get("template_case") or "",
              "m": bool(e.get("manual")), "d": _strip_via(e.get("draft")), "p": _strip_via(e.get("posted")),
-             "x": round(e.get("distance") or 0, 3), "chk": e.get("template_check")}
+             "x": round(e.get("distance") or 0, 3), "chk": e.get("template_check"),
+             "via": (re.findall(r"Via (@\S+)\s*$", (e.get("posted") or "").strip()) or [None])[0],
+             "dvia": (re.findall(r"Via (@\S+)\s*$", (e.get("draft") or "").strip()) or [None])[0]}
         if rs:
             p.update(reason=rs.get("reason"), why=rs.get("why"))
         if dt:
