@@ -284,6 +284,11 @@
 
   // ------------------------------------------------------------ wizard
   let WZ = { open: false, queue: [], i: 0, items: [] };
+  // Impact = posts the item touches in the range. High first, then medium; low only on request or once it's all that's left.
+  const TIER = it => it.n >= 4 ? "high" : it.n >= 2 ? "medium" : "low";
+  const TIER_NAME = { high: "High impact", medium: "Medium", low: "Low" };
+  const KIND_ORDER = { style: 0, fix: 1, other: 2, ff: 3 };
+  const byImpact = (a, b) => b.n - a.n || KIND_ORDER[a.kind] - KIND_ORDER[b.kind];
   // One example at a time: draft and posted on two plain lines, who posted it, the suggested fix; the rule on demand.
   function exampleCard(it) {
     const xs = it.list, k = Math.min(WZ.ex || 0, xs.length - 1), p = xs[k], ff = it.kind === "ff";
@@ -302,12 +307,19 @@
     const host = $("rv-wz"); if (!host) return;
     const items = WZ.items, open = items.filter(it => !decidedBy(it)), done = items.filter(it => decidedBy(it));
     if (!WZ.open) {
+      const t = k => open.filter(it => TIER(it) === k), hi = t("high"), md = t("medium"), lo = t("low");
+      const main = [...hi, ...md].sort(byImpact), all = [...open].sort(byImpact);
       host.innerHTML = `<div class="sm-card rv-wz-start">
-        <div><div class="rv-wz-n">${open.length}</div><div class="rv-sub">to decide</div></div>
-        <div><div class="rv-wz-n quiet">${done.length}</div><div class="rv-sub">already decided</div></div>
-        <div class="rv-wz-start-c"><p>${open.length ? `One at a time: ${["style", "fix", "other", "ff"].map(k => [k, open.filter(it => it.kind === k).length]).filter(x => x[1]).map(([k, v]) => `${v} ${SEC[k].toLowerCase()}`).join(", ")}.` : "Nothing new to decide in this range."}</p>
-          <button type="button" class="rv-btn primary" id="rv-wz-go" ${open.length ? "" : "disabled"}>Start review</button></div></div>`;
-      const go = $("rv-wz-go"); if (go) go.onclick = () => { WZ.queue = open.map(it => it.id); WZ.i = 0; WZ.ex = 0; WZ.open = true; renderWizard(); $("rv-wz").scrollIntoView({ block: "start" }); };
+        <div><div class="rv-wz-n">${hi.length}</div><div class="rv-sub">high impact<br>4+ posts each</div></div>
+        <div><div class="rv-wz-n">${md.length}</div><div class="rv-sub">medium<br>2–3 posts</div></div>
+        <div><div class="rv-wz-n quiet">${lo.length}</div><div class="rv-sub">low<br>1 post</div></div>
+        <div><div class="rv-wz-n quiet">${done.length}</div><div class="rv-sub">already<br>decided</div></div>
+        <div class="rv-wz-start-c"><p>${open.length ? `Biggest first: ${hi.length + md.length ? `${hi.length + md.length} high and medium items cover ${main.reduce((a, it) => a + it.n, 0)} posts.` : "Only low-impact items are left."}` : "Nothing new to decide in this range."}</p>
+          <div class="rv-wz-go"><button type="button" class="rv-btn primary" id="rv-wz-go" ${open.length ? "" : "disabled"}>${main.length ? "Start: high and medium" : "Start: low"}</button>
+          ${main.length && lo.length ? `<button type="button" class="rv-btn quiet" id="rv-wz-all">Include the ${lo.length} low</button>` : ""}</div></div></div>`;
+      const startWith = list => { WZ.queue = list.map(it => it.id); WZ.i = 0; WZ.ex = 0; WZ.open = true; renderWizard(); $("rv-wz").scrollIntoView({ block: "start" }); };
+      const go = $("rv-wz-go"); if (go) go.onclick = () => startWith(main.length ? main : all);
+      const al = $("rv-wz-all"); if (al) al.onclick = () => startWith(all);
       return;
     }
     if (WZ.i >= WZ.queue.length) {
@@ -316,7 +328,9 @@
         <p class="rv-sub">Copy today's decisions from the bar below to turn them into Jira tickets.</p>
         <div class="rv-wz-nav"><button type="button" class="rv-btn" id="rv-wz-back">← Back</button>
         ${WZ.queue.length > answered ? `<button type="button" class="rv-btn" id="rv-wz-skipped">Go through the ${WZ.queue.length - answered} skipped</button>` : ""}
+        ${(() => { const lo = items.filter(it => !decidedBy(it) && TIER(it) === "low" && !WZ.queue.includes(it.id)); return lo.length ? `<button type="button" class="rv-btn" id="rv-wz-low">Go through the ${lo.length} low</button>` : ""; })()}
         <button type="button" class="rv-btn quiet" id="rv-wz-close">Close</button></div></div>`;
+      const lw = $("rv-wz-low"); if (lw) lw.onclick = () => { WZ.queue = items.filter(it => !decidedBy(it) && TIER(it) === "low").sort(byImpact).map(it => it.id); WZ.i = 0; WZ.ex = 0; renderWizard(); };
       $("rv-wz-back").onclick = () => { WZ.i = WZ.queue.length - 1; renderWizard(); };
       const sk = $("rv-wz-skipped"); if (sk) sk.onclick = () => { WZ.queue = WZ.queue.filter(id => !(dec[id] && dec[id].choice)); WZ.i = 0; renderWizard(); };
       $("rv-wz-close").onclick = () => { WZ.open = false; render(); };
@@ -327,7 +341,7 @@
     const d = dec[it.id] || {}, opts = CHOICES[it.kind], prior = decidedBy(it);
     const unit = it.kind === "ff" ? "" : "edit";
     host.innerHTML = `<div class="sm-card rv-wz">
-      <div class="rv-wz-top"><span class="rv-wz-kind">${WZ.i + 1} of ${WZ.queue.length} · <b>${h(it.title)}</b>${unit ? ` · ${it.n} ${unit}${it.n === 1 ? "" : "s"}` : ""}</span>
+      <div class="rv-wz-top"><span class="rv-wz-kind">${WZ.i + 1} of ${WZ.queue.length} · <span class="rv-tier ${TIER(it)}">${TIER_NAME[TIER(it)]}</span> · <b>${h(it.title)}</b>${unit ? ` · ${it.n} ${unit}${it.n === 1 ? "" : "s"}` : ""}</span>
         <span class="rv-dots" aria-hidden="true">${WZ.queue.map((id, k) => `<i class="${k === WZ.i ? "cur" : dec[id] && dec[id].choice ? "done" : ""}"></i>`).join("")}</span></div>
       ${prior && prior.by === "you" && d.day !== today() ? `<p class="rv-standing">You decided ${day(prior.when)}: ${h(prior.text)}</p>` : ""}
       <div class="rv-wz-body">${exampleCard(it)}</div>
