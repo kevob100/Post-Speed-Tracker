@@ -5,17 +5,16 @@
 (function () {
   const PW_KEY = "pst-rev-pw", DEC_KEY = "pst-rev-decisions", RANGE_KEY = "pst-rev-range";
   const REASONS = [
-    ["style", "Style only", "#d29922", "Same facts, reworded to taste"],
-    ["template", "Template wording", "#4493f8", "Right template, wording off or a detail missing"],
-    ["wrong_match", "Wrong template", "var(--red)", "The news called for another template or case"],
-    ["other", "Other", "#6b7888", "Typos, facts the template couldn't know"],
+    ["style", "Style only", "var(--red)", "Same facts, reworded to taste", "Desk habit · aim for 0"],
+    ["template", "Template wording", "#4493f8", "Right template, wording off or a detail missing", "Fix with Kulina"],
+    ["wrong_match", "Wrong template", "#8b6cf0", "The news called for another template or case", "Fix with Kulina"],
+    ["other", "Other", "#6b7888", "Typos, facts the template couldn't know", "Look into"],
   ];
   const RC = Object.fromEntries(REASONS.map(r => [r[0], r]));
   const CHOICES = {
     style: [["template", "Fix the template"], ["either", "Draft was fine"]],
     fix: [["change", "Fix the template"], ["desk", "Draft was fine"]],
-    existing: [["match", "Fix the matching rule"], ["leave", "Fine as freeform"]],
-    new: [["new", "Add a template"], ["leave", "Fine as freeform"]],
+    ff: [["template", "Should have used a template"], ["fine", "Fine as freeform"]],
   };
   let R = null, pw = null, range = { days: 7, from: null, to: null }, dec = {};
   const $ = s => document.getElementById(s);
@@ -165,7 +164,7 @@
     save();
   }
   function label(kind, v) { const o = (CHOICES[kind] || []).find(x => x[0] === v); return o ? o[1] : ""; }
-  const SEC = { style: "Style edits", fix: "Template wording and matching", existing: "Posts a template should have written", new: "New templates" };
+  const SEC = { style: "Style edits", fix: "Template wording and matching", ff: "Freeform posts" };
   function markdown(all) {
     const b = bounds(), items = Object.values(dec).filter(x => all || x.day === today());
     let md = `Template review, NFL, ${day(b.from)}–${day(b.to)}${all ? " (every decision on file)" : ""}\n`;
@@ -230,7 +229,7 @@
   const group = (xs, key) => { const m = new Map(); xs.forEach(x => { const k = key(x) || NOT_GROUPED; (m.get(k) || m.set(k, []).get(k)).push(x); }); return [...m.entries()].sort((a, b) => b[1].length - a[1].length); };
 
   // Everything that takes a decision, in review order: style, then wording/matching, then freeform.
-  function buildItems(judged, fits) {
+  function buildItems(judged, ffPosts) {
     const items = [];
     group(judged.filter(p => p.reason === "style"), p => p.pat).forEach(([pat, xs]) => {
       if (pat === NOT_GROUPED) return;
@@ -241,8 +240,9 @@
       items.push({ id: "fix:" + k, kind: "fix", title: caseName(t, c), list: xs, t, c, pats: group(xs, p => p.pat),
         mix: ["template", "wrong_match"].map(r => [r, xs.filter(p => p.reason === r).length]).filter(x => x[1]) });
     });
-    group(fits.existing, p => p.ftype).forEach(([type, xs]) => items.push({ id: "ff-existing:" + type, kind: "existing", title: type, list: xs, t: "catalog", c: type, why: xs[0].fwhy }));
-    group(fits.new, p => p.fpat || p.ftype).forEach(([pat, xs]) => items.push({ id: "ff-new:" + pat, kind: "new", title: pat, list: xs, proposed: xs[0].ftype }));
+    // Last: each freeform post on its own. Should a template have written it?
+    ffPosts.forEach(p => items.push({ id: "ff:" + p.id, kind: "ff", title: "Freeform", list: [p],
+      t: p.fit === "existing" && p.ftype ? "catalog" : null, c: p.ftype }));
     items.forEach(it => { it.n = it.list.length; it.ex = it.list[0]; });
     return items;
   }
@@ -255,7 +255,7 @@
   }
 
   // ------------------------------------------------------------ takeaways (computed for the range shown)
-  function takeaways(cur, prev, caseRows, judged, fits, items) {
+  function takeaways(cur, prev, caseRows, judged, items) {
     const out = [], n = span(bounds().from, bounds().to);
     const move = (a, b) => a == null || b == null ? "" : Math.round(a - b) > 0 ? `, up ${Math.round(a - b)} pts on the ${n} days before` : Math.round(a - b) < 0 ? `, down ${Math.round(b - a)} pts on the ${n} days before` : ", flat on the period before";
     out.push(`Templates wrote <b>${fp(cur.share)}</b> of posts (${cur.tp} of ${cur.tp + cur.fp})${move(cur.share, prev.share)}.`);
@@ -269,11 +269,9 @@
       const st = judged.filter(p => p.reason === "style"), top = group(st, p => p.pat).filter(([k]) => k !== NOT_GROUPED)[0];
       out.push(`Style-only edits are <b>${fp(pct(st.length, judged.length))}</b> of judged edits${top ? `; the most common is <b>${h(top[0])}</b> (${top[1].length})` : ""}.`);
     }
-    const settled = items.filter(it => { const d = decidedBy(it); return d && (it.standing || ["either", "desk", "leave"].includes((dec[it.id] || {}).choice)); });
+    const settled = items.filter(it => { const d = decidedBy(it); return d && (it.standing || ["either", "desk", "fine"].includes((dec[it.id] || {}).choice)); });
     const again = settled.reduce((a, it) => a + it.n, 0);
     if (again) out.push(`The desk made <b>${again} edit${again === 1 ? "" : "s"}</b> you've already called fine as is (${settled.slice(0, 3).map(it => h(it.title)).join(", ")}). That's a desk habit, not a template fix.`);
-    if (fits.existing.length) { const top = group(fits.existing, p => p.ftype)[0];
-      out.push(`${fits.existing.length} freeform post${fits.existing.length === 1 ? "" : "s"} in the sample fit an existing template (most often <b>${h(top[0])}</b>).`); }
     return out;
   }
 
@@ -281,9 +279,9 @@
   let WZ = { open: false, queue: [], i: 0, items: [] };
   // One example at a time: draft and posted on two plain lines, who posted it, the suggested fix; the rule on demand.
   function exampleCard(it) {
-    const xs = it.list, k = Math.min(WZ.ex || 0, xs.length - 1), p = xs[k], ff = it.kind === "existing" || it.kind === "new";
+    const xs = it.list, k = Math.min(WZ.ex || 0, xs.length - 1), p = xs[k], ff = it.kind === "ff";
     const who = [p.ed, day(p.at)].filter(Boolean).join(" · ");
-    const sug = p.sug || (it.kind === "existing" && p.fwhy ? `Fits ${it.title}: ${p.fwhy}` : it.kind === "new" && it.proposed ? `New type: ${it.proposed}` : "");
+    const sug = p.sug || (!ff || !p.fit ? "" : p.fit === "existing" ? `Closest template: ${p.ftype}` : p.fit === "new" ? `No template for this yet; could be ${p.ftype}` : "Looks like a one-off");
     return `<dl class="rv-ex">
         ${p.d && (!ff || p.d !== p.p) ? `<dt>${ff ? "AI draft" : "Draft"}</dt><dd class="rv-ex-d">${h(p.d)}</dd>` : ""}
         <dt>Posted</dt><dd>${h(p.p)}</dd></dl>
@@ -298,7 +296,7 @@
       host.innerHTML = `<div class="sm-card rv-wz-start">
         <div><div class="rv-wz-n">${open.length}</div><div class="rv-sub">to decide</div></div>
         <div><div class="rv-wz-n quiet">${done.length}</div><div class="rv-sub">already decided</div></div>
-        <div class="rv-wz-start-c"><p>${open.length ? `One at a time: ${["style", "fix", "existing", "new"].map(k => [k, open.filter(it => it.kind === k).length]).filter(x => x[1]).map(([k, v]) => `${v} ${SEC[k].toLowerCase()}`).join(", ")}.` : "Nothing new to decide in this range."}</p>
+        <div class="rv-wz-start-c"><p>${open.length ? `One at a time: ${["style", "fix", "ff"].map(k => [k, open.filter(it => it.kind === k).length]).filter(x => x[1]).map(([k, v]) => `${v} ${SEC[k].toLowerCase()}`).join(", ")}.` : "Nothing new to decide in this range."}</p>
           <button type="button" class="rv-btn primary" id="rv-wz-go" ${open.length ? "" : "disabled"}>Start review</button></div></div>`;
       const go = $("rv-wz-go"); if (go) go.onclick = () => { WZ.queue = open.map(it => it.id); WZ.i = 0; WZ.ex = 0; WZ.open = true; renderWizard(); $("rv-wz").scrollIntoView({ block: "start" }); };
       return;
@@ -318,15 +316,15 @@
     const it = items.find(x => x.id === WZ.queue[WZ.i]);
     if (!it) { WZ.i++; renderWizard(); return; }
     const d = dec[it.id] || {}, opts = CHOICES[it.kind], prior = decidedBy(it);
-    const unit = it.kind === "style" || it.kind === "fix" ? "edit" : "post";
+    const unit = it.kind === "ff" ? "" : "edit";
     host.innerHTML = `<div class="sm-card rv-wz">
-      <div class="rv-wz-top"><span class="rv-wz-kind">${WZ.i + 1} of ${WZ.queue.length} · <b>${h(it.title)}</b> · ${it.n} ${unit}${it.n === 1 ? "" : "s"}</span>
+      <div class="rv-wz-top"><span class="rv-wz-kind">${WZ.i + 1} of ${WZ.queue.length} · <b>${h(it.title)}</b>${unit ? ` · ${it.n} ${unit}${it.n === 1 ? "" : "s"}` : ""}</span>
         <span class="rv-dots" aria-hidden="true">${WZ.queue.map((id, k) => `<i class="${k === WZ.i ? "cur" : dec[id] && dec[id].choice ? "done" : ""}"></i>`).join("")}</span></div>
       ${prior && prior.by === "you" && d.day !== today() ? `<p class="rv-standing">You decided ${day(prior.when)}: ${h(prior.text)}</p>` : ""}
       <div class="rv-wz-body">${exampleCard(it)}</div>
       <div class="rv-dec">
         <div class="rv-chips" role="group" aria-label="Decision">${opts.map(([v, t], k) => `<button type="button" data-v="${v}" class="${d.choice === v ? "on" : ""}" aria-pressed="${d.choice === v}"><kbd>${k + 1}</kbd>${h(t)}</button>`).join("")}<button type="button" data-skip="1"><kbd>${opts.length + 1}</kbd>Skip</button></div>
-        <textarea rows="1" id="rv-wz-note" placeholder="Note (optional)" aria-label="Note">${h(d.note || "")}</textarea></div>
+        <textarea rows="1" id="rv-wz-note" placeholder="${it.kind === "ff" ? "Which template? (optional)" : "Note (optional)"}" aria-label="Note">${h(d.note || "")}</textarea></div>
       <div class="rv-wz-nav"><button type="button" class="rv-btn quiet" id="rv-wz-close">Close</button>
         <button type="button" class="rv-btn" id="rv-wz-back" ${WZ.i ? "" : "disabled"}>← Back</button>
         <button type="button" class="rv-btn primary" id="rv-wz-next">Next →</button></div></div>`;
@@ -355,6 +353,29 @@
     else if (inCard && e.key === "ArrowLeft") { e.preventDefault(); WZ.ex = Math.max(0, (WZ.ex || 0) - 1); renderWizard(); }
   });
 
+  // By template case: sortable, small cases hidden, each row marked against the unedited goal.
+  let CS = { k: "unp", dir: 1, min: 5 }, CASES = [], CGOAL = 75;
+  function caseTable() {
+    const host = $("rv-cases"); if (!host) return;
+    const cols = [["name", "Template case"], ["posts", "Posts"], ["unp", "Sent unedited"], ["chg", "Share of draft changed"], [null, "Why edited (sample)"], [null, "vs goal"]];
+    const val = (o, k) => k === "name" ? caseName(o.t, o.c) : o[k] == null ? -1 : o[k];
+    const rows = CASES.filter(o => o.posts >= CS.min).sort((a, b) => { const x = val(a, CS.k), y = val(b, CS.k);
+      return (typeof x === "string" ? x.localeCompare(y) : x - y) * CS.dir || b.posts - a.posts; });
+    const hidden = CASES.length - rows.length, below = rows.filter(o => (o.unp || 0) < CGOAL).length;
+    host.innerHTML = `<div class="rv-cases-ctl"><span class="rv-sub">${below} of ${rows.length} below the ${CGOAL}% unedited goal</span>
+        <span class="seg-chips" role="group" aria-label="Minimum posts">${[[5, "5+ posts"], [10, "10+"], [1, "All"]].map(([v, t]) => `<button type="button" data-min="${v}" class="${CS.min === v ? "on" : ""}" aria-pressed="${CS.min === v}">${t}</button>`).join("")}</span></div>
+      <table><thead><tr>${cols.map(([k, t]) => k ? `<th aria-sort="${CS.k === k ? (CS.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" class="rv-sort" data-k="${k}">${t}${CS.k === k ? (CS.dir > 0 ? " ▲" : " ▼") : ""}</button></th>` : `<th>${t}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(o => { const ok = (o.unp || 0) >= CGOAL;
+        return `<tr><td>${h(caseName(o.t, o.c))}</td><td>${o.posts}</td>
+        <td><span class="rv-meter${ok ? " ok" : ""}"><i style="width:${o.unp || 0}%"></i></span>${fp(o.unp)}</td><td>${fp(o.chg)}</td>
+        <td><span class="rv-mini">${o.reasons.map((v, i) => v ? `<i style="flex:${v};background:${REASONS[i][2]}" title="${REASONS[i][1]}: ${v}"></i>` : "").join("")}</span><span class="rv-sub">${o.reasons.reduce((a, b) => a + b, 0) || ""}</span></td>
+        <td class="${ok ? "rv-ok" : (o.unp || 0) >= 50 ? "rv-close" : "rv-bad"}">${ok ? "OK" : (o.unp || 0) >= 50 ? "Close" : "Needs work"}</td></tr>`; }).join("")}</tbody></table>
+      ${hidden ? `<p class="rv-sub">${hidden} case${hidden === 1 ? "" : "s"} with fewer than ${CS.min} posts hidden.</p>` : ""}`;
+    host.querySelectorAll("[data-min]").forEach(x => x.onclick = () => { CS.min = +x.dataset.min; caseTable(); });
+    host.querySelectorAll(".rv-sort").forEach(x => x.onclick = () => { const k = x.dataset.k;
+      CS = { ...CS, k, dir: CS.k === k ? -CS.dir : (k === "name" || k === "unp" ? 1 : -1) }; caseTable(); });
+  }
+
   // Who's editing: every post per editor (desk timeline), and why their template edits happened (judged sample).
   function editorTable(b, judged, key) {
     const E = (R.editors || []).filter(r => r[0] >= b.from && r[0] <= b.to);
@@ -365,13 +386,14 @@
     const rows = Object.values(by).filter(o => o.posts >= 3).sort((a, b) => b.posts - a.posts);
     const verdict = o => { const n = o.r.reduce((a, b) => a + b, 0); if (n < 3) return `<span class="rv-sub">too few judged</span>`;
       const st = o.r[0] / n, fx = (o.r[1] + o.r[2]) / n;
-      return st >= .5 ? "Mostly style: training" : fx >= .5 ? "Mostly template fixes" : "Mixed"; };
+      return st >= .5 ? `<span class="rv-bad-s">Mostly style: send more as is</span>` : fx >= .5 ? "Mostly template fixes" : "Mixed"; };
     return `<div class="rv-cases-h"><h4 class="rv-h4">Who's editing</h4>${key}</div>
       <div class="sm-card hl-tbl rv-cases"><table>
-        <thead><tr><th>Editor</th><th>Posts to X</th><th>Edited</th><th>Why template posts were edited (sample)</th><th>Mostly</th></tr></thead>
+        <thead><tr><th>Editor</th><th>Posts to X</th><th>Edited</th><th class="rv-l">Why edited (sample)</th><th>Judged</th><th>Style</th><th>Read</th></tr></thead>
         <tbody>${rows.map(o => { const n = o.r.reduce((a, b) => a + b, 0);
           return `<tr><td>${h(o.who)}</td><td>${o.posts}</td><td>${fp(pct(o.edited, o.posts))}</td>
-            <td><span class="rv-mini wide">${o.r.map((v, i) => v ? `<i style="flex:${v};background:${REASONS[i][2]}" title="${REASONS[i][1]}: ${v}"></i>` : "").join("")}</span><span class="rv-sub">${n ? `${n} judged · ${fp(pct(o.r[0], n))} style` : ""}</span></td>
+            <td class="rv-l"><span class="rv-mini wide">${o.r.map((v, i) => v ? `<i style="flex:${v};background:${REASONS[i][2]}" title="${REASONS[i][1]}: ${v}"></i>` : "").join("")}</span></td>
+            <td>${n || "–"}</td><td>${n ? fp(pct(o.r[0], n)) : "–"}</td>
             <td>${verdict(o)}</td></tr>`; }).join("")}</tbody></table>
         <p class="rv-sub">Posts and Edited count every post the editor sent to X, any template or none. The reasons come from the judged sample.</p></div>`;
   }
@@ -386,11 +408,9 @@
     const edited = tpl.filter(p => p.x > 0), judged = edited.filter(p => p.reason);
     const prevJudged = R.posts.filter(p => inRange(p, pfrom, pto) && p.t !== "freeform" && p.x > 0 && p.reason);
     const cnt = (xs, k) => xs.filter(p => p.reason === k).length;
-    const fits = { existing: ff.filter(p => p.fit === "existing"), new: ff.filter(p => p.fit === "new"), one_off: ff.filter(p => p.fit === "one_off") };
-    const unjudgedFF = ff.filter(p => !p.fit).length;
     const ungrouped = judged.filter(p => p.reason === "style" && !p.pat).length;
     const C = R.catalog || {};
-    const items = buildItems(judged, fits);
+    const items = buildItems(judged, ff);
     if (!WZ.open) WZ.items = items; else WZ.items = items.concat(WZ.items.filter(x => !items.some(y => y.id === x.id)));
     const decided = items.filter(it => decidedBy(it));
 
@@ -415,19 +435,12 @@
 
     <section class="rv-step" aria-labelledby="rv-s1">
       <h3 class="rv-h" id="rv-s1">Step 1 · Did a template write it?</h3>
-      <div class="rv-g2">
+      <div>
         <div class="sm-card"><div class="lbl">Posts a template wrote</div>
           <div class="rv-big">${fp(cur.share)}<span class="rv-goal">goal ${G.template_share || 90}%</span></div>
           <div class="rv-d">${cur.tp} of ${cur.tp + cur.fp} posts · ${delta(cur.share, prev.share)}</div>
           <svg class="hl-chart" id="rv-c1" role="img" aria-label="Share of posts a template wrote, each day"></svg>
           <div class="hl-key"><span><i style="background:var(--green)"></i>7-day</span><span><i style="background:#3a4654;height:6px;width:6px;border-radius:50%"></i>Each day</span><span><i class="dash"></i>Goal</span></div></div>
-        <div class="sm-card"><div class="lbl">The ${cur.fp} posts a template didn't write</div>
-          <div class="rv-split">
-            ${[["existing", "A template fits", "the matching rules missed it", "var(--red)"], ["new", "Worth a new template", "repeatable news with no template", "#4493f8"], ["one_off", "One-offs", "fine as freeform", "#6b7888"]].map(([k, t, s, c]) =>
-              `<div><div class="rv-split-n"><i style="background:${c}"></i>${fits[k].length}</div><div class="rv-split-t">${t}</div><div class="rv-sub">${s}</div></div>`).join("")}
-          </div>
-          <div class="rv-bar" role="img" aria-label="Freeform posts by verdict">${[["existing", "var(--red)"], ["new", "#4493f8"], ["one_off", "#6b7888"]].map(([k, c]) => fits[k].length ? `<i style="flex:${fits[k].length};background:${c}"></i>` : "").join("")}</div>
-          <p class="rv-sub">${ff.length} of ${cur.fp} freeform posts are in the sample${unjudgedFF ? `; ${unjudgedFF} not judged yet (judged nightly)` : ""}.</p></div>
       </div>
     </section>
 
@@ -442,24 +455,19 @@
         <div class="sm-card"><div class="lbl">Why the ${cur.ts - cur.tu} edited template posts changed</div>
           <div class="rv-reasons">${REASONS.map(([k, t, c, s]) => { const v = cnt(judged, k), pv = prevJudged.length ? pct(cnt(prevJudged, k), prevJudged.length) : null;
             return `<div class="rv-reason"><div class="rv-reason-t"><i style="background:${c}"></i>${t}</div><div class="rv-reason-n">${fp(pct(v, judged.length))}</div>
-              <div class="rv-sub">${v} post${v === 1 ? "" : "s"}${pv != null ? ` · was ${fp(pv)}` : ""}</div><div class="rv-sub">${s}</div></div>`; }).join("")}</div>
+              <div class="rv-sub">${v} post${v === 1 ? "" : "s"}${pv != null ? ` · was ${fp(pv)}` : ""}</div><div class="rv-sub">${s}</div><div class="rv-owner${k === "style" ? " hot" : ""}">${REASONS.find(x => x[0] === k)[4]}</div></div>`; }).join("")}</div>
           <div class="rv-bar" role="img" aria-label="Edited template posts by reason">${REASONS.map(([k, , c]) => cnt(judged, k) ? `<i style="flex:${cnt(judged, k)};background:${c}"></i>` : "").join("")}</div>
           <p class="rv-sub">${judged.length} of ${cur.ts - cur.tu} edited posts are in the sample and judged${edited.length > judged.length ? ` (${edited.length - judged.length} more judged tonight)` : ""}. "Was" is the ${n} days before.</p></div>
       </div>
 
       <div class="rv-cases-h"><h4 class="rv-h4">By template case</h4>${reasonKey}</div>
-      <div class="sm-card hl-tbl rv-cases"><table>
-        <thead><tr><th>Template case</th><th>Posts</th><th>Sent unedited</th><th>Share of draft changed</th><th>Why edited (sample)</th></tr></thead>
-        <tbody>${caseRows.slice(0, 40).map(o => `<tr><td>${h(caseName(o.t, o.c))}</td><td>${o.posts}</td>
-          <td><span class="rv-meter"><i style="width:${o.unp || 0}%"></i></span>${fp(o.unp)}</td><td>${fp(o.chg)}</td>
-          <td><span class="rv-mini">${o.reasons.map((v, i) => v ? `<i style="flex:${v};background:${REASONS[i][2]}" title="${REASONS[i][1]}: ${v}"></i>` : "").join("")}</span><span class="rv-sub">${o.reasons.reduce((a, b) => a + b, 0) || ""}</span></td></tr>`).join("")}</tbody></table>
-        ${caseRows.length > 40 ? `<p class="rv-sub">${caseRows.length - 40} smaller cases not shown.</p>` : ""}</div>
+      <div class="sm-card hl-tbl rv-cases" id="rv-cases"></div>
       ${editorTable(b, judged, reasonKey)}
     </section>
 
     <section class="rv-step" aria-labelledby="rv-s3">
       <h3 class="rv-h" id="rv-s3">Takeaways</h3>
-      <ul class="sm-card rv-take">${takeaways(cur, prev, caseRows, judged, fits, items).map(t => `<li>${t}</li>`).join("")}</ul>
+      <ul class="sm-card rv-take">${takeaways(cur, prev, caseRows, judged, items).map(t => `<li>${t}</li>`).join("")}</ul>
     </section>
 
     <section class="rv-step" aria-labelledby="rv-s4">
@@ -471,8 +479,6 @@
           return `<li><div><b>${h(it.title)}</b> <span class="rv-count">${it.n} this range · ${h(SEC[it.kind])}</span>
             <div class="rv-sub">${d.by === "KOB" ? "KOB" : "You"}${d.when ? `, ${day(d.when)}` : ""}: ${h(d.text)}${d.note ? `. ${h(d.note)}` : ""}</div></div>
             <button type="button" class="rv-btn quiet" data-reopen="${h(it.id)}">Reopen</button></li>`; }).join("")}</ul></details>` : ""}
-      ${unjudgedFF ? `<details class="rv-fold sm-card"><summary>${unjudgedFF} freeform post${unjudgedFF === 1 ? "" : "s"} not judged yet</summary>${posts(ff.filter(p => !p.fit), { freeform: true }, 99)}</details>` : ""}
-      ${fits.one_off.length ? `<details class="rv-fold sm-card"><summary>${fits.one_off.length} one-off${fits.one_off.length === 1 ? "" : "s"}, fine as freeform</summary>${posts(fits.one_off, { freeform: true }, 99)}</details>` : ""}
       ${cnt(judged, "other") ? `<details class="rv-fold sm-card"><summary>${cnt(judged, "other")} other edit${cnt(judged, "other") === 1 ? "" : "s"} (typos, facts the template couldn't know)</summary>${posts(judged.filter(p => p.reason === "other"), {}, 99)}</details>` : ""}
     </section>
 
@@ -484,6 +490,7 @@
       <button type="button" class="rv-btn primary" id="rv-copy">Copy today's for Jira</button>
       <pre id="rv-md" hidden></pre>
     </div>`;
+    CASES = caseRows; CGOAL = G.template_unedited || 75; caseTable();
 
     // charts
     const rows = daily(b.from, b.to), t100 = [0, 25, 50, 75, 100], pf = v => v + "%", vf = v => `${Math.round(v)}%`;

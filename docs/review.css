@@ -168,3 +168,16 @@ body.sp-rev .wrap > :not(#pagetabs):not(#rev) { display: none !important; }
 .rv-wz-nav { justify-content: flex-end; }
 .rv-wz-nav #rv-wz-close { margin-right: auto; }
 @media (max-width: 560px) { .rv-ex { grid-template-columns: 1fr; } .rv-ex-meta, .rv-wz .rv-sug, .rv-wz .rv-rule { margin-left: 0; } }
+.rv-owner { margin-top: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+.rv-owner.hot { color: var(--red); }
+#rev #rv-c1 { height: 130px; }
+.rv-cases-ctl { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.rv-sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; }
+.rv-sort:hover { color: var(--text); }
+.rv-meter.ok i { background: var(--good); }
+#rev td.rv-ok { color: var(--good); font-weight: 600; }
+#rev td.rv-bad { color: var(--muted); }
+#rev td.rv-close { color: #d29922; }
+#rev th.rv-l, #rev td.rv-l { text-align: left; }
+#rev .rv-mini.wide { width: 180px; margin: 0; }
+.rv-bad-s { color: var(--red); }
