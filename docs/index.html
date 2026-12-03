@@ -590,6 +590,7 @@
   #sum svg.hl-chart { width: 100%; height: 180px; margin-top: 10px; }
   #sum svg.hl-chart.sm { height: 160px; }
   #sum svg.hl-chart text { font-size: 10.5px; }
+  .hl-foot { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--panel2); }
   .hl-key i.hl-trend-key { background: none !important; border-top: 1.5px dashed var(--muted); height: 0; opacity: .7; }
   .hl-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin-top: 6px; }
   .hl-key i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
@@ -3597,16 +3598,12 @@ function renderSummary() {
       <div class="hl-ctl"><span class="hl-ctl-l">Charts</span><div class="seg-chips hl-span" role="group" aria-label="Chart range">${[30, 90].map(x => `<button type="button" data-v="${x}" class="${x === hlSpan ? "on" : ""}" aria-pressed="${x === hlSpan}">${x} days</button>`).join("")}</div>
         <div class="seg-chips hl-line" role="group" aria-label="Chart line">${[["roll", "7-day avg"], ["day", "Each day"]].map(([v, t]) => `<button type="button" data-v="${v}" class="${v === hlLine ? "on" : ""}" aria-pressed="${v === hlLine}">${t}</button>`).join("")}</div></div></div>
 
-    <div class="hl-g2 hl-hero">
+    <div class="hl-hero">
       <div class="sm-card"><div class="lbl">Median behind Underdog</div><div class="hl-big">${hlGap(rc.median)}</div>
         <div class="hl-d">${hlDelta(rc.median, rp.median, { time: true, lowerBetter: true, w, priorN: rp.n })}</div>
-        <svg class="hl-chart sm" id="hl-gap" role="img" aria-label="Median gap behind Underdog, last ${hlSpan} days"></svg>
-        <div class="hl-key"><span><i style="background:var(--red)"></i>${hlLine === "day" ? "Each day" : "7-day median"}, last ${hlSpan} days</span><span><i class="hl-trend-key"></i>Trend</span></div></div>
-      <div class="sm-card"><div class="lbl">Stories we post first</div><div class="hl-big">${hlPct(rc.rw_first_pct)}</div>
-        <div class="hl-d">${hlDelta(rc.rw_first_pct, rp.rw_first_pct, { w, priorN: rp.n })}</div>
-        <div class="hl-d hl-vs">Tied within a minute: ${hlPct(rc.tie_pct)} (was ${hlPct(rp.tie_pct)}) · Underdog first: ${hlPct(rc.ud_first_pct)}</div>
-        <svg class="hl-chart sm" id="hl-first" role="img" aria-label="Share of stories we post first, last ${hlSpan} days"></svg>
-        <div class="hl-key"><span><i style="background:var(--green)"></i>${hlLine === "day" ? "Each day" : "7-day share"}, last ${hlSpan} days</span><span><i class="hl-trend-key"></i>Trend</span></div></div>
+        <svg class="hl-chart" id="hl-gap" role="img" aria-label="Median gap behind Underdog, last ${hlSpan} days"></svg>
+        <div class="hl-key"><span><i style="background:var(--red)"></i>${hlLine === "day" ? "Each day" : "7-day median"}, last ${hlSpan} days</span><span><i class="hl-trend-key"></i>Trend</span></div>
+        <div class="hl-d hl-vs hl-foot">We post first on <b>${hlPct(rc.rw_first_pct)}</b> of stories, ${hlDelta(rc.rw_first_pct, rp.rw_first_pct, { w, priorN: rp.n })} · tied within a minute: ${hlPct(rc.tie_pct)} (was ${hlPct(rp.tie_pct)}) · Underdog first: ${hlPct(rc.ud_first_pct)}</div></div>
     </div>
 
     ${H.uses_templates === false ? hlNoTpl(tc, tpr, tpN, sc, sp, rc, rp, w) : `<h3 class="hl-h">How we close the gap</h3>
@@ -3681,8 +3678,6 @@ function hlDraw() {
   const span = H.race.rolling.slice(-hlSpan), roll = span.slice(Math.max(0, span.findIndex(r => r[gi] != null || r[fi] != null)));
   const ga = hlAxis(roll.map(r => r[gi]), [30, 60, 120, 300, 600], 5);
   hlChart(document.getElementById("hl-gap"), { rows: roll, lo: ga.lo, hi: ga.hi, invert: true, ticks: ga.ticks, trend: true, tf: v => v > 0 ? "+" + dkFmt(v) : v < 0 ? "−" + dkFmt(-v) : "0:00", vf: v => { const r = Math.round(v); return r > 0 ? `${dkFmt(r)} behind` : r < 0 ? `${dkFmt(-r)} ahead` : "tied"; }, dotTip: nTip, series: [{ get: r => r[gi], color: "var(--red)", name: day ? "That day's median" : "7-day median" }] });
-  const fa = hlAxis(roll.map(r => r[fi]).concat(0), [1, 2, 5, 10, 20, 25]);
-  hlChart(document.getElementById("hl-first"), { rows: roll, lo: fa.lo, hi: fa.hi, ticks: fa.ticks, trend: true, tf: v => v + "%", vf: hlPctX, dotTip: nTip, series: [{ get: r => r[fi], color: "var(--green)", name: day ? "That day" : "7-day share" }] });
   if (H.templates && H.uses_templates !== false) {
     const td2 = H.templates.daily, o = w === 7 ? 3 : 6, t100 = [0, 25, 50, 75, 100], pf = v => v + "%";
     hlChart(document.getElementById("hl-c1"), { rows: td2, lo: 0, hi: 100, ticks: t100, tf: pf, vf: hlPctX, goal: G.template_share, dots: r => r[1] + r[2] ? 100 * r[1] / (r[1] + r[2]) : null,
