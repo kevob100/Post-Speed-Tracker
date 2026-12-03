@@ -248,7 +248,9 @@
     // Last: each freeform post on its own. Should a template have written it?
     ffPosts.forEach(p => items.push({ id: "ff:" + p.id, kind: "ff", title: "Freeform", list: [p],
       t: p.fit === "existing" && p.ftype ? "catalog" : null, c: p.ftype }));
-    items.forEach(it => { it.n = it.list.length; it.ex = it.list[0]; });
+    // KOB's examples first (he runs the review), then newest.
+    const kob = p => p.ed === "Kevin O'Brien" ? 0 : 1;
+    items.forEach(it => { it.list = [...it.list].sort((a, b) => kob(a) - kob(b) || (a.at < b.at ? 1 : -1)); it.n = it.list.length; it.ex = it.list[0]; });
     return items;
   }
   // Decided = you answered it before, or a standing KOB call covers it. Either way the wizard skips it.
@@ -290,7 +292,7 @@
     return `<dl class="rv-ex">
         ${p.d && (!ff || p.d !== p.p) ? `<dt>${ff ? "AI draft" : "Draft"}</dt><dd class="rv-ex-d">${h(p.d)}</dd>` : ""}
         <dt>Posted</dt><dd>${h(p.p)}</dd></dl>
-      <div class="rv-ex-meta"><span>${h(who)}</span>${xs.length > 1 ? `<span class="rv-ex-nav"><button type="button" class="rv-icon" id="rv-ex-prev" aria-label="Previous example" ${k ? "" : "disabled"}>‹</button>${k + 1} of ${xs.length} examples<button type="button" class="rv-icon" id="rv-ex-next" aria-label="Next example" ${k < xs.length - 1 ? "" : "disabled"}>›</button></span>` : ""}</div>
+      <div class="rv-ex-meta"><span>${h(who)}${p.src ? ` · <a href="https://x.com/i/status/${h(p.src)}" target="_blank" rel="noopener">Source tweet ↗</a>` : ""}</span>${xs.length > 1 ? `<span class="rv-ex-nav"><button type="button" class="rv-icon" id="rv-ex-prev" aria-label="Previous example" ${k ? "" : "disabled"}>‹</button>${k + 1} of ${xs.length} examples<button type="button" class="rv-icon" id="rv-ex-next" aria-label="Next example" ${k < xs.length - 1 ? "" : "disabled"}>›</button></span>` : ""}</div>
       ${sug ? `<p class="rv-sug">${h(sug)}</p>` : ""}
       ${it.t ? ruleBox(it.t, it.c).replace("Template rule:", "Show rule:") : ""}`;
   }

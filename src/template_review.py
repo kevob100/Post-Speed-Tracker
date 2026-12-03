@@ -199,15 +199,18 @@ def build(data_dir: Path, docs_dir: Path, now: datetime, cfg: dict | None = None
     eds, races = [], []
     ep = data_dir / "desk_editors.enc.json"
     if ep.exists():
-        rows_e = sorted(review_crypto.decrypt(json.loads(ep.read_text()), pw).values(), key=lambda r: r["at"])
+        rows_e = sorted(({**v, "src": re.sub(r"^split_(\d+)_.*$", r"\1", k)} for k, v in
+                         review_crypto.decrypt(json.loads(ep.read_text()), pw).items()), key=lambda r: r["at"])
         times = [parse_dt(r["at"]) for r in rows_e]
         import bisect
         for p in posts:
             t = parse_dt(p["at"])
             i = bisect.bisect_left(times, t - timedelta(seconds=2))
-            hits = [rows_e[j]["by"] for j in range(i, len(times)) if times[j] <= t + timedelta(seconds=2)]
-            if len(set(hits)) == 1:
-                p["ed"] = hits[0]
+            hits = [rows_e[j] for j in range(i, len(times)) if times[j] <= t + timedelta(seconds=2)]
+            if len({x["by"] for x in hits}) == 1:
+                p["ed"] = hits[0]["by"]
+                if len(hits) == 1 and hits[0]["src"].isdigit():
+                    p["src"] = hits[0]["src"]  # the source tweet the desk posted from
         # Every post (not just the sample): [UTC day, editor, edited yes/no, Add Line].
         eds = [[r["at"][:10], r["by"], r.get("edited") == "yes", r.get("manual")] for r in rows_e if r["at"][:10] >= start]
         # Races with Underdog (both posted, within the score window): [UTC day, editor, seconds RW ahead (+) or behind (-)].
