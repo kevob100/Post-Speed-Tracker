@@ -193,7 +193,23 @@ def build(data_dir: Path, docs_dir: Path, now: datetime, cfg: dict | None = None
         posts.append(p)
     posts.sort(key=lambda p: p["at"], reverse=True)
 
-    payload = {"generated": now.isoformat(), "days": DAYS, "cases": cases, "posts": posts,
+    # Who posted it: the desk timeline's X post time matched to the example's post time (within 2s, one match only).
+    eds = []
+    ep = data_dir / "desk_editors.enc.json"
+    if ep.exists():
+        rows_e = sorted(review_crypto.decrypt(json.loads(ep.read_text()), pw).values(), key=lambda r: r["at"])
+        times = [parse_dt(r["at"]) for r in rows_e]
+        import bisect
+        for p in posts:
+            t = parse_dt(p["at"])
+            i = bisect.bisect_left(times, t - timedelta(seconds=2))
+            hits = [rows_e[j]["by"] for j in range(i, len(times)) if times[j] <= t + timedelta(seconds=2)]
+            if len(set(hits)) == 1:
+                p["ed"] = hits[0]
+        # Every post (not just the sample): [UTC day, editor, edited yes/no, Add Line].
+        eds = [[r["at"][:10], r["by"], r.get("edited") == "yes", r.get("manual")] for r in rows_e if r["at"][:10] >= start]
+
+    payload = {"generated": now.isoformat(), "days": DAYS, "cases": cases, "posts": posts, "editors": eds,
                "catalog": catalog_mod.load(data_dir),
                "standing": (cfg or {}).get("review_standing_calls") or [],
                "goals": (cfg or {}).get("goals") or {}}
