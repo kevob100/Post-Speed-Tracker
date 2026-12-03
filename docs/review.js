@@ -498,7 +498,7 @@
     CASES = caseRows; CGOAL = G.template_unedited || 75; caseTable();
 
     // charts
-    const rows = daily(b.from, b.to), t100 = [0, 25, 50, 75, 100], pf = v => v + "%", vf = v => `${Math.round(v)}%`;
+    const cfrom = b.from < addD(b.to, -29) ? b.from : addD(b.to, -29), rows = daily(cfrom, b.to), t100 = [0, 25, 50, 75, 100], pf = v => v + "%", vf = v => `${Math.round(v)}%`;
     if (typeof hlChart === "function") {
       hlChart($("rv-c1"), { rows, lo: 0, hi: 100, ticks: t100, tf: pf, vf, goal: G.template_share || 90, dots: r => r[1],
         dotTip: r => r[6] ? `That day: ${vf(r[1])} (${r[5]} of ${r[6]} posts)` : "No posts", series: [{ get: r => r[3], color: "var(--green)", name: "7-day" }] });
