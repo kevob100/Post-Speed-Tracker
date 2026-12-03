@@ -1,0 +1,48 @@
+name: review-refresh
+
+# Manual: re-run only the Review tab's AI labelling (edit reasons, style patterns, freeform fit)
+# and rebuild its encrypted data. No X, no Slack. Pages deploys from the push below.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Label and rebuild
+        env:
+          PYTHONUNBUFFERED: "1"
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REVIEW_PASSWORD: ${{ secrets.REVIEW_PASSWORD }}
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          from src import template_edits, template_review
+          from src.config import load_config, sport_data_dir, sport_docs_dir
+          cfg = load_config(); ds = cfg["sports"]["nfl"]["desk_speed"]
+          d, docs, now = sport_data_dir("nfl"), sport_docs_dir("nfl"), datetime.now(timezone.utc)
+          print(template_edits.classify(d))
+          print(template_review.judge(d, now, limit=400))
+          print(template_review.build(d, docs, now, ds))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data/nfl docs/data/nfl/review.enc.json
+          git commit -m "review-refresh: relabel edits, rebuild review data" || exit 0
+          git pull --rebase -q && git push
