@@ -12,8 +12,8 @@
   ];
   const RC = Object.fromEntries(REASONS.map(r => [r[0], r]));
   const CHOICES = {
-    style: [["either", "Either is fine: send as is"], ["template", "Template switches to the edited wording"], ["vary", "Template varies between both"]],
-    fix: [["change", "Change the rule"], ["desk", "Draft was fine: send as is"], ["skip", "No change"]],
+    style: [["template", "Fix the template"], ["either", "Draft was fine"]],
+    fix: [["change", "Fix the template"], ["desk", "Draft was fine"]],
     existing: [["match", "Fix the matching rule"], ["leave", "Fine as freeform"]],
     new: [["new", "Add a template"], ["leave", "Fine as freeform"]],
   };
@@ -112,38 +112,67 @@
   }
 
   // ------------------------------------------------------------ decisions
-  function save() { try { localStorage.setItem(DEC_KEY, JSON.stringify(dec)); } catch (e) { /* private window */ } tray(); }
-  function decide(id, kind, title, n, ex) {
-    const d = dec[id] || {}, opts = CHOICES[kind];
-    return `<div class="rv-dec" data-id="${h(id)}" data-kind="${kind}" data-title="${h(title)}" data-n="${n}" data-ex="${h(JSON.stringify(ex || null))}">
-      <div class="rv-chips" role="group" aria-label="Decision for ${h(title)}">${opts.map(([v, t]) => `<button type="button" data-v="${v}" class="${d.choice === v ? "on" : ""}" aria-pressed="${d.choice === v}">${h(t)}</button>`).join("")}</div>
-      <textarea rows="1" placeholder="Note for the ticket (what to change, exact wording)" aria-label="Note for ${h(title)}">${h(d.note || "")}</textarea></div>`;
+  // dec[id] = { kind, title, n, choice, note, ex, ts, day }. Saved to localStorage and, once linked,
+  // to a local JSON file (Chrome's File System Access API) on every change, so nothing gets lost.
+  const today = () => new Date().toLocaleDateString("en-CA");
+  let fileHandle = null, fileState = "none", writeTimer = null;   // fileState: none | linked | needs-permission | error | unsupported
+  const idb = (op, val) => new Promise(res => {
+    try {
+      const rq = indexedDB.open("pst-review", 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore("kv");
+      rq.onsuccess = () => { const tx = rq.result.transaction("kv", op === "get" ? "readonly" : "readwrite"), st = tx.objectStore("kv");
+        const r = op === "get" ? st.get("file") : st.put(val, "file"); r.onsuccess = () => res(r.result); r.onerror = () => res(null); };
+      rq.onerror = () => res(null);
+    } catch (e) { res(null); }
+  });
+  function merge(other) {
+    Object.entries(other || {}).forEach(([id, d]) => { if (!dec[id] || (d.ts || "") > (dec[id].ts || "")) dec[id] = d; });
   }
-  function wireDecisions(host) {
-    host.querySelectorAll(".rv-dec").forEach(el => {
-      const id = el.dataset.id, base = () => ({ kind: el.dataset.kind, title: el.dataset.title, n: +el.dataset.n, ex: JSON.parse(el.dataset.ex || "null"), range: bounds() });
-      el.querySelectorAll(".rv-chips button").forEach(b => b.onclick = () => {
-        const cur = dec[id] || {}, choice = cur.choice === b.dataset.v ? null : b.dataset.v;
-        if (!choice && !cur.note) delete dec[id]; else dec[id] = { ...cur, ...base(), choice };
-        el.querySelectorAll(".rv-chips button").forEach(x => { const on = x.dataset.v === choice; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
-        save();
-      });
-      const ta = el.querySelector("textarea");
-      const grow = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
-      ta.oninput = () => { grow(); const cur = dec[id] || {}; const note = ta.value.trim();
-        if (!note && !cur.choice) delete dec[id]; else dec[id] = { ...cur, ...base(), note }; save(); };
-      grow();
-    });
+  async function readFile() {
+    try { const txt = await (await fileHandle.getFile()).text(); if (txt.trim()) merge((JSON.parse(txt) || {}).decisions); } catch (e) { /* empty or new file */ }
+  }
+  function writeFile() {
+    if (!fileHandle || fileState !== "linked") return;
+    clearTimeout(writeTimer);
+    writeTimer = setTimeout(async () => {
+      try { const w = await fileHandle.createWritable(); await w.write(JSON.stringify({ updated: new Date().toISOString(), decisions: dec }, null, 1)); await w.close(); fileState = "linked"; }
+      catch (e) { fileState = "error"; }
+      tray();
+    }, 250);
+  }
+  async function initFile() {
+    if (!window.showSaveFilePicker) { fileState = "unsupported"; return; }
+    fileHandle = await idb("get");
+    if (!fileHandle) { fileState = "none"; return; }
+    const p = await fileHandle.queryPermission({ mode: "readwrite" }).catch(() => "denied");
+    if (p === "granted") { fileState = "linked"; await readFile(); saveLocal(); } else fileState = "needs-permission";
+  }
+  async function linkFile() {
+    try {
+      fileHandle = await window.showSaveFilePicker({ suggestedName: "decisions.json", types: [{ description: "JSON", accept: { "application/json": [".json"] } }] });
+      await idb("put", fileHandle); fileState = "linked"; await readFile(); save(); render();
+    } catch (e) { /* picker cancelled */ }
+  }
+  async function reconnectFile() {
+    const p = await fileHandle.requestPermission({ mode: "readwrite" }).catch(() => "denied");
+    if (p === "granted") { fileState = "linked"; await readFile(); save(); render(); }
+  }
+  function saveLocal() { try { localStorage.setItem(DEC_KEY, JSON.stringify(dec)); } catch (e) { /* private window */ } }
+  function save() { saveLocal(); writeFile(); tray(); }
+  function setDec(id, base, patch) {
+    const cur = dec[id] || {}, next = { ...cur, ...base, ...patch, ts: new Date().toISOString(), day: today() };
+    if (!next.choice && !next.note) delete dec[id]; else dec[id] = next;
+    save();
   }
   function label(kind, v) { const o = (CHOICES[kind] || []).find(x => x[0] === v); return o ? o[1] : ""; }
-  function markdown() {
-    const b = bounds(), items = Object.values(dec);
-    const sec = { style: "Style edits", fix: "Template wording and matching", existing: "Posts a template should have written", new: "New templates" };
-    let md = `Template review, NFL, ${day(b.from)}–${day(b.to)}\n`;
-    for (const k of Object.keys(sec)) {
+  const SEC = { style: "Style edits", fix: "Template wording and matching", existing: "Posts a template should have written", new: "New templates" };
+  function markdown(all) {
+    const b = bounds(), items = Object.values(dec).filter(x => all || x.day === today());
+    let md = `Template review, NFL, ${day(b.from)}–${day(b.to)}${all ? " (every decision on file)" : ""}\n`;
+    for (const k of Object.keys(SEC)) {
       const xs = items.filter(x => x.kind === k);
       if (!xs.length) continue;
-      md += `\n${sec[k]}\n`;
+      md += `\n${SEC[k]}\n`;
       xs.forEach(x => {
         md += `- ${x.title} (${x.n} post${x.n === 1 ? "" : "s"})${x.choice ? `: ${label(k, x.choice)}` : ""}${x.note ? `. ${x.note}` : ""}\n`;
         if (x.ex && x.ex.p) md += `  e.g. ${x.ex.d ? `Draft: ${x.ex.d.replace(/\n+/g, " ")} | ` : ""}Posted: ${x.ex.p.replace(/\n+/g, " ")}\n`;
@@ -153,10 +182,16 @@
   }
   function tray() {
     const el = $("rv-tray"); if (!el) return;
-    const n = Object.values(dec).filter(x => x.choice || x.note).length;
-    el.querySelector(".rv-tray-n").textContent = n ? `${n} decision${n === 1 ? "" : "s"} noted` : "No decisions yet";
-    el.querySelectorAll("button").forEach(b => b.disabled = !n);
-    const pre = $("rv-md"); if (pre && !pre.hidden) pre.textContent = markdown();
+    const n = Object.values(dec).filter(x => x.day === today()).length, total = Object.keys(dec).length;
+    el.querySelector(".rv-tray-n").textContent = n ? `${n} decided today` : total ? `${total} decision${total === 1 ? "" : "s"} on file, none today` : "No decisions yet";
+    $("rv-copy").disabled = !n; $("rv-show").disabled = !total;
+    const f = $("rv-file"), map = {
+      linked: [`Saving to ${fileHandle && fileHandle.name}`, "ok", null],
+      none: ["Link save file", "", "link"], "needs-permission": [`Reconnect ${fileHandle && fileHandle.name}`, "warn", "reconnect"],
+      error: ["Couldn't write the file: reconnect", "warn", "reconnect"], unsupported: ["Saved in this browser only", "", null] };
+    const [txt, cls, act] = map[fileState] || map.none;
+    f.textContent = txt; f.className = `rv-file ${cls}`; f.disabled = !act; f.dataset.act = act || "";
+    const pre = $("rv-md"); if (pre && !pre.hidden) pre.textContent = markdown(true);
   }
 
   // ------------------------------------------------------------ pieces
@@ -169,29 +204,177 @@
   }
   function post(p, opts = {}) {
     const edited = p.x > 0;
-    const meta = [day(p.at), opts.showCase !== false && p.t !== "freeform" ? caseName(p.t, p.c) : "", p.m ? "Add Line" : "", edited ? `${Math.round(p.x * 100)}% changed` : "sent as is"].filter(Boolean).join(" · ");
+    const meta = [day(p.at), opts.showCase !== false && p.t !== "freeform" ? caseName(p.t, p.c) : "", p.m ? "Add Line" : "", opts.freeform ? "" : edited ? `${Math.round(p.x * 100)}% changed` : "sent as is"].filter(Boolean).join(" · ");
     const body = opts.freeform ? `<div class="rv-txt">${h(p.p)}</div>${p.d && p.d !== p.p ? `<div class="rv-sub">AI draft: ${h(p.d)}</div>` : ""}`
+      : p.x > .35 ? `<div class="rv-sub rv-was">Draft: ${h(p.d)}</div><div class="rv-txt">Posted: ${h(p.p)}</div>`
       : `<div class="rv-txt rv-diff">${edited ? diff(p.d, p.p) : h(p.p)}</div>`;
-    const why = opts.why ? `<div class="rv-sub">${h(opts.why)}</div>` : "";
-    return `<li class="rv-post"><div class="rv-meta">${h(meta)}</div>${body}${why}</li>`;
+    return `<li class="rv-post"><div class="rv-meta">${h(meta)}</div>${body}</li>`;
   }
   function posts(list, opts, show = 3) {
     if (!list.length) return "";
     const head = list.slice(0, show).map(p => post(p, opts)).join(""), rest = list.slice(show);
     return `<ul class="rv-posts">${head}</ul>${rest.length ? `<details class="rv-more"><summary>${rest.length} more</summary><ul class="rv-posts">${rest.map(p => post(p, opts)).join("")}</ul></details>` : ""}`;
   }
-  function ruleBox(t, c) {
+  function ruleBox(t, c, open) {
     const r = rule(t, c);
     if (!r) return `<p class="rv-sub">No rule on file for ${h(caseName(t, c))}.</p>`;
-    return `<details class="rv-rule"><summary>Template rule: ${h(r.title)}${r.section ? ` <span>${h(r.section)}</span>` : ""}</summary>
+    return `<details class="rv-rule"${open ? " open" : ""}><summary>Template rule: ${h(r.title)}${r.section ? ` <span>${h(r.section)}</span>` : ""}</summary>
       <div class="rv-rule-body">${r.lines.map(l => `<p>${h(l)}</p>`).join("")}</div></details>`;
   }
-  function standing(pattern) {
+  // A call made before this tool existed (config review_standing_calls), matched on the pattern's words.
+  function standingFor(pattern) {
     const p = (pattern || "").toLowerCase();
-    const s = (R.standing || []).find(x => (x.match || []).some(m => p.includes(String(m).toLowerCase())));
-    return s ? `<p class="rv-standing">Already decided ${s.when ? day(s.when) : ""}: ${h(s.call)}</p>` : "";
+    return (R.standing || []).find(x => (x.match || []).some(m => p.includes(String(m).toLowerCase()))) || null;
   }
-  const group = (xs, key) => { const m = new Map(); xs.forEach(x => { const k = key(x) || "Not grouped yet (labels come with the nightly run)"; (m.get(k) || m.set(k, []).get(k)).push(x); }); return [...m.entries()].sort((a, b) => b[1].length - a[1].length); };
+  const NOT_GROUPED = "Not grouped yet (labels come with the nightly run)";
+  const group = (xs, key) => { const m = new Map(); xs.forEach(x => { const k = key(x) || NOT_GROUPED; (m.get(k) || m.set(k, []).get(k)).push(x); }); return [...m.entries()].sort((a, b) => b[1].length - a[1].length); };
+
+  // Everything that takes a decision, in review order: style, then wording/matching, then freeform.
+  function buildItems(judged, fits) {
+    const items = [];
+    group(judged.filter(p => p.reason === "style"), p => p.pat).forEach(([pat, xs]) => {
+      if (pat === NOT_GROUPED) return;
+      items.push({ id: "style:" + pat, kind: "style", title: pat, list: xs, cases: [...new Set(xs.map(p => caseName(p.t, p.c)))], t: xs[0].t, c: xs[0].c, sug: xs[0].sug, standing: standingFor(pat) });
+    });
+    group(judged.filter(p => p.reason === "template" || p.reason === "wrong_match"), p => p.t + "|" + p.c).forEach(([k, xs]) => {
+      const [t, c] = k.split("|");
+      items.push({ id: "fix:" + k, kind: "fix", title: caseName(t, c), list: xs, t, c, pats: group(xs, p => p.pat),
+        mix: ["template", "wrong_match"].map(r => [r, xs.filter(p => p.reason === r).length]).filter(x => x[1]) });
+    });
+    group(fits.existing, p => p.ftype).forEach(([type, xs]) => items.push({ id: "ff-existing:" + type, kind: "existing", title: type, list: xs, t: "catalog", c: type, why: xs[0].fwhy }));
+    group(fits.new, p => p.fpat || p.ftype).forEach(([pat, xs]) => items.push({ id: "ff-new:" + pat, kind: "new", title: pat, list: xs, proposed: xs[0].ftype }));
+    items.forEach(it => { it.n = it.list.length; it.ex = it.list[0]; });
+    return items;
+  }
+  // Decided = you answered it before, or a standing KOB call covers it. Either way the wizard skips it.
+  function decidedBy(it) {
+    const d = dec[it.id];
+    if (d && d.choice) return { by: "you", when: d.day, text: label(it.kind, d.choice), note: d.note };
+    if (it.standing) return { by: "KOB", when: it.standing.when, text: it.standing.call };
+    return null;
+  }
+
+  // ------------------------------------------------------------ takeaways (computed for the range shown)
+  function takeaways(cur, prev, caseRows, judged, fits, items) {
+    const out = [], n = span(bounds().from, bounds().to);
+    const move = (a, b) => a == null || b == null ? "" : Math.round(a - b) > 0 ? `, up ${Math.round(a - b)} pts on the ${n} days before` : Math.round(a - b) < 0 ? `, down ${Math.round(b - a)} pts on the ${n} days before` : ", flat on the period before";
+    out.push(`Templates wrote <b>${fp(cur.share)}</b> of posts (${cur.tp} of ${cur.tp + cur.fp})${move(cur.share, prev.share)}.`);
+    out.push(`<b>${fp(cur.unedited)}</b> of template posts went out unedited (${cur.tu} of ${cur.ts})${move(cur.unedited, prev.unedited)}.`);
+    const bad = caseRows.filter(o => o.scored >= 5 && (o.unp || 0) <= 15).sort((a, b) => b.scored - a.scored).slice(0, 4);
+    if (bad.length) { const s = bad.reduce((a, o) => a + o.scored, 0), u = bad.reduce((a, o) => a + o.un, 0), chg = bad.reduce((a, o) => a + o.dist, 0) / s * 100;
+      out.push(`Almost never sent as is: ${bad.map(o => `<b>${h(caseName(o.t, o.c))}</b>`).join(", ")}. ${u} of ${s} unedited; editors change about ${fp(chg)} of each draft.`); }
+    const good = caseRows.filter(o => o.scored >= 5 && (o.unp || 0) >= 50).sort((a, b) => b.unp - a.unp).slice(0, 3);
+    if (good.length) out.push(`Holding up: ${good.map(o => `${h(caseName(o.t, o.c))} (${fp(o.unp)})`).join(", ")}.`);
+    if (judged.length) {
+      const st = judged.filter(p => p.reason === "style"), top = group(st, p => p.pat).filter(([k]) => k !== NOT_GROUPED)[0];
+      out.push(`Style-only edits are <b>${fp(pct(st.length, judged.length))}</b> of judged edits${top ? `; the most common is <b>${h(top[0])}</b> (${top[1].length})` : ""}.`);
+    }
+    const settled = items.filter(it => { const d = decidedBy(it); return d && (it.standing || ["either", "desk", "leave"].includes((dec[it.id] || {}).choice)); });
+    const again = settled.reduce((a, it) => a + it.n, 0);
+    if (again) out.push(`The desk made <b>${again} edit${again === 1 ? "" : "s"}</b> you've already called fine as is (${settled.slice(0, 3).map(it => h(it.title)).join(", ")}). That's a desk habit, not a template fix.`);
+    if (fits.existing.length) { const top = group(fits.existing, p => p.ftype)[0];
+      out.push(`${fits.existing.length} freeform post${fits.existing.length === 1 ? "" : "s"} in the sample fit an existing template (most often <b>${h(top[0])}</b>).`); }
+    return out;
+  }
+
+  // ------------------------------------------------------------ wizard
+  let WZ = { open: false, queue: [], i: 0, items: [] };
+  // One example at a time: draft and posted on two plain lines, who posted it, the suggested fix; the rule on demand.
+  function exampleCard(it) {
+    const xs = it.list, k = Math.min(WZ.ex || 0, xs.length - 1), p = xs[k], ff = it.kind === "existing" || it.kind === "new";
+    const who = [p.ed, day(p.at)].filter(Boolean).join(" · ");
+    const sug = p.sug || (it.kind === "existing" && p.fwhy ? `Fits ${it.title}: ${p.fwhy}` : it.kind === "new" && it.proposed ? `New type: ${it.proposed}` : "");
+    return `<dl class="rv-ex">
+        ${p.d && (!ff || p.d !== p.p) ? `<dt>${ff ? "AI draft" : "Draft"}</dt><dd class="rv-ex-d">${h(p.d)}</dd>` : ""}
+        <dt>Posted</dt><dd>${h(p.p)}</dd></dl>
+      <div class="rv-ex-meta"><span>${h(who)}</span>${xs.length > 1 ? `<span class="rv-ex-nav"><button type="button" class="rv-icon" id="rv-ex-prev" aria-label="Previous example" ${k ? "" : "disabled"}>‹</button>${k + 1} of ${xs.length} examples<button type="button" class="rv-icon" id="rv-ex-next" aria-label="Next example" ${k < xs.length - 1 ? "" : "disabled"}>›</button></span>` : ""}</div>
+      ${sug ? `<p class="rv-sug">${h(sug)}</p>` : ""}
+      ${it.t ? ruleBox(it.t, it.c).replace("Template rule:", "Show rule:") : ""}`;
+  }
+  function renderWizard() {
+    const host = $("rv-wz"); if (!host) return;
+    const items = WZ.items, open = items.filter(it => !decidedBy(it)), done = items.filter(it => decidedBy(it));
+    if (!WZ.open) {
+      host.innerHTML = `<div class="sm-card rv-wz-start">
+        <div><div class="rv-wz-n">${open.length}</div><div class="rv-sub">to decide</div></div>
+        <div><div class="rv-wz-n quiet">${done.length}</div><div class="rv-sub">already decided</div></div>
+        <div class="rv-wz-start-c"><p>${open.length ? `One at a time: ${["style", "fix", "existing", "new"].map(k => [k, open.filter(it => it.kind === k).length]).filter(x => x[1]).map(([k, v]) => `${v} ${SEC[k].toLowerCase()}`).join(", ")}.` : "Nothing new to decide in this range."}</p>
+          <button type="button" class="rv-btn primary" id="rv-wz-go" ${open.length ? "" : "disabled"}>Start review</button></div></div>`;
+      const go = $("rv-wz-go"); if (go) go.onclick = () => { WZ.queue = open.map(it => it.id); WZ.i = 0; WZ.ex = 0; WZ.open = true; renderWizard(); $("rv-wz").scrollIntoView({ block: "start" }); };
+      return;
+    }
+    if (WZ.i >= WZ.queue.length) {
+      const answered = WZ.queue.filter(id => dec[id] && dec[id].choice).length;
+      host.innerHTML = `<div class="sm-card rv-wz-done"><h4>Done: ${answered} of ${WZ.queue.length} answered</h4>
+        <p class="rv-sub">Copy today's decisions from the bar below to turn them into Jira tickets.</p>
+        <div class="rv-wz-nav"><button type="button" class="rv-btn" id="rv-wz-back">← Back</button>
+        ${WZ.queue.length > answered ? `<button type="button" class="rv-btn" id="rv-wz-skipped">Go through the ${WZ.queue.length - answered} skipped</button>` : ""}
+        <button type="button" class="rv-btn quiet" id="rv-wz-close">Close</button></div></div>`;
+      $("rv-wz-back").onclick = () => { WZ.i = WZ.queue.length - 1; renderWizard(); };
+      const sk = $("rv-wz-skipped"); if (sk) sk.onclick = () => { WZ.queue = WZ.queue.filter(id => !(dec[id] && dec[id].choice)); WZ.i = 0; renderWizard(); };
+      $("rv-wz-close").onclick = () => { WZ.open = false; render(); };
+      return;
+    }
+    const it = items.find(x => x.id === WZ.queue[WZ.i]);
+    if (!it) { WZ.i++; renderWizard(); return; }
+    const d = dec[it.id] || {}, opts = CHOICES[it.kind], prior = decidedBy(it);
+    const unit = it.kind === "style" || it.kind === "fix" ? "edit" : "post";
+    host.innerHTML = `<div class="sm-card rv-wz">
+      <div class="rv-wz-top"><span class="rv-wz-kind">${WZ.i + 1} of ${WZ.queue.length} · <b>${h(it.title)}</b> · ${it.n} ${unit}${it.n === 1 ? "" : "s"}</span>
+        <span class="rv-dots" aria-hidden="true">${WZ.queue.map((id, k) => `<i class="${k === WZ.i ? "cur" : dec[id] && dec[id].choice ? "done" : ""}"></i>`).join("")}</span></div>
+      ${prior && prior.by === "you" && d.day !== today() ? `<p class="rv-standing">You decided ${day(prior.when)}: ${h(prior.text)}</p>` : ""}
+      <div class="rv-wz-body">${exampleCard(it)}</div>
+      <div class="rv-dec">
+        <div class="rv-chips" role="group" aria-label="Decision">${opts.map(([v, t], k) => `<button type="button" data-v="${v}" class="${d.choice === v ? "on" : ""}" aria-pressed="${d.choice === v}"><kbd>${k + 1}</kbd>${h(t)}</button>`).join("")}<button type="button" data-skip="1"><kbd>${opts.length + 1}</kbd>Skip</button></div>
+        <textarea rows="1" id="rv-wz-note" placeholder="Note (optional)" aria-label="Note">${h(d.note || "")}</textarea></div>
+      <div class="rv-wz-nav"><button type="button" class="rv-btn quiet" id="rv-wz-close">Close</button>
+        <button type="button" class="rv-btn" id="rv-wz-back" ${WZ.i ? "" : "disabled"}>← Back</button>
+        <button type="button" class="rv-btn primary" id="rv-wz-next">Next →</button></div></div>`;
+    const base = { kind: it.kind, title: it.title, n: it.n, ex: it.ex ? { d: it.ex.d, p: it.ex.p } : null };
+    const pick = v => { const cur = dec[it.id] || {}; setDec(it.id, base, { choice: cur.choice === v ? null : v }); renderWizard(); };
+    host.querySelectorAll(".rv-chips button[data-v]").forEach(b => b.onclick = () => pick(b.dataset.v));
+    host.querySelector(".rv-chips [data-skip]").onclick = () => { WZ.i++; WZ.ex = 0; renderWizard(); };
+    const pv = $("rv-ex-prev"), nx = $("rv-ex-next");
+    if (pv) pv.onclick = () => { WZ.ex = Math.max(0, (WZ.ex || 0) - 1); renderWizard(); };
+    if (nx) nx.onclick = () => { WZ.ex = Math.min(it.list.length - 1, (WZ.ex || 0) + 1); renderWizard(); };
+    const ta = $("rv-wz-note"), grow = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
+    ta.oninput = () => { grow(); setDec(it.id, base, { note: ta.value.trim() }); }; grow();
+    $("rv-wz-back").onclick = () => { WZ.i = Math.max(0, WZ.i - 1); WZ.ex = 0; renderWizard(); };
+    $("rv-wz-next").onclick = () => { WZ.i++; WZ.ex = 0; renderWizard(); };
+    $("rv-wz-close").onclick = () => { WZ.open = false; render(); };
+    WZ.pick = pick; WZ.nOpts = opts.length; WZ.nEx = it.list.length;
+  }
+  addEventListener("keydown", e => {
+    if (!WZ.open || !document.body.classList.contains("sp-rev") || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.matches("textarea, input")) { if (e.key === "Escape") e.target.blur(); return; }
+    const inCard = WZ.i < WZ.queue.length;
+    if (inCard && /^[1-9]$/.test(e.key) && +e.key <= WZ.nOpts) { e.preventDefault(); WZ.pick(CHOICES[(WZ.items.find(x => x.id === WZ.queue[WZ.i]) || {}).kind][+e.key - 1][0]); }
+    else if (inCard && +e.key === WZ.nOpts + 1) { e.preventDefault(); WZ.i++; WZ.ex = 0; renderWizard(); }
+    else if (e.key === "Enter") { e.preventDefault(); WZ.i = Math.min(WZ.queue.length, WZ.i + 1); WZ.ex = 0; renderWizard(); }
+    else if (inCard && e.key === "ArrowRight") { e.preventDefault(); WZ.ex = Math.min(WZ.nEx - 1, (WZ.ex || 0) + 1); renderWizard(); }
+    else if (inCard && e.key === "ArrowLeft") { e.preventDefault(); WZ.ex = Math.max(0, (WZ.ex || 0) - 1); renderWizard(); }
+  });
+
+  // Who's editing: every post per editor (desk timeline), and why their template edits happened (judged sample).
+  function editorTable(b, judged, key) {
+    const E = (R.editors || []).filter(r => r[0] >= b.from && r[0] <= b.to);
+    if (!E.length) return "";
+    const by = {};
+    E.forEach(([, who, ed]) => { const o = by[who] || (by[who] = { who, posts: 0, edited: 0, r: [0, 0, 0, 0] }); o.posts++; if (ed) o.edited++; });
+    judged.forEach(p => { if (p.ed && by[p.ed]) by[p.ed].r[REASONS.findIndex(x => x[0] === p.reason)]++; });
+    const rows = Object.values(by).filter(o => o.posts >= 3).sort((a, b) => b.posts - a.posts);
+    const verdict = o => { const n = o.r.reduce((a, b) => a + b, 0); if (n < 3) return `<span class="rv-sub">too few judged</span>`;
+      const st = o.r[0] / n, fx = (o.r[1] + o.r[2]) / n;
+      return st >= .5 ? "Mostly style: training" : fx >= .5 ? "Mostly template fixes" : "Mixed"; };
+    return `<div class="rv-cases-h"><h4 class="rv-h4">Who's editing</h4>${key}</div>
+      <div class="sm-card hl-tbl rv-cases"><table>
+        <thead><tr><th>Editor</th><th>Posts to X</th><th>Edited</th><th>Why template posts were edited (sample)</th><th>Mostly</th></tr></thead>
+        <tbody>${rows.map(o => { const n = o.r.reduce((a, b) => a + b, 0);
+          return `<tr><td>${h(o.who)}</td><td>${o.posts}</td><td>${fp(pct(o.edited, o.posts))}</td>
+            <td><span class="rv-mini wide">${o.r.map((v, i) => v ? `<i style="flex:${v};background:${REASONS[i][2]}" title="${REASONS[i][1]}: ${v}"></i>` : "").join("")}</span><span class="rv-sub">${n ? `${n} judged · ${fp(pct(o.r[0], n))} style` : ""}</span></td>
+            <td>${verdict(o)}</td></tr>`; }).join("")}</tbody></table>
+        <p class="rv-sub">Posts and Edited count every post the editor sent to X, any template or none. The reasons come from the judged sample.</p></div>`;
+  }
 
   // ------------------------------------------------------------ render
   function render() {
@@ -205,21 +388,19 @@
     const cnt = (xs, k) => xs.filter(p => p.reason === k).length;
     const fits = { existing: ff.filter(p => p.fit === "existing"), new: ff.filter(p => p.fit === "new"), one_off: ff.filter(p => p.fit === "one_off") };
     const unjudgedFF = ff.filter(p => !p.fit).length;
+    const ungrouped = judged.filter(p => p.reason === "style" && !p.pat).length;
     const C = R.catalog || {};
+    const items = buildItems(judged, fits);
+    if (!WZ.open) WZ.items = items; else WZ.items = items.concat(WZ.items.filter(x => !items.some(y => y.id === x.id)));
+    const decided = items.filter(it => decidedBy(it));
 
     const chips = [7, 14, 30].map(d => `<button type="button" data-d="${d}" class="${range.days === d ? "on" : ""}" aria-pressed="${range.days === d}">${d} days</button>`).join("")
       + `<button type="button" data-d="0" class="${!range.days ? "on" : ""}" aria-pressed="${!range.days}">Pick dates</button>`;
     const minDay = R.cases.length ? R.cases[0][0] : b.from;
-
-    // Step 1 groups
-    const exGroups = group(fits.existing, p => p.ftype);
-    const newGroups = group(fits.new, p => p.fpat || p.ftype);
-    // Step 2: per case table (every post), with the sample's reasons
     const caseRows = Object.values(cur.cases).map(o => ({ ...o, ed: o.scored - o.un, unp: pct(o.un, o.scored), chg: o.scored ? 100 * o.dist / o.scored : null,
       reasons: REASONS.map(([k]) => judged.filter(p => p.t === o.t && p.c === o.c && p.reason === k).length) }))
       .sort((a, b) => b.ed - a.ed || b.posts - a.posts);
-    const styleGroups = group(judged.filter(p => p.reason === "style"), p => p.pat);
-    const fixGroups = group(judged.filter(p => p.reason === "template" || p.reason === "wrong_match"), p => p.t + "|" + p.c);
+    const reasonKey = `<div class="hl-key rv-key">${REASONS.map(([, t, c]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
 
     host.innerHTML = `
     <div class="rv-top">
@@ -248,25 +429,6 @@
           <div class="rv-bar" role="img" aria-label="Freeform posts by verdict">${[["existing", "var(--red)"], ["new", "#4493f8"], ["one_off", "#6b7888"]].map(([k, c]) => fits[k].length ? `<i style="flex:${fits[k].length};background:${c}"></i>` : "").join("")}</div>
           <p class="rv-sub">${ff.length} of ${cur.fp} freeform posts are in the sample${unjudgedFF ? `; ${unjudgedFF} not judged yet (judged nightly)` : ""}.</p></div>
       </div>
-
-      ${exGroups.length ? `<h4 class="rv-h4">A template should have written these</h4>
-      <p class="rv-hint">Each group is a template that fits the news. Decide whether its matching rule should catch posts like these.</p>
-      ${exGroups.map(([type, xs]) => `<article class="rv-item sm-card">
-        <header><h5>${h(type)}</h5><span class="rv-count">${xs.length} post${xs.length === 1 ? "" : "s"}</span></header>
-        ${ruleBox("catalog", type)}
-        ${posts(xs, { freeform: true, showCase: false })}
-        ${xs[0].fwhy ? `<p class="rv-sub">Why it fits: ${h(xs[0].fwhy)}</p>` : ""}
-        ${decide("ff-existing:" + type, "existing", type, xs.length, xs[0])}</article>`).join("")}` : ""}
-
-      ${newGroups.length ? `<h4 class="rv-h4">No template yet, but it keeps coming up</h4>
-      <p class="rv-hint">Repeatable news with no template. Decide whether it earns one.</p>
-      ${newGroups.map(([pat, xs]) => `<article class="rv-item sm-card">
-        <header><h5>${h(pat)}</h5><span class="rv-count">${xs.length} post${xs.length === 1 ? "" : "s"}</span>${xs[0].ftype ? `<span class="rv-tag">proposed: ${h(xs[0].ftype)}</span>` : ""}</header>
-        ${posts(xs, { freeform: true, showCase: false })}
-        ${decide("ff-new:" + pat, "new", pat, xs.length, xs[0])}</article>`).join("")}` : ""}
-
-      ${unjudgedFF ? `<details class="rv-fold sm-card"><summary>${unjudgedFF} freeform post${unjudgedFF === 1 ? "" : "s"} not judged yet</summary>${posts(ff.filter(p => !p.fit), { freeform: true }, 99)}</details>` : ""}
-      ${fits.one_off.length ? `<details class="rv-fold sm-card"><summary>${fits.one_off.length} one-off${fits.one_off.length === 1 ? "" : "s"}, fine as freeform</summary>${posts(fits.one_off, { freeform: true }, 99)}</details>` : ""}
     </section>
 
     <section class="rv-step" aria-labelledby="rv-s2">
@@ -285,43 +447,41 @@
           <p class="rv-sub">${judged.length} of ${cur.ts - cur.tu} edited posts are in the sample and judged${edited.length > judged.length ? ` (${edited.length - judged.length} more judged tonight)` : ""}. "Was" is the ${n} days before.</p></div>
       </div>
 
-      <h4 class="rv-h4">By template case</h4>
+      <div class="rv-cases-h"><h4 class="rv-h4">By template case</h4>${reasonKey}</div>
       <div class="sm-card hl-tbl rv-cases"><table>
         <thead><tr><th>Template case</th><th>Posts</th><th>Sent unedited</th><th>Share of draft changed</th><th>Why edited (sample)</th></tr></thead>
         <tbody>${caseRows.slice(0, 40).map(o => `<tr><td>${h(caseName(o.t, o.c))}</td><td>${o.posts}</td>
           <td><span class="rv-meter"><i style="width:${o.unp || 0}%"></i></span>${fp(o.unp)}</td><td>${fp(o.chg)}</td>
           <td><span class="rv-mini">${o.reasons.map((v, i) => v ? `<i style="flex:${v};background:${REASONS[i][2]}" title="${REASONS[i][1]}: ${v}"></i>` : "").join("")}</span><span class="rv-sub">${o.reasons.reduce((a, b) => a + b, 0) || ""}</span></td></tr>`).join("")}</tbody></table>
         ${caseRows.length > 40 ? `<p class="rv-sub">${caseRows.length - 40} smaller cases not shown.</p>` : ""}</div>
+      ${editorTable(b, judged, reasonKey)}
+    </section>
 
-      ${styleGroups.length ? `<h4 class="rv-h4">Style edits: decide once</h4>
-      <p class="rv-hint">Same facts, different words. Pick one: the template switches to the wording the desk keeps typing, or either is fine and the desk sends the draft.</p>
-      ${styleGroups.map(([pat, xs]) => `<article class="rv-item sm-card">
-        <header><h5>${h(pat)}</h5><span class="rv-count">${xs.length} edit${xs.length === 1 ? "" : "s"}</span><span class="rv-tag">${h([...new Set(xs.map(p => caseName(p.t, p.c)))].slice(0, 3).join(", "))}</span></header>
-        ${standing(pat)}
-        ${posts(xs, { showCase: false })}
-        ${xs[0].sug ? `<p class="rv-sug">${h(xs[0].sug)}</p>` : ""}
-        ${decide("style:" + pat, "style", pat, xs.length, xs[0])}</article>`).join("")}` : ""}
+    <section class="rv-step" aria-labelledby="rv-s3">
+      <h3 class="rv-h" id="rv-s3">Takeaways</h3>
+      <ul class="sm-card rv-take">${takeaways(cur, prev, caseRows, judged, fits, items).map(t => `<li>${t}</li>`).join("")}</ul>
+    </section>
 
-      ${fixGroups.length ? `<h4 class="rv-h4">Wording and matching fixes</h4>
-      <p class="rv-hint">The edit changed what the post says. Open the template rule, then note what has to change so the draft goes out as is.</p>
-      ${fixGroups.map(([k, xs]) => { const [t, c] = k.split("|"), pats = group(xs, p => p.pat);
-        return `<article class="rv-item sm-card">
-        <header><h5>${h(caseName(t, c))}</h5><span class="rv-count">${xs.length} edit${xs.length === 1 ? "" : "s"}</span>
-          ${["template", "wrong_match"].map(r => { const v = xs.filter(p => p.reason === r).length; return v ? `<span class="rv-tag" style="border-color:${RC[r][2]};color:${RC[r][2]}">${RC[r][1]} ${v}</span>` : ""; }).join("")}</header>
-        ${ruleBox(t, c)}
-        ${pats.map(([pat, ys]) => `<div class="rv-pat"><div class="rv-pat-h">${h(pat)} <span class="rv-count">${ys.length}</span></div>
-          ${posts(ys, { showCase: false }, 2)}${ys[0].sug ? `<p class="rv-sug">${h(ys[0].sug)}</p>` : ""}</div>`).join("")}
-        ${decide("fix:" + k, "fix", caseName(t, c), xs.length, xs[0])}</article>`; }).join("")}` : ""}
-
+    <section class="rv-step" aria-labelledby="rv-s4">
+      <h3 class="rv-h" id="rv-s4">Decide</h3>
+      <div id="rv-wz"></div>
+      ${ungrouped ? `<p class="rv-sub">${ungrouped} style edit${ungrouped === 1 ? "" : "s"} aren't grouped yet and stay out of the review until tonight's run labels them.</p>` : ""}
+      ${decided.length ? `<details class="rv-fold sm-card"><summary>${decided.length} already decided, ${decided.reduce((a, it) => a + it.n, 0)} edits or posts in this range</summary>
+        <ul class="rv-decided">${decided.map(it => { const d = decidedBy(it);
+          return `<li><div><b>${h(it.title)}</b> <span class="rv-count">${it.n} this range · ${h(SEC[it.kind])}</span>
+            <div class="rv-sub">${d.by === "KOB" ? "KOB" : "You"}${d.when ? `, ${day(d.when)}` : ""}: ${h(d.text)}${d.note ? `. ${h(d.note)}` : ""}</div></div>
+            <button type="button" class="rv-btn quiet" data-reopen="${h(it.id)}">Reopen</button></li>`; }).join("")}</ul></details>` : ""}
+      ${unjudgedFF ? `<details class="rv-fold sm-card"><summary>${unjudgedFF} freeform post${unjudgedFF === 1 ? "" : "s"} not judged yet</summary>${posts(ff.filter(p => !p.fit), { freeform: true }, 99)}</details>` : ""}
+      ${fits.one_off.length ? `<details class="rv-fold sm-card"><summary>${fits.one_off.length} one-off${fits.one_off.length === 1 ? "" : "s"}, fine as freeform</summary>${posts(fits.one_off, { freeform: true }, 99)}</details>` : ""}
       ${cnt(judged, "other") ? `<details class="rv-fold sm-card"><summary>${cnt(judged, "other")} other edit${cnt(judged, "other") === 1 ? "" : "s"} (typos, facts the template couldn't know)</summary>${posts(judged.filter(p => p.reason === "other"), {}, 99)}</details>` : ""}
     </section>
 
     <p class="rv-foot">Template rules: catalog ${h(C.version || "–")}, prompt ${h(C.prompt_version || "–")}. Data built ${h((R.generated || "").slice(0, 16).replace("T", " "))} UTC.</p>
     <div class="rv-tray" id="rv-tray" role="region" aria-label="Decisions">
       <span class="rv-tray-n"></span>
-      <button type="button" class="rv-btn" id="rv-show">Show list</button>
-      <button type="button" class="rv-btn primary" id="rv-copy">Copy for Jira</button>
-      <button type="button" class="rv-btn quiet" id="rv-clear">Clear</button>
+      <button type="button" class="rv-file" id="rv-file"></button>
+      <button type="button" class="rv-btn" id="rv-show">Show all</button>
+      <button type="button" class="rv-btn primary" id="rv-copy">Copy today's for Jira</button>
       <pre id="rv-md" hidden></pre>
     </div>`;
 
@@ -333,22 +493,24 @@
       hlChart($("rv-c2"), { rows, lo: 0, hi: 100, ticks: t100, tf: pf, vf, goal: G.template_unedited || 75, dots: r => r[2],
         dotTip: r => r[8] ? `That day: ${vf(r[2])} (${r[7]} of ${r[8]})` : "No template posts", series: [{ get: r => r[4], color: "var(--green)", name: "7-day" }] });
     }
+    renderWizard();
 
     // controls
     host.querySelectorAll(".rv-ctl .seg-chips button").forEach(x => x.onclick = () => {
       const d = +x.dataset.d; range = d ? { days: d } : { days: 0, from: b.from, to: b.to };
-      localStorage.setItem(RANGE_KEY, JSON.stringify(range)); render();
+      localStorage.setItem(RANGE_KEY, JSON.stringify(range)); WZ.open = false; render();
     });
     ["rv-from", "rv-to"].forEach(id => { const el = $(id); if (el) el.onchange = () => {
       let f = $("rv-from").value, t = $("rv-to").value; if (f > t) [f, t] = [t, f];
-      range = { days: 0, from: f, to: t }; localStorage.setItem(RANGE_KEY, JSON.stringify(range)); render(); }; });
+      range = { days: 0, from: f, to: t }; localStorage.setItem(RANGE_KEY, JSON.stringify(range)); WZ.open = false; render(); }; });
     $("rv-lock").onclick = () => { localStorage.removeItem(PW_KEY); R = null; pw = null; gate(); };
-    wireDecisions(host);
-    $("rv-show").onclick = () => { const pre = $("rv-md"); pre.hidden = !pre.hidden; $("rv-show").textContent = pre.hidden ? "Show list" : "Hide list"; tray(); };
+    host.querySelectorAll("[data-reopen]").forEach(btn => btn.onclick = () => {
+      WZ.items = items; WZ.queue = [btn.dataset.reopen]; WZ.i = 0; WZ.open = true; renderWizard(); $("rv-wz").scrollIntoView({ block: "start" }); });
+    $("rv-file").onclick = () => { const a = $("rv-file").dataset.act; if (a === "link") linkFile(); else if (a === "reconnect") reconnectFile(); };
+    $("rv-show").onclick = () => { const pre = $("rv-md"); pre.hidden = !pre.hidden; $("rv-show").textContent = pre.hidden ? "Show all" : "Hide"; tray(); };
     $("rv-copy").onclick = async () => { const btn = $("rv-copy");
-      try { await navigator.clipboard.writeText(markdown()); btn.textContent = "Copied"; } catch (e) { btn.textContent = "Copy failed: use Show list"; }
-      setTimeout(() => { btn.textContent = "Copy for Jira"; }, 1800); };
-    $("rv-clear").onclick = () => { if (!confirm("Clear every decision and note? Copy them first if you need them.")) return; dec = {}; save(); render(); };
+      try { await navigator.clipboard.writeText(markdown(false)); btn.textContent = "Copied"; } catch (e) { btn.textContent = "Copy failed: use Show all"; }
+      setTimeout(() => { btn.textContent = "Copy today's for Jira"; }, 1800); };
     tray();
   }
 

@@ -106,7 +106,27 @@ def sync(data_dir: Path, league: str) -> str:
         stored[r["tweet_id"]] = {k: v for k, v in r.items() if k not in PRIVATE_FIELDS}  # later pulls win
     rows = sorted(stored.values(), key=lambda r: r.get("record_created_at") or "")
     write_jsonl(path, rows)
-    return f"{len(fresh)} rows pulled, {len(rows)} stored"
+    editors = _sync_editors(data_dir, fresh)
+    return f"{len(fresh)} rows pulled, {len(rows)} stored{editors}"
+
+
+def _sync_editors(data_dir: Path, fresh: list[dict]) -> str:
+    """Who posted each tweet to X, for the private Review tab only. Names never go into the
+    public files above; they live in an encrypted file (review_crypto), kept 90 days."""
+    from . import review_crypto
+    pw = review_crypto.password()
+    if not pw:
+        return ""
+    path = data_dir / "desk_editors.enc.json"
+    kept = review_crypto.decrypt(json.loads(path.read_text()), pw) if path.exists() else {}
+    for r in fresh:
+        if r.get("posted_to_x_at") and r.get("x_posted_by"):
+            kept[r["tweet_id"]] = {"at": r["posted_to_x_at"], "by": r["x_posted_by"],
+                                   "edited": r.get("tweet_edited"), "manual": bool(r.get("manual"))}
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=EDIT_DAYS)).isoformat()
+    kept = {k: v for k, v in kept.items() if v["at"] >= cutoff}
+    path.write_text(json.dumps(review_crypto.encrypt(kept, pw)) + "\n")
+    return f", {len(kept)} editor rows (encrypted)"
 
 
 EDIT_DAYS = 90          # how far back the editing trend is kept
