@@ -449,8 +449,12 @@ def _post_steps(stories: list[dict], rows: list[dict]) -> dict[str, dict]:
             "monitor": None if hand else r.get("arrival_seconds"),
             "open": None if hand or opened is None else (r.get("ingest_to_draft_seconds") or 0) + opened,
             "post": None if hand else r.get("open_to_x_seconds"),
+            # Step 2 in two parts for the one-day table: 2a AI drafting, 2b ready but not opened.
+            "draft": None if hand or opened is None else r.get("ingest_to_draft_seconds"),
+            "wait": None if hand else opened,
             "total": r.get("tweet_to_x_seconds"),
             "edited": r.get("tweet_edited"),
+            "src": r.get("tweet_url"),
         }
     return out
 

@@ -134,13 +134,15 @@ def steps(rows: list[dict], manual_pct, now: datetime) -> dict:
         r = [x for x in rows if a <= parse_dt(x["posted_to_x_at"]) < b]
         st = _steps(r)
         mon = [x for x in r if not x.get("manual")]
+        dr, wt = _split2(mon)
         return {"s1": st["sent_to_monitor"]["median"], "s2": st["monitor_to_open"]["median"],
+                "s2a": _med(dr), "s2b": _med(wt),
                 "s3": st["open_to_x"]["median"], "total": _med([x.get("tweet_to_x_seconds") for x in mon]),
                 "n": st["open_to_x"]["n"], "hand_pct": manual_pct(a, b)["value"]}
     out = {f"d{w}": {"cur": win(now - timedelta(days=w), now),
                      "prior": win(now - timedelta(days=2 * w), now - timedelta(days=w))} for w in WINDOWS}
-    # Per Central day, last 90 days: [day, s1, s2, s3, total over the 7 days ending that day,
-    # then the same four for that day alone, then Monitor posts that day]. Steps 2 and 3 need
+    # Per Central day, last 90 days: [day, s1, 2a drafting, 2b waiting, s3, total over the 7 days
+    # ending that day, then the same five for that day alone, then Monitor posts that day]. Steps 2 and 3 need
     # open times (tracked since 2026-10-13); a window with fewer than 20 posts is left blank.
     by_day: dict[str, list[dict]] = {}
     for x in rows:
@@ -150,7 +152,9 @@ def steps(rows: list[dict], manual_pct, now: datetime) -> dict:
         st, mon = _steps(r), [x for x in r if not x.get("manual")]
         ok = lambda k: st[k]["median"] if st[k]["n"] >= floor else None  # noqa: E731
         tot = [x.get("tweet_to_x_seconds") for x in mon if x.get("tweet_to_x_seconds") is not None]
-        return [ok("sent_to_monitor"), ok("monitor_to_open"), ok("open_to_x"), _med(tot) if len(tot) >= floor else None]
+        dr, wt = _split2(mon)
+        part = lambda v: _med(v) if len(v) >= floor else None  # noqa: E731
+        return [ok("sent_to_monitor"), part(dr), part(wt), ok("open_to_x"), part(tot)]
     daily, last = [], now.date()
     for i in range(90, 0, -1):
         d = last - timedelta(days=i)
@@ -159,6 +163,81 @@ def steps(rows: list[dict], manual_pct, now: datetime) -> dict:
         if wk:
             daily.append([d.isoformat(), *meds(wk, 20), *meds(day, 3), sum(not x.get("manual") for x in day)])
     out["daily"] = daily
+    return out
+
+
+def _split2(mon: list[dict]) -> tuple[list, list]:
+    """Step 2 in two parts, on Monitor posts that were opened: 2a drafting (in Monitor -> draft
+    ready) and 2b waiting (draft ready -> first opened). Same rows as step 2 itself."""
+    op = [x for x in mon if x.get("draft_to_open_seconds") is not None and x.get("open_to_x_seconds") is not None]
+    return ([x.get("ingest_to_draft_seconds") or 0 for x in op], [x["draft_to_open_seconds"] for x in op])
+
+
+def edit_time(data_dir: Path, rows: list[dict], now: datetime) -> dict:
+    """Step 3 (opened -> posted) by template and case, ranked by total time spent: where editing
+    time goes. Sampled: News Admin returns up to 20 drafts a day, so `posts` (all Monitor posts
+    opened in the window) says how much of the step the ranking covers."""
+    ex = [e for e in load_jsonl(data_dir / "x_post_examples.jsonl") if e.get("template") and e.get("posted_at")]
+    op = [r for r in rows if not r.get("manual") and r.get("open_to_x_seconds") is not None]
+    tl = {int(parse_dt(r["posted_to_x_at"]).timestamp()): r for r in op}
+    near = lambda t: next((tl[t + d] for d in sorted(range(-JOIN_S, JOIN_S + 1), key=abs) if t + d in tl), None)  # noqa: E731
+    out = {}
+    for w in WINDOWS:
+        a = now - timedelta(days=w)
+        g: dict[tuple[str, str], list[tuple[int, bool]]] = {}
+        for e in ex:
+            t = parse_dt(e["posted_at"])
+            if not a <= t < now:
+                continue
+            r = near(int(t.timestamp()))
+            if not r:
+                continue
+            case = e.get("template_case") or (e.get("note_category") if e["template"] == "freeform" else None) or "other"
+            g.setdefault((e["template"], case), []).append((r["open_to_x_seconds"], (e.get("distance") or 0) > 0))
+        tot = sum(v for xs in g.values() for v, _ in xs)
+        items = [{"template": k[0], "case": k[1], "n": len(xs), "median": _med([v for v, _ in xs]),
+                  "total": sum(v for v, _ in xs), "share": round(100 * sum(v for v, _ in xs) / tot, 1) if tot else None,
+                  "edited_pct": round(100 * sum(1 for _, e in xs if e) / len(xs))} for k, xs in g.items()]
+        items.sort(key=lambda i: -i["total"])
+        out[f"d{w}"] = {"sampled": sum(i["n"] for i in items), "total": tot,
+                        "posts": sum(1 for r in op if a <= parse_dt(r["posted_to_x_at"]) < now), "items": items}
+    return out
+
+
+def source_race(data_dir: Path, stories: list[dict], now: datetime) -> dict:
+    """Source tweet -> post, RotoWire vs Underdog, on the same stories: matched stories where the
+    source Underdog credits was found (sources.jsonl, src/credits.py). Pairs where the source comes
+    after either post or more than 2 hours before it are dropped as bad lookups.
+    daily: per Central day, last 90 days, [day, RW 7-day median, UD 7-day median, RW that day,
+    UD that day, stories that day]; 7-day needs 20 stories, a single day 3."""
+    src = {x["story_id"]: x for x in load_jsonl(data_dir / "sources.jsonl") if x.get("source_at")}
+    pairs = []
+    for st in stories:
+        if st.get("status") != "matched" or not st.get("rotowire") or not st.get("underdog") \
+                or st.get("review_status") in ("rejected", "merged") or st.get("story_id") not in src:
+            continue
+        a = parse_dt(src[st["story_id"]]["source_at"])
+        r, u = parse_dt(st["rotowire"]["created_at"]), parse_dt(st["underdog"]["created_at"])
+        rs, us = (r - a).total_seconds(), (u - a).total_seconds()
+        if 0 <= rs <= 7200 and 0 <= us <= 7200:
+            pairs.append((r.astimezone(ds.TZ).date().isoformat(), rs, us, r))
+    by_day: dict[str, list] = {}
+    for p in pairs:
+        by_day.setdefault(p[0], []).append(p)
+
+    def meds(ps, floor):
+        return [_med([p[1] for p in ps]), _med([p[2] for p in ps])] if len(ps) >= floor else [None, None]
+    daily, last = [], now.date()
+    for i in range(90, 0, -1):
+        d = last - timedelta(days=i)
+        wk = [p for k in range(7) for p in by_day.get((d - timedelta(days=k)).isoformat(), [])]
+        day = by_day.get(d.isoformat(), [])
+        if wk:
+            daily.append([d.isoformat(), *meds(wk, 20), *meds(day, 3), len(day)])
+    out = {"daily": daily}
+    for w in WINDOWS:
+        ps = [p for p in pairs if now - timedelta(days=w) <= p[3] < now]
+        out[f"d{w}"] = {"n": len(ps), "rw": _med([p[1] for p in ps]), "ud": _med([p[2] for p in ps])}
     return out
 
 
@@ -207,6 +286,8 @@ def build(cfg: dict, data_dir: Path, rows: list[dict], stories: list[dict], manu
         "templates": templates(data_dir, now),
         "steps": steps(rows, manual_pct, end),
         "by_template": by_template(data_dir, rows, stories, end),
+        "edit_time": edit_time(data_dir, rows, end),
+        "source_race": source_race(data_dir, stories, end),
         "edit_reasons": template_edits.build(data_dir, now, since=cfg.get("edit_reasons_since")),
         # False for a sport whose drafts don't come from code templates (NBA): the Summary
         # then drops the template funnel and tracks plain unedited posts instead.

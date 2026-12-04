@@ -27,7 +27,7 @@
   .page-seg { margin: 4px 0; }
   .page-seg button { font-size: 14px; padding: 6px 14px; font-weight: 600; }
   /* Audience page: everything that compares post times steps aside. */
-  body.page-audience #lead, body.page-audience #trend, body.page-audience #kpis, body.page-audience #desk, body.page-audience #edits, body.page-audience #sum, body.page-audience #sum-old, body.page-audience #road, body.page-audience #det-cols, body.page-audience #insider, body.page-audience #pagetabs, body.page-audience #credits, body.page-audience #eras,
+  body.page-audience #lead, body.page-audience #trend, body.page-audience #kpis, body.page-audience #desk, body.page-audience #edits, body.page-audience #sum, body.page-audience #sum-old, body.page-audience #road, body.page-audience #det-cols, body.page-audience #insider, body.page-audience #credits, body.page-audience #eras,
   body.page-audience #tabs-wrap, body.page-audience [id^="view-"]:not(#view-all) { display: none !important; }
   h1 { font-size: 20px; margin: 0 0 2px; }
   .sub { color: var(--muted); font-size: 12px; }
@@ -370,7 +370,7 @@
   .go { color: var(--muted); font-size: 12px; }
 
   /* Desk Speed: where our time goes, step by step (data: desk_speed.json) */
-  #desk { padding: 16px 18px 18px; margin: 0 0 20px; --s1: #8fdbe6; --s2: #b392f0; --s3: #2f81f7; }
+  #desk { padding: 16px 18px 18px; margin: 0 0 20px; --s1: #8fdbe6; --s2a: #f778ba; --s2: #b392f0; --s3: #2f81f7; }
   @media (max-width: 640px) { #desk { padding: 14px 14px 16px; } }
   #desk h2 { font-size: 20px; font-weight: 650; margin: 0 0 4px; line-height: 1.25; }
   #desk .dek { color: var(--muted); margin: 0 0 14px; }
@@ -494,11 +494,14 @@
   .pagetabs button:hover { color: var(--text); }
   .pagetabs button.on { color: var(--text); border-bottom-color: var(--accent); }
   .pagetabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  #sum, #sum-old { --s1: #8fdbe6; --s2: #b392f0; --s3: #2f81f7; --hand: #a7b4c2; --good: #4fbf8a; }
+  #sum, #sum-old { --s1: #8fdbe6; --s2a: #f778ba; --s2: #b392f0; --s3: #2f81f7; --hand: #a7b4c2; --good: #4fbf8a; }
   #sum, #sum-old { display: none; }
   body.sp-sum #sum, body.sp-det #sum-old { display: block; }
   body.sp-sum .wrap > :not(#pagetabs):not(#sum) { display: none !important; }
   body.sp-det #lead { display: none !important; }
+  /* Retired from Details 2026-12-04 (now on Speed, or no longer used): shipped-change cards, the three
+     steps, drafts, gap over time, insider reports. */
+  body.sp-det :is(#sum-old, #det-cols, #desk, #edits, #trend, #kpis, #insider) { display: none !important; }
   /* Details: each group folds to a one-line answer; only the desk's to-do starts open. */
   .dsec-h { display: none; }
   body.sp-det .dsec-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; width: 100%; margin: 12px 0 0;
@@ -523,6 +526,8 @@
   body.sp-det .wrap.x-stories > :is(#tabs-wrap, [id^="view-"]) { display: none !important; }
   #road { display: none; }
   body.sp-road #road { display: block; }
+  body.sp-aud #audience-top { display: block; }
+  body.sp-aud .wrap > :not(#pagetabs):not(#audience-top) { display: none !important; }
   body.sp-road .wrap > :not(#pagetabs):not(#road) { display: none !important; }
   .rm-head h2 { font-size: 20px; margin: 0 0 4px; } .rm-head p { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
   .rm-sprints { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 18px; }
@@ -630,7 +635,48 @@
   .hl-tbl th { color: var(--muted); font-weight: 500; font-size: 12px; }
   .hl-tbl tr:last-child td { border-bottom: 0; }
   .hl-tag { display: inline-block; font-size: 10.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 4px; cursor: help; }
-  .hl-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .hl-desc { font-size: 12px; color: var(--muted); margin: 2px 0 6px; line-height: 1.35; }
+  .hl-why-lead { font-size: 28px; font-weight: 700; margin-top: 6px; line-height: 1.2; }
+  .hl-why-lead .hl-vs { font-size: 15px; font-weight: 400; }
+  .hl-why-sub { font-size: 13px; margin: 2px 0 12px; }
+  .hl-why-t { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+  .hl-why-t th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 0 10px 6px 0; border-bottom: 1px solid var(--panel2); }
+  .hl-why-t td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--panel2); vertical-align: middle; }
+  .hl-why-t tr:last-child td { border-bottom: 0; }
+  .hl-why-t .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hl-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
+  .hl-why-foot { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 16px; margin-top: 14px; }
+  .hl-why-foot details { flex: 1 1 100%; }
+  .hl-why-foot summary { cursor: pointer; }
+  .dy-posts table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .dy-posts th { text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 0 10px 6px 0; border-bottom: 1px solid var(--panel2); white-space: nowrap; }
+  .dy-posts td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--panel2); vertical-align: top; }
+  .dy-posts .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dy-posts tr[data-id] { cursor: pointer; }
+  .dy-posts tr.on td { background: rgba(68, 147, 248, .08); }
+  .dy-posts td, .dy-posts th { text-align: left; }
+  .dy-posts .dy-story { min-width: 180px; }
+  .dy-posts td.n, .dy-posts th.n { text-align: right; }
+  .dy-posts .dy-links { white-space: nowrap; }
+  .dy-posts .dy-g.ud { color: var(--red); } .dy-posts .dy-g.rw { color: var(--good); } .dy-posts .dy-g.tie { color: var(--muted); }
+  .hl-hero-card { position: relative; }
+  .hl-hero-card > .hl-hero-v { position: absolute; top: 16px; right: 16px; }
+  @media (max-width: 640px) { .hl-hero-card > .hl-hero-v { position: static; margin-bottom: 10px; } }
+  table.sortable th:not(.nosort) { cursor: pointer; user-select: none; }
+  table.sortable th:not(.nosort):hover { color: var(--text); }
+  tr.hl-cap { display: none; }
+  .hl-more { margin-top: 10px; background: none; border: 1px solid var(--panel2); color: var(--muted); border-radius: 6px; padding: 5px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
+  .hl-more:hover { color: var(--text); }
+  .hl-share { margin-top: 14px; }
+  .hl-share .hl-sbar { display: flex; gap: 3px; height: 12px; }
+  .hl-share .hl-sbar i { border-radius: 3px; min-width: 6px; }
+  .hl-share .hl-slab { display: flex; gap: 3px; margin-top: 8px; }
+  .hl-share .hl-slab div { min-width: 0; font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .hl-share .hl-slab b { display: block; color: var(--text); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .hl-share .hl-slab { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } }
+  .hl-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .hl-et td.num, .hl-et th.num { text-align: right; white-space: nowrap; }
+  .hl-et .hl-etbar { display: inline-block; height: 6px; border-radius: 3px; background: var(--s3); vertical-align: middle; margin-right: 6px; }
   .hl-steps .hl-link { border-top: 3px solid var(--c, var(--line)); }
   .hl-steps .hl-link.now { border-color: var(--good); border-top-color: var(--c); }
   .hl-steps .hl-link.hand { border-style: dashed; border-top: 1px dashed var(--line); }
@@ -677,7 +723,7 @@
   .sm-bar .trk i { display: block; height: 100%; border-radius: 4px; }
   .sm-bar b { text-align: right; font-variant-numeric: tabular-nums; }
   .sm-chg { font-size: 12px; margin-top: 2px; font-variant-numeric: tabular-nums; }
-  #det-cols { --s1: #8fdbe6; --s2: #b392f0; --s3: #2f81f7; --hand: #a7b4c2; margin: 0 0 20px; }
+  #det-cols { --s1: #8fdbe6; --s2a: #f778ba; --s2: #b392f0; --s3: #2f81f7; --hand: #a7b4c2; margin: 0 0 20px; }
   .dc-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 900px) { .dc-cols { grid-template-columns: minmax(0, 1fr); } }
   .dc-col { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 10px; padding: 12px 14px; }
@@ -737,8 +783,7 @@
   <div class="sub" id="subtitle">RotoWire vs Underdog — news-speed comparison.
     <span id="generated"></span></div>
   <div class="top-row"><div class="sports" id="sport-switcher"></div>
-    <div class="seg page-seg hidden" id="page-seg" role="group" aria-label="Page">
-      <button type="button" data-page="speed">Speed</button><button type="button" data-page="audience">Audience</button></div></div>
+    <div class="seg page-seg hidden" id="page-seg" role="group" aria-label="Page" style="display:none"></div></div>
 </header></div>
 <div class="wrap">
   <!-- ALL-sports overview (shown when the ALL pill is selected) -->
@@ -746,28 +791,23 @@
 
   <!-- Per-sport views (shown when a single sport is selected) -->
   <div class="pagetabs hidden" id="pagetabs" role="tablist" aria-label="Report">
-    <button type="button" role="tab" data-t="sum">Summary</button><button type="button" role="tab" data-t="det">Details</button><button type="button" role="tab" data-t="road">Roadmap</button><button type="button" role="tab" data-t="rev" id="pt-rev" class="hidden">Review</button>
+    <button type="button" role="tab" data-t="sum">Speed</button><button type="button" role="tab" data-t="det">Details</button><button type="button" role="tab" data-t="road">Roadmap</button><button type="button" role="tab" data-t="aud" id="pt-aud" class="hidden">Audience</button><button type="button" role="tab" data-t="rev" id="pt-rev" class="hidden">Review</button>
   </div>
   <section id="sum" aria-label="Summary"></section>
   <section id="road" aria-label="Roadmap"></section>
   <section id="rev" aria-label="Template review"></section>
   <section id="audience-top" class="hidden"></section>
   <section class="lead timing-lead hidden" id="lead"></section>
-  <button type="button" class="dsec-h" data-g="work" aria-expanded="false"><span class="dsec-t">Is it working? Shipped changes and step tickets</span><span class="dsec-s" id="dsec-work"></span></button>
   <section id="sum-old" aria-label="Is it working"></section>
-  <button type="button" class="dsec-h" data-g="todo" aria-expanded="false"><span class="dsec-t">Desk to-do</span><span class="dsec-s" id="dsec-todo"></span></button>
+  <button type="button" class="dsec-h" data-g="todo" aria-expanded="false"><span class="dsec-t">Account monitor · accounts to add to our list</span><span class="dsec-s" id="dsec-todo"></span></button>
   <section class="panel hidden" id="credits" aria-labelledby="cr-h"></section>
-  <button type="button" class="dsec-h" data-g="steps" aria-expanded="false"><span class="dsec-t">The three steps</span><span class="dsec-s" id="dsec-steps"></span></button>
   <section class="hidden" id="det-cols" aria-label="What drives each step"></section>
   <section class="panel hidden" id="desk" aria-labelledby="desk-h"></section>
-  <button type="button" class="dsec-h" data-g="drafts" aria-expanded="false"><span class="dsec-t">Drafts</span><span class="dsec-s" id="dsec-drafts"></span></button>
   <section class="panel hidden" id="edits" aria-labelledby="ed-h"></section>
   <button type="button" class="dsec-h" data-g="day" aria-expanded="false"><span class="dsec-t">One day, story by story</span><span class="dsec-s" id="dsec-day"></span></button>
   <section class="panel hidden" id="day" aria-labelledby="day-h"></section>
-  <button type="button" class="dsec-h" data-g="trend" aria-expanded="false"><span class="dsec-t">Gap over time</span><span class="dsec-s" id="dsec-trend"></span></button>
   <section class="panel trend" id="trend"></section>
   <div class="kpis" id="kpis"></div>
-  <button type="button" class="dsec-h" data-g="insider" aria-expanded="false"><span class="dsec-t">Insider reports</span><span class="dsec-s" id="dsec-insider"></span></button>
   <section class="panel hidden" id="insider" aria-labelledby="in-h"></section>
   <button type="button" class="dsec-h" data-g="stories" aria-expanded="false"><span class="dsec-t">Every story, breakdowns and archive</span><span class="dsec-s" id="dsec-stories"></span></button>
 
@@ -2446,7 +2486,7 @@ function applyTopMode() {
   document.body.classList.toggle("page-audience", page === "audience");
   aud.classList.toggle("hidden", page !== "audience");
   const seg = document.getElementById("page-seg");
-  seg.classList.toggle("hidden", !hasAud);
+  seg.classList.add("hidden");  // replaced by the Audience page tab
   seg.querySelectorAll("button").forEach(b => {
     const on = b.dataset.page === page;
     b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
@@ -3158,6 +3198,30 @@ function dyWhy(s, P) {
   const big = known.reduce((a, b) => b[1] > a[1] ? b : a);
   return { txt: `${big[0].toLowerCase()}: ${dkFmt(big[1])}`, steps, big: big[0] };
 }
+// Every post we made that day, in time order: each step's time, the gap to Underdog and links to
+// the source tweet, our post and Underdog's. Steps come from desk_speed.json "posts".
+function dyTable(day, P) {
+  const seen = new Set(), H = { nfl: "RotoWireNFL", nba: "RotoWireNBA" }[state.sport] || "RotoWire", UH = H.replace("RotoWire", "Underdog");
+  const list = (state.stories || []).filter(s => s.rotowire && dyDay(s.rotowire.created_at) === day && s.status !== "rejected")
+    .filter(s => { const k = s.rotowire.tweet_id; if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => a.rotowire.created_at < b.rotowire.created_at ? -1 : 1);
+  if (!list.length) return "";
+  const t = v => v == null ? `<span class="hl-vs">–</span>` : dkFmt(v);
+  const lk = (u, txt) => u ? `<a href="${u}" target="_blank" rel="noopener">${txt}</a>` : `<span class="hl-vs">${txt}</span>`;
+  const rows = list.map(s => {
+    const p = P[s.rotowire.tweet_id] || {}, ud = s.status === "matched" && s.underdog, g = ud ? dyGap(s) : null;
+    const gap = g == null ? `<span class="hl-vs">only us</span>` : `<span class="dy-g ${dyWho(g)}">${dyLbl(g)}</span>`;
+    const story = s.canonical_label || s.player || (s.rotowire.text || "").replace(/\s+/g, " ").slice(0, 70);
+    const v = x => x == null ? "" : x;
+    return `<tr data-id="${s.rotowire.tweet_id}" class="${s.rotowire.tweet_id === dyPick.id ? "on" : ""}"><td class="n" data-v="${Date.parse(s.rotowire.created_at)}">${dyClock(s.rotowire.created_at)}</td>
+      <td class="dy-story" data-v="${esc(story)}">${esc(story)}${p.hand ? ` <span class="hl-tag">Add Line</span>` : ""}</td>
+      <td class="n" data-v="${v(p.monitor)}">${t(p.monitor)}</td><td class="n" data-v="${v(p.draft)}">${t(p.draft)}</td><td class="n dy-wait" data-v="${v(p.wait)}">${t(p.wait)}</td><td class="n" data-v="${v(p.post)}">${t(p.post)}</td><td class="n" data-v="${v(p.total)}"><b>${t(p.total)}</b></td>
+      <td class="n" data-v="${g == null ? "" : g}">${gap}</td><td class="dy-links">${lk(p.src, "Source")} · ${lk(dyTw(H, s.rotowire.tweet_id), "Ours")} · ${lk(ud ? dyTw(UH, ud.tweet_id) : null, "Underdog")}</td></tr>`;
+  }).join("");
+  return `<div class="dy-posts"><h3 class="hl-h" style="margin-top:18px">Every post that day (${list.length})</h3>
+    <p class="dek">Step times run from the source tweet: 1 in Monitor, 2a AI drafts the tweet, 2b ready but not opened, 3 editing. Total is source tweet to on X. Add Line posts only have a total.</p>
+    <div class="hl-tbl"><table class="sortable"><thead><tr><th class="sorted asc">We posted</th><th>Story</th><th class="n">1</th><th class="n">2a</th><th class="n">2b</th><th class="n">3</th><th class="n">Total</th><th class="n">vs Underdog</th><th class="nosort">Links</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
 function renderDay() {
   const el = document.getElementById("day"), d = state.desk;
   if (!el) return;
@@ -3175,7 +3239,6 @@ function renderDay() {
   const first = rows.filter(r => r.g < -DY_TIE).length, ties = rows.filter(r => Math.abs(r.g) <= DY_TIE).length;
   const i = days.indexOf(dyPick.day);
   const dayName = k => new Date(k + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "numeric", day: "numeric", timeZone: "UTC" });
-  const slow = [...rows].sort((a, b) => b.g - a.g).filter(r => r.g > DY_TIE).slice(0, 8);
   el.classList.remove("hidden");
   el.innerHTML = `<h2 id="day-h">One day, story by story</h2>
     <p class="dek">Every story both accounts posted that day, by when Underdog posted it. Lower means we were further behind. Pick a dot to see where our time went. Days with fewer than ${DY_MIN} shared stories aren't listed.</p>
@@ -3186,19 +3249,18 @@ function renderDay() {
     <div class="dy-grid"><div><div id="dy-chart"></div>
       <div class="dy-key"><span><i style="background:var(--green)"></i>we posted first</span><span><i style="background:#8b98a5"></i>tie, within ${DY_TIE}s</span><span><i style="background:var(--red)"></i>Underdog first</span><span><i class="sq"></i>square: added by hand</span></div></div>
       <div class="dy-det" id="dy-det" aria-live="polite"></div></div>
-    ${slow.length ? `<table class="dy-slow"><thead><tr><th>Underdog posted</th><th>Story</th><th style="text-align:right">Behind by</th><th class="hide-sm">Where our time went</th></tr></thead><tbody>
-      ${slow.map(r => `<tr data-id="${r.s.rotowire.tweet_id}" class="${r.s.rotowire.tweet_id === dyPick.id ? "on" : ""}"><td class="n" style="text-align:left">${dyClock(r.s.underdog.created_at)}</td><td>${esc(r.s.canonical_label || r.s.player || "")}</td><td class="n">${dkFmt(r.g)}</td><td class="why hide-sm">${esc(r.why.txt)}</td></tr>`).join("")}</tbody></table>` : ""}`;
+    ${dyTable(dyPick.day, P)}`;
   const go = k => { dyPick = { day: k, id: null }; renderDay(); };
   document.getElementById("dy-sel").onchange = e => go(e.target.value);
   document.getElementById("dy-prev").onclick = () => go(days[i + 1]);
   document.getElementById("dy-next").onclick = () => go(days[i - 1]);
-  el.querySelectorAll(".dy-slow tr[data-id]").forEach(tr => tr.onclick = () => { dyPick.id = tr.dataset.id; dyDraw(rows, P); });
+  el.querySelectorAll(".dy-posts tr[data-id]").forEach(tr => tr.onclick = e => { if (e.target.closest("a")) return; dyPick.id = tr.dataset.id; dyDraw(rows, P); });
   dyDraw(rows, P);
 }
 function dyDraw(rows, P) {
   const host = document.getElementById("dy-chart");
   host.innerHTML = "";
-  document.querySelectorAll(".dy-slow tr[data-id]").forEach(tr => tr.classList.toggle("on", tr.dataset.id === dyPick.id));
+  document.querySelectorAll(".dy-posts tr[data-id]").forEach(tr => tr.classList.toggle("on", tr.dataset.id === dyPick.id));
   const W = host.clientWidth || 700, H = W < 500 ? 240 : 320, L = 56, R = 12, T = 12, B = 24;
   const t0 = Math.floor(Math.min(...rows.map(r => r.t)) / 60) * 60, t1 = Math.max(t0 + 120, Math.ceil((Math.max(...rows.map(r => r.t)) + 1) / 60) * 60);
   // Fit the scale to stories within DY_CAP either way; anything past that sits on an edge row
@@ -3445,7 +3507,7 @@ function smBars(m) {
 const hlWin = 7; // the Summary reads the last 7 days (the 7/30 switch was retired 2026-11-16)
 // The two hero charts: how far back they go (30 or 90 days) and whether they draw the 7-day line or each day.
 const hlPref = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
-let hlSpan = +hlPref("pst-hl-span", "30"), hlLine = hlPref("pst-hl-line", "roll");
+let hlSpan = +hlPref("pst-hl-span", "30"), hlLine = hlPref("pst-hl-line", "roll"), hlHero = hlPref("pst-hl-hero", "gap");
 const HL_MIN_PRIOR = 30; // a prior window thinner than this isn't compared against
 const hlPct = v => v == null ? "–" : Math.round(v) + "%";
 const hlPctX = v => v == null ? "–" : (Math.round(v * 10) / 10) + "%"; // tooltips: one decimal
@@ -3514,34 +3576,66 @@ function hlChart(el, { rows, lo, hi, ticks, tf, vf, goal, series, dots, dotTip, 
   });
   hit.addEventListener("pointerleave", () => { hov.style.display = "none"; tip.classList.remove("on"); });
 }
+// Sortable tables: click a heading to sort by that column (data-v when a cell has one, else its text);
+// click again to flip. Blanks always sort last. A "capped" table shows its first 8 rows until "Show all".
+function sortCellVal(td) { const v = td.dataset.v != null ? td.dataset.v : td.textContent.trim(); return v === "" || v === "–" ? null : isNaN(+v) ? v.toLowerCase() : +v; }
+function capRows(t) { if (!t.classList.contains("capped")) return; [...t.tBodies[0].rows].forEach((r, i) => r.classList.toggle("hl-cap", i >= 8)); }
+document.addEventListener("click", e => {
+  const more = e.target.closest(".hl-more");
+  if (more) { const t = more.parentElement.querySelector("table.capped"); if (t) { t.classList.remove("capped"); [...t.tBodies[0].rows].forEach(r => r.classList.remove("hl-cap")); } more.remove(); return; }
+  const th = e.target.closest("table.sortable th"); if (!th || th.classList.contains("nosort")) return;
+  const t = th.closest("table"), col = [...th.parentElement.children].indexOf(th), body = t.tBodies[0];
+  const asc = th.classList.contains("sorted") ? !th.classList.contains("asc") : (th.classList.contains("num") || th.classList.contains("n") ? false : true);
+  t.querySelectorAll("th").forEach(h => h.classList.remove("sorted", "asc")); th.classList.add("sorted"); if (asc) th.classList.add("asc");
+  const rows = [...body.rows].sort((a, b) => { const x = sortCellVal(a.cells[col]), y = sortCellVal(b.cells[col]);
+    if (x == null || y == null) return x == null ? (y == null ? 0 : 1) : -1; return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1); });
+  rows.forEach(r => body.appendChild(r)); capRows(t);
+});
+// Each step's share of the typical post: a plain bar, with each segment's name and time under it.
+function hlShare(parts) {
+  const tot = parts.reduce((a, p) => a + (p[0] || 0), 0) || 1;
+  return `<div class="hl-share" role="img" aria-label="Share of the typical post each step takes"><div class="hl-sbar">${parts.map(([v, c]) => `<i style="flex:${v || 0};background:var(--${c})"></i>`).join("")}</div>
+    <div class="hl-slab">${parts.map(([v, c, n]) => `<div style="flex:${Math.max(v || 0, tot * 0.14)}"><b>${dkFmt(v || 0)} <span class="hl-vs" style="font-size:12px;font-weight:400">${Math.round(100 * (v || 0) / tot)}%</span></b>${n}</div>`).join("")}</div></div>`;
+}
+// Where editing time goes: step 3 by template and case, ranked by total time spent (headline.edit_time).
+const HL_TPL = { freeform: "No template", catalog: "Catalog", practice_report: "Practice report", game_day: "Game day", transaction: "Transaction", statement: "Statement" };
+function hlEditTime(E, w) {
+  const c = E && E["d" + w];
+  if (!c || !c.items || !c.items.length) return "";
+  const top = c.items[0].total || 1, min = v => v >= 3600 ? `${(v / 3600).toFixed(1)}h` : `${Math.round(v / 60)}m`;
+  const row = i => `<tr><td data-v="${esc((HL_TPL[i.template] || i.template) + " " + i.case)}">${esc(HL_TPL[i.template] || i.template)}<div class="hl-vs">${esc(i.case)}</div></td><td class="num" data-v="${i.n}">${i.n}</td><td class="num" data-v="${i.median}">${dkFmt(i.median)}</td>
+    <td class="num" data-v="${i.total}"><span class="hl-etbar" style="width:${Math.max(2, 60 * i.total / top)}px"></span>${min(i.total)}</td><td class="num" data-v="${i.share || 0}">${i.share == null ? "–" : Math.round(i.share) + "%"}</td><td class="num" data-v="${i.edited_pct}">${i.edited_pct}%</td></tr>`;
+  const more = c.items.length > 8;
+  return `<div class="sm-card hl-et" style="margin-top:14px"><div class="lbl">Where editing time goes · last ${w} days</div>
+    <p class="sm-note hl-sub">Step 3 time by template, most total time first. Fix the top rows first: they cost the desk the most time. Covers ${c.sampled} of ${c.posts} Monitor posts (News Admin returns up to 20 drafts a day). Click a heading to sort.</p>
+    <div class="hl-tbl"><table class="sortable${more ? " capped" : ""}"><thead><tr><th>Template · case</th><th class="num">Posts</th><th class="num">Median edit</th><th class="num sorted">Total time</th><th class="num">Share</th><th class="num">Edited</th></tr></thead><tbody>${c.items.map(row).join("")}</tbody></table></div>
+    ${more ? `<button type="button" class="hl-more" data-n="${c.items.length}">Show all ${c.items.length}</button>` : ""}</div>`;
+}
 // Why editors changed template drafts: one reason per edited post, judged nightly (src/template_edits.py).
 const HL_WHY = [["template", "#4493f8", "fix the template"], ["wrong_match", "var(--red)", "fix the matching rules"], ["style", "#d29922", "train the desk"], ["other", "#6b7888", ""]];
 function hlWhy(E, w) {
   const c = E && E["d" + w];
   if (!c || !c.judged) return "";
   const esc = t => String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n\nVia @\S+\s*$/, "");
-  const bar = HL_WHY.filter(([k]) => c[k]).map(([k, col]) => `<i style="flex:${c[k]};background:${col}" title="${E.labels[k]}: ${c[k]}"></i>`).join("");
-  // Trend: share of each reason vs the window before (only when that window judged enough posts to compare).
-  const p = E["p" + w], pct = (o, k) => Math.round(100 * (o[k] || 0) / o.judged);
-  const was = k => p && p.judged >= 5 ? `, was ${pct(p, k)}%` : "";
-  const key = HL_WHY.filter(([k]) => c[k] || (p && p[k])).map(([k, col, fix]) => `<span><i style="background:${col}"></i>${E.labels[k]}: <b>${c[k] || 0}</b> (${pct(c, k)}%${was(k)})${fix ? ` · ${fix}` : ""}</span>`).join("");
-  const wk = (E.weeks || []).filter(x => x.judged), S = E.since;
-  const sinceRow = S && S.judged ? `<div class="hl-wk hl-since"><span><b>${smDay(S.start)}–today</b>${S.label ? `<br>${esc(S.label)}` : ""}</span><div class="hl-tbar">${HL_WHY.filter(([k]) => S[k]).map(([k, col]) => `<i style="flex:${S[k]};background:${col}" title="${E.labels[k]}: ${S[k]} (${pct(S, k)}%)"></i>`).join("")}</div><span class="hl-vs"><b>style ${pct(S, "style")}%</b> · wording ${pct(S, "template")}% · n=${S.judged}</span></div>` : "";
-  const weeks = wk.length > 1 ? `<div class="hl-weeks"><div class="lbl">By week</div>${wk.map(x => {
-    const e = new Date(Date.parse(x.start) + 6 * 864e5).toISOString().slice(0, 10);
-    return `<div class="hl-wk"><span>${smDay(x.start)}–${smDay(e)}</span><div class="hl-tbar">${HL_WHY.filter(([k]) => x[k]).map(([k, col]) => `<i style="flex:${x[k]};background:${col}" title="${E.labels[k]}: ${x[k]} (${pct(x, k)}%)"></i>`).join("")}</div><span class="hl-vs">style ${pct(x, "style")}% · wording ${pct(x, "template")}% · n=${x.judged}</span></div>`;
-  }).join("")}${sinceRow}</div>` : "";
-  const since = Date.now() - w * 864e5, posts = (E.posts || []).filter(p => Date.parse(p.posted_at) >= since);
-  const col = Object.fromEntries(HL_WHY.map(([k, c]) => [k, c]));
-  const rows = posts.map(p => `<tr><td>${smDay(p.posted_at.slice(0, 10))}</td><td><span class="hl-tag" style="border-color:${col[p.reason]};color:${col[p.reason]}">${E.labels[p.reason]}</span><div class="hl-vs">${esc(p.template)}${p.template_case ? " · " + esc(p.template_case) : ""}</div></td><td>${esc(p.why)}</td><td><div class="hl-vs">Draft: ${esc(p.draft)}</div><div>Posted: ${esc(p.posted)}</div></td></tr>`).join("");
+  const p = E["p" + w], hasP = p && p.judged >= 5, pct = (o, k) => Math.round(100 * (o[k] || 0) / o.judged);
+  const R = HL_WHY.filter(([k]) => c[k] || (hasP && p[k])).sort((x, y) => (c[y[0]] || 0) - (c[x[0]] || 0));
+  const lead = [...R].sort((x, y) => (c[y[0]] || 0) - (c[x[0]] || 0))[0];
+  const bar = R.filter(([k]) => c[k]).map(([k, col]) => `<i style="flex:${c[k]};background:${col}" title="${E.labels[k]}: ${c[k]}"></i>`).join("");
+  // The trend is the change vs the window before: one number per reason instead of a bar per week.
+  const chg = k => { if (!hasP) return "–"; const d = pct(c, k) - pct(p, k); return d === 0 ? `<span class="hl-vs">same</span>` : `<span style="color:${d > 0 ? "var(--red)" : "var(--good)"}">${d > 0 ? "▲" : "▼"} ${Math.abs(d)} pt${Math.abs(d) === 1 ? "" : "s"}</span>`; };
+  const dv = k => hasP ? pct(c, k) - pct(p, k) : 0;
+  const rows = R.map(([k, col, fix]) => `<tr><td data-v="${E.labels[k]}"><i class="hl-dot" style="background:${col}"></i>${E.labels[k]}</td><td class="num" data-v="${pct(c, k)}"><b>${pct(c, k)}%</b></td><td class="num hl-vs" data-v="${c[k] || 0}">${c[k] || 0}</td><td class="num" data-v="${dv(k)}">${chg(k)}</td><td class="hl-vs">${fix || ""}</td></tr>`).join("");
+  const since = Date.now() - w * 864e5, posts = (E.posts || []).filter(x => Date.parse(x.posted_at) >= since);
+  const col = Object.fromEntries(HL_WHY.map(([k, cc]) => [k, cc]));
+  const list = posts.map(x => `<tr><td>${smDay(x.posted_at.slice(0, 10))}</td><td><span class="hl-tag" style="border-color:${col[x.reason]};color:${col[x.reason]}">${E.labels[x.reason]}</span><div class="hl-vs">${esc(x.template)}${x.template_case ? " · " + esc(x.template_case) : ""}</div></td><td>${esc(x.why)}</td><td><div class="hl-vs">Draft: ${esc(x.draft)}</div><div>Posted: ${esc(x.posted)}</div></td></tr>`).join("");
   return `<div class="sm-card hl-why"><div class="lbl">Why template posts were edited · last ${w} days</div>
-    <div class="hl-mid">${c.judged} edited template post${c.judged === 1 ? "" : "s"} judged${c.judged < c.edited ? ` <span class="hl-goal">of ${c.edited} edited (News Admin returns up to 20 drafts a day)</span>` : ""}</div>
+    <div class="hl-why-lead"><b>${pct(c, lead[0])}%</b> ${E.labels[lead[0]].toLowerCase()}${lead[2] ? ` <span class="hl-vs">· ${lead[2]}</span>` : ""}</div>
+    <div class="hl-vs hl-why-sub">${c.judged} of ${c.edited} edited template posts judged${c.judged < c.edited ? " (News Admin returns up to 20 drafts a day)" : ""}</div>
     <div class="hl-tbar" role="img" aria-label="Edited template posts by reason">${bar}</div>
-    <div class="hl-key">${key}</div>${p && p.judged >= 5 ? `<div class="hl-vs" style="font-size:12px;margin-top:4px">"was" = the ${w} days before (${p.judged} judged)</div>` : ""}
-    ${weeks}
-    <div style="margin-top:10px"><button type="button" class="hl-csv" data-w="${w}">Download CSV</button> <span class="hl-vs">every judged post, last ${w} days, with draft and posted text</span></div>
-    <details><summary class="lbl" style="cursor:pointer;margin-top:10px">Every judged post (${posts.length})</summary>
-      <div class="hl-tbl"><table><thead><tr><th>Day</th><th>Reason</th><th>What changed</th><th>Draft vs posted</th></tr></thead><tbody>${rows}</tbody></table></div></details></div>`;
+    <table class="hl-why-t sortable"><thead><tr><th>Reason</th><th class="num sorted">Share</th><th class="num">Posts</th><th class="num">vs ${w} days before</th><th class="nosort">What fixes it</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="hl-why-foot"><button type="button" class="hl-csv" data-w="${w}">Download CSV</button>
+      <details><summary class="lbl">Every judged post (${posts.length})</summary>
+        <div class="hl-tbl"><table><thead><tr><th>Day</th><th>Reason</th><th>What changed</th><th>Draft vs posted</th></tr></thead><tbody>${list}</tbody></table></div></details></div></div>`;
 }
 // Step card status line from config (desk_speed.step_notes); none when the sport has no note.
 function hlNote(H, k) {
@@ -3591,7 +3685,8 @@ function renderSummary() {
   const since = H.templates ? smDay(H.templates.since) : null;
   const tNone = `no earlier data (templates tracked since ${since})`;
   const bar = (v, goal, color = "var(--green)") => `<div class="hl-bar"><i style="width:${Math.min(100, v || 0)}%;background:${color}"></i><b style="left:${goal}%"></b></div>`;
-  const s2 = sc.s2 || 0, s1 = sc.s1 || 0, s3 = sc.s3 || 0;
+  const s2 = sc.s2 || 0, s1 = sc.s1 || 0, s3 = sc.s3 || 0, s2a = sc.s2a || 0, s2b = sc.s2b || 0;
+  const hasSR = ((H.source_race || {}).daily || []).length > 1, heroV = hasSR ? hlHero : "gap";
   host.innerHTML = `
     <div class="hl-top"><div><h2 class="hl-title">${esc((state.sportMeta || {}).label || "NFL")} news speed</h2>
       <div class="lbl">Last ${w} full days${H.through ? `, through ${smDay(H.through)}` : ""} · ${rc.n} stories both accounts posted · updated daily</div></div>
@@ -3599,10 +3694,11 @@ function renderSummary() {
         <div class="seg-chips hl-line" role="group" aria-label="Chart line">${[["roll", "7-day avg"], ["day", "Each day"]].map(([v, t]) => `<button type="button" data-v="${v}" class="${v === hlLine ? "on" : ""}" aria-pressed="${v === hlLine}">${t}</button>`).join("")}</div></div></div>
 
     <div class="hl-hero">
-      <div class="sm-card"><div class="lbl">Median behind Underdog</div><div class="hl-big">${hlGap(rc.median)}</div>
+      <div class="sm-card hl-hero-card">${hasSR ? `<div class="seg-chips hl-hero-v" role="group" aria-label="Chart view">${[["gap", "Gap to Underdog"], ["both", "Both accounts"]].map(([v, t]) => `<button type="button" data-v="${v}" class="${v === heroV ? "on" : ""}" aria-pressed="${v === heroV}">${t}</button>`).join("")}</div>` : ""}<div class="lbl">Median behind Underdog</div><div class="hl-big">${hlGap(rc.median)}</div>
         <div class="hl-d">${hlDelta(rc.median, rp.median, { time: true, lowerBetter: true, w, priorN: rp.n })}</div>
-        <svg class="hl-chart" id="hl-gap" role="img" aria-label="Median gap behind Underdog, last ${hlSpan} days"></svg>
-        <div class="hl-key"><span><i style="background:var(--red)"></i>${hlLine === "day" ? "Each day" : "7-day median"}, last ${hlSpan} days</span><span><i class="hl-trend-key"></i>Trend</span></div>
+        <svg class="hl-chart" id="hl-gap" role="img" aria-label="${heroV === "both" ? "Source tweet to post, RotoWire and Underdog" : "Median gap behind Underdog"}, last ${hlSpan} days"></svg>
+        <div class="hl-key">${heroV === "both" ? `<span><i style="background:var(--green)"></i>RotoWire</span><span><i style="background:var(--red)"></i>Underdog</span><span>source tweet to on X, ${hlLine === "day" ? "each day's median" : "7-day median"}, same stories</span>` : `<span><i style="background:var(--red)"></i>${hlLine === "day" ? "Each day" : "7-day median"} gap, last ${hlSpan} days</span>`}<span><i class="hl-trend-key"></i>Trend</span></div>
+        ${heroV === "both" && H.source_race["d" + w] ? `<div class="hl-d hl-vs">Last ${w} days, ${H.source_race["d" + w].n} stories where we found the source Underdog credits: we took <b>${dkFmt(H.source_race["d" + w].rw)}</b>, Underdog <b>${dkFmt(H.source_race["d" + w].ud)}</b>.</div>` : ""}
         <div class="hl-d hl-vs hl-foot">We post first on <b>${hlPct(rc.rw_first_pct)}</b> of stories, ${hlDelta(rc.rw_first_pct, rp.rw_first_pct, { w, priorN: rp.n })} · tied within a minute: ${hlPct(rc.tie_pct)} (was ${hlPct(rp.tie_pct)}) · Underdog first: ${hlPct(rc.ud_first_pct)}</div></div>
     </div>
 
@@ -3641,22 +3737,14 @@ function renderSummary() {
     <h3 class="hl-h">Where our time goes · source tweet to on X</h3>
     <p class="sm-note hl-sub">Median per step, last ${w} days, posts that came through Monitor. A typical post takes ${sc.total == null ? "–" : dkFmt(sc.total)} end to end: ${hlDelta(sc.total, sp.total, { time: true, lowerBetter: true, w, priorN: sp.n })}.</p>
     <div class="hl-steps">
-      <div class="hl-link" style="--c:var(--s1)"><div class="hl-n">Step 1 · Sent → in Monitor</div><div class="hl-v">${dkFmt(s1)}</div><div class="hl-d">${hlDelta(sc.s1, sp.s1, { time: true, lowerBetter: true, w, priorN: sp.n })}</div>${hlNote(H, "s1")}</div>
-      <div class="hl-link" style="--c:var(--s2)"><div class="hl-n">Step 2 · In Monitor → opened</div><div class="hl-v">${dkFmt(s2)}</div><div class="hl-d">${hlDelta(sc.s2, sp.s2, { time: true, lowerBetter: true, w, priorN: sp.n })}</div>${hlNote(H, "s2")}</div>
-      <div class="hl-link now" style="--c:var(--s3)"><div class="hl-n">Step 3 · Opened → posted</div><div class="hl-v">${dkFmt(s3)}</div><div class="hl-d">${hlDelta(sc.s3, sp.s3, { time: true, lowerBetter: true, w, priorN: sp.n })}</div>${hlNote(H, "s3")}</div>
+      <div class="hl-link" style="--c:var(--s1)"><div class="hl-n">Step 1 · Sent → in Monitor</div><div class="hl-desc">Source tweet posted until our scraper has it in Monitor</div><div class="hl-v">${dkFmt(s1)}</div><div class="hl-d">${hlDelta(sc.s1, sp.s1, { time: true, lowerBetter: true, w, priorN: sp.n })}</div>${hlNote(H, "s1")}</div>
+      <div class="hl-link" style="--c:var(--s2a)"><div class="hl-n">Step 2a · AI drafts the tweet</div><div class="hl-desc">In Monitor until the AI has written the draft tweet</div><div class="hl-v">${dkFmt(s2a)}</div><div class="hl-d">${hlDelta(sc.s2a, sp.s2a, { time: true, lowerBetter: true, w, priorN: sp.n })}</div>${hlNote(H, "s2a")}</div>
+      <div class="hl-link" style="--c:var(--s2)"><div class="hl-n">Step 2b · Ready, not opened yet</div><div class="hl-desc">Draft is ready, but no editor has opened the card in Monitor</div><div class="hl-v">${dkFmt(s2b)}</div><div class="hl-d">${hlDelta(sc.s2b, sp.s2b, { time: true, lowerBetter: true, w, priorN: sp.n })}</div>${hlNote(H, "s2")}</div>
+      <div class="hl-link now" style="--c:var(--s3)"><div class="hl-n">Step 3 · Editing</div><div class="hl-desc">Editor opens the card until the tweet is posted on X</div><div class="hl-v">${dkFmt(s3)}</div><div class="hl-d">${hlDelta(sc.s3, sp.s3, { time: true, lowerBetter: true, w, priorN: sp.n })}</div>${hlNote(H, "s3")}</div>
       <div class="hl-link hand"><div class="hl-n">Added by hand (Add Line)</div><div class="hl-v">${hlPct(sc.hand_pct)}</div><div class="hl-d">of posts · goal 0% · ${hlDelta(sc.hand_pct, sp.hand_pct, { lowerBetter: true, w })}</div>${hlNote(H, "hand")}</div>
     </div>
-    <div class="hl-tbar" role="img" aria-label="Share of the typical post each step takes"><i style="flex:${s1};background:var(--s1)"></i><i style="flex:${s2};background:var(--s2)"></i><i style="flex:${s3};background:var(--s3)"></i></div>
-    <div class="hl-key"><span><i style="background:var(--s1)"></i>Step 1</span><span><i style="background:var(--s2)"></i>Step 2</span><span><i style="background:var(--s3)"></i>Step 3</span><span>each step's share of the typical post</span></div>
-    ${(H.steps.daily || []).length > 1 ? `<div class="hl-g2" style="margin-top:14px">
-      <div class="sm-card"><div class="lbl">End to end · source tweet to on X</div>
-        <svg class="hl-chart sm" id="hl-tot" role="img" aria-label="Median time from source tweet to our post on X, last ${hlSpan} days"></svg>
-        <div class="hl-key"><span><i style="background:var(--text)"></i>${hlLine === "day" ? "Each day's median" : "7-day median"}, last ${hlSpan} days</span><span><i class="hl-trend-key"></i>Trend</span></div></div>
-      <div class="sm-card"><div class="lbl">Each step</div>
-        <svg class="hl-chart sm" id="hl-stp" role="img" aria-label="Median time per step, last ${hlSpan} days"></svg>
-        <div class="hl-key"><span><i style="background:var(--s1)"></i>1 · Sent → in Monitor</span><span><i style="background:var(--s2)"></i>2 · In Monitor → opened</span><span><i style="background:var(--s3)"></i>3 · Opened → posted</span><span><i class="hl-trend-key"></i>Trends</span></div></div>
-    </div>
-    <p class="sm-note">Monitor posts only. Steps 2 and 3 start 10/13, when News Admin began tracking opens.</p>` : ""}
+    ${hlShare([[s1, "s1", "1 · In Monitor"], [s2a, "s2a", "2a · AI drafts"], [s2b, "s2", "2b · Not opened yet"], [s3, "s3", "3 · Editing"]])}
+    ${hlEditTime(H.edit_time, w)}
     <p class="sm-note">Medians don't add up: each step is the middle value of its own step. The gap counts every story both accounts posted; steps count Monitor posts only. ${H.uses_templates === false ? "Edit numbers come from News Admin's post edit data." : `Template numbers come from News Admin's post edit data, tracked since ${since || "–"}.`} What each shipped change did, the step tickets and every story are in <a href="#" id="hl-to-det">Details</a>.</p>
     ${hlPre(state.agg && state.agg.practice)}`;
   host.querySelectorAll(".hl-csv").forEach(b => b.onclick = () => {
@@ -3669,6 +3757,8 @@ function renderSummary() {
     a.download = `template-edit-reasons_last-${b.dataset.w}-days.csv`; a.click(); URL.revokeObjectURL(a.href);
   });
   host.querySelectorAll(".hl-span button").forEach(b => b.onclick = () => { hlSpan = +b.dataset.v; try { localStorage.setItem("pst-hl-span", hlSpan); } catch (e) {} renderSummary(); });
+  host.querySelectorAll("table.capped").forEach(capRows);
+  host.querySelectorAll(".hl-hero-v button").forEach(b => b.onclick = () => { hlHero = b.dataset.v; try { localStorage.setItem("pst-hl-hero", hlHero); } catch (e) {} renderSummary(); });
   host.querySelectorAll(".hl-line button").forEach(b => b.onclick = () => { hlLine = b.dataset.v; try { localStorage.setItem("pst-hl-line", hlLine); } catch (e) {} renderSummary(); });
   const tp = document.getElementById("hl-to-pre");
   if (tp) tp.onclick = e => { e.preventDefault(); const b = document.querySelector('#pagetabs [data-t="det"]'); if (b) b.click(); const g = document.querySelector('.dsec-h[data-g="stories"]'); if (g && g.getAttribute("aria-expanded") !== "true") g.click(); const t = document.getElementById("tab-practice"); if (t) { t.click(); setTimeout(() => t.scrollIntoView({ block: "start" }), 0); } };
@@ -3686,17 +3776,12 @@ function hlDraw() {
   const day = hlLine === "day", gi = day ? 5 : 1, fi = day ? 6 : 3, nTip = r => day ? `${r[7] || 0} stor${r[7] === 1 ? "y" : "ies"} both posted that day` : "";
   const span = H.race.rolling.slice(-hlSpan), roll = span.slice(Math.max(0, span.findIndex(r => r[gi] != null || r[fi] != null)));
   const ga = hlAxis(roll.map(r => r[gi]), [30, 60, 120, 300, 600], 5);
+  const SR = ((H.source_race || {}).daily || []).slice(-hlSpan);
+  if (hlHero === "both" && SR.length > 1) { const q = day ? 3 : 1, ta = hlAxis(SR.flatMap(r => [r[q], r[q + 1]]).concat(0), [30, 60, 120, 300, 600, 1200], 5);
+    hlChart(document.getElementById("hl-gap"), { rows: SR, lo: ta.lo, hi: ta.hi, invert: true, ticks: ta.ticks, trend: "all", tf: v => dkFmt(v), dotTip: r => day ? `${r[5] || 0} stor${r[5] === 1 ? "y" : "ies"} that day` : "",
+      series: [{ get: r => r[q], color: "var(--green)", name: "RotoWire" }, { get: r => r[q + 1], color: "var(--red)", name: "Underdog" }] });
+  } else
   hlChart(document.getElementById("hl-gap"), { rows: roll, lo: ga.lo, hi: ga.hi, invert: true, ticks: ga.ticks, trend: true, tf: v => v > 0 ? "+" + dkFmt(v) : v < 0 ? "−" + dkFmt(-v) : "0:00", vf: v => { const r = Math.round(v); return r > 0 ? `${dkFmt(r)} behind` : r < 0 ? `${dkFmt(-r)} ahead` : "tied"; }, dotTip: nTip, series: [{ get: r => r[gi], color: "var(--red)", name: day ? "That day's median" : "7-day median" }] });
-  const SD = (H.steps.daily || []).slice(-hlSpan);
-  if (SD.length > 1) {
-    const o = day ? 4 : 0, tTip = r => day ? `${r[9] || 0} Monitor post${r[9] === 1 ? "" : "s"} that day` : "";
-    const tf = v => dkFmt(v), ta = hlAxis(SD.map(r => r[o + 4]).concat(0), [30, 60, 120, 300, 600, 1200], 5);
-    hlChart(document.getElementById("hl-tot"), { rows: SD, lo: ta.lo, hi: ta.hi, ticks: ta.ticks, trend: true, tf, dotTip: tTip,
-      series: [{ get: r => r[o + 4], color: "var(--text)", name: "End to end" }] });
-    const sa = hlAxis(SD.flatMap(r => [r[o + 1], r[o + 2], r[o + 3]]).concat(0), [15, 30, 60, 120, 300, 600], 5);
-    hlChart(document.getElementById("hl-stp"), { rows: SD, lo: sa.lo, hi: sa.hi, ticks: sa.ticks, trend: "all", tf, dotTip: tTip,
-      series: [{ get: r => r[o + 1], color: "var(--s1)", name: "Step 1" }, { get: r => r[o + 2], color: "var(--s2)", name: "Step 2" }, { get: r => r[o + 3], color: "var(--s3)", name: "Step 3" }] });
-  }
   if (H.templates && H.uses_templates !== false) {
     const td2 = H.templates.daily, o = w === 7 ? 3 : 6, t100 = [0, 25, 50, 75, 100], pf = v => v + "%";
     hlChart(document.getElementById("hl-c1"), { rows: td2, lo: 0, hi: 100, ticks: t100, tf: pf, vf: hlPctX, goal: G.template_share, dots: r => r[1] + r[2] ? 100 * r[1] / (r[1] + r[2]) : null,
@@ -3863,17 +3948,23 @@ function applySpeedTab() {
   const tabs = document.getElementById("pagetabs");
   if (!tabs) return;
   if (!state.speedTab) { try { state.speedTab = localStorage.getItem("pst-tab") || "sum"; } catch (e) { state.speedTab = "sum"; } }
-  const on = state.sport !== ALL && !!(state.desk && state.desk.summary) && !document.body.classList.contains("page-audience");
+  const on = state.sport !== ALL && !!(state.desk && state.desk.summary);
+  // Audience: its own tab, offered when the sport has account history (was a Speed / Audience toggle).
+  const audEl = document.getElementById("audience-top"), hasAud = on && !!(state.agg && state.agg.audience) && audEl.dataset.empty !== "1";
+  document.getElementById("pt-aud").classList.toggle("hidden", !hasAud);
   tabs.classList.toggle("hidden", !on);
   // Review: private (template review with KOB), NFL only, shown once unlocked on this device or with ?review in the URL.
   const revOk = state.sport === "nfl" && typeof window.reviewTabAllowed === "function" && window.reviewTabAllowed();
   document.getElementById("pt-rev").classList.toggle("hidden", !revOk);
   if (revOk && window.reviewRequested() && !state.revHashSeen) { state.revHashSeen = true; state.speedTab = "rev"; }
-  const tab = ["sum", "det", "road"].concat(revOk ? ["rev"] : []).includes(state.speedTab) ? state.speedTab : "sum";
+  const tab = ["sum", "det", "road"].concat(hasAud ? ["aud"] : [], revOk ? ["rev"] : []).includes(state.speedTab) ? state.speedTab : "sum";
+  const wantPage = on && tab === "aud" ? "audience" : "speed";
+  if (state.page !== wantPage) { state.page = wantPage; applyTopMode(); }
   document.body.classList.toggle("sp-sum", on && tab === "sum");
   document.body.classList.toggle("sp-det", on && tab === "det");
   document.body.classList.toggle("sp-road", on && tab === "road");
   document.body.classList.toggle("sp-rev", on && tab === "rev");
+  document.body.classList.toggle("sp-aud", on && tab === "aud");
   if (on && tab === "rev" && window.renderReview) window.renderReview();
   tabs.querySelectorAll("button").forEach(b => {
     const sel = b.dataset.t === tab;
@@ -3884,7 +3975,7 @@ function applySpeedTab() {
       try { localStorage.setItem("pst-tab", b.dataset.t); } catch (e) { /* private window */ }
       applySpeedTab(); window.scrollTo(0, 0);
       // Charts measure their panel, so redraw whatever just became visible.
-      if (state.speedTab === "sum") renderSummary(); else if (state.speedTab === "road") renderRoad(); else if (state.speedTab === "rev") { /* applySpeedTab rendered it */ } else { renderSummaryOld(); renderTrend(); renderDay(); renderDesk(); renderEdits(); updateTabFade(); }
+      if (state.speedTab === "sum") renderSummary(); else if (state.speedTab === "aud") renderAudience(); else if (state.speedTab === "road") renderRoad(); else if (state.speedTab === "rev") { /* applySpeedTab rendered it */ } else { renderSummaryOld(); renderTrend(); renderDay(); renderDesk(); renderEdits(); updateTabFade(); }
     };
   });
 }
