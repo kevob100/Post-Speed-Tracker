@@ -3605,10 +3605,10 @@ function hlEditTime(E, w) {
   const top = c.items[0].total || 1, min = v => v >= 3600 ? `${(v / 3600).toFixed(1)}h` : `${Math.round(v / 60)}m`;
   const row = i => `<tr><td data-v="${esc((HL_TPL[i.template] || i.template) + " " + i.case)}">${esc(HL_TPL[i.template] || i.template)}<div class="hl-vs">${esc(i.case)}</div></td><td class="num" data-v="${i.n}">${i.n}</td><td class="num" data-v="${i.median}">${dkFmt(i.median)}</td>
     <td class="num" data-v="${i.total}"><span class="hl-etbar" style="width:${Math.max(2, 60 * i.total / top)}px"></span>${min(i.total)}</td><td class="num" data-v="${i.share || 0}">${i.share == null ? "–" : Math.round(i.share) + "%"}</td><td class="num" data-v="${i.edited_pct}">${i.edited_pct}%</td></tr>`;
-  const more = c.items.length > 8;
+  const more = c.items.length > 8, items = [...c.items].sort((a, b) => (b.median || 0) - (a.median || 0) || b.total - a.total);
   return `<div class="sm-card hl-et" style="margin-top:14px"><div class="lbl">Where editing time goes · last ${w} days</div>
-    <p class="sm-note hl-sub">Step 3 time by template, most total time first. Fix the top rows first: they cost the desk the most time. Covers ${c.sampled} of ${c.posts} Monitor posts (News Admin returns up to 20 drafts a day). Click a heading to sort.</p>
-    <div class="hl-tbl"><table class="sortable${more ? " capped" : ""}"><thead><tr><th>Template · case</th><th class="num">Posts</th><th class="num">Median edit</th><th class="num sorted">Total time</th><th class="num">Share</th><th class="num">Edited</th></tr></thead><tbody>${c.items.map(row).join("")}</tbody></table></div>
+    <p class="sm-note hl-sub">Step 3 time by template, slowest median edit first. Sort by total time to see which templates cost the desk the most overall. Covers ${c.sampled} of ${c.posts} Monitor posts (News Admin returns up to 20 drafts a day). Click a heading to sort.</p>
+    <div class="hl-tbl"><table class="sortable${more ? " capped" : ""}"><thead><tr><th>Template · case</th><th class="num">Posts</th><th class="num sorted">Median edit</th><th class="num">Total time</th><th class="num">Share</th><th class="num">Edited</th></tr></thead><tbody>${items.map(row).join("")}</tbody></table></div>
     ${more ? `<button type="button" class="hl-more" data-n="${c.items.length}">Show all ${c.items.length}</button>` : ""}</div>`;
 }
 // Why editors changed template drafts: one reason per edited post, judged nightly (src/template_edits.py).
