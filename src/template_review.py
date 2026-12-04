@@ -226,7 +226,25 @@ def build(data_dir: Path, docs_dir: Path, now: datetime, cfg: dict | None = None
             if len(hits) == 1:
                 races.append([rw["created_at"][:10], hits.pop(), dlt])
 
-    payload = {"generated": now.isoformat(), "days": DAYS, "cases": cases, "posts": posts, "editors": eds, "races": races,
+    # Time editing: opened -> on X from the desk timeline. Every Monitor post (not Add Line) as
+    # [UTC day, edited yes/no, seconds], and per sampled post ("ox") matched on the X post time (within 2s, one match).
+    otx, tl = [], [r for r in load_jsonl(data_dir / "desk_timeline.jsonl")
+                   if r.get("posted_to_x_at") and r.get("open_to_x_seconds") is not None and not r.get("manual")]
+    for r in tl:
+        if r["posted_to_x_at"][:10] >= start and r.get("tweet_edited") in ("yes", "no"):
+            otx.append([r["posted_to_x_at"][:10], r["tweet_edited"] == "yes", r["open_to_x_seconds"]])
+    if tl:
+        import bisect
+        tl.sort(key=lambda r: r["posted_to_x_at"])
+        tts = [parse_dt(r["posted_to_x_at"]) for r in tl]
+        for p in posts:
+            t = parse_dt(p["at"])
+            i = bisect.bisect_left(tts, t - timedelta(seconds=2))
+            hits = [tl[j] for j in range(i, len(tts)) if tts[j] <= t + timedelta(seconds=2)]
+            if len(hits) == 1:
+                p["ox"] = hits[0]["open_to_x_seconds"]
+
+    payload = {"generated": now.isoformat(), "otx": otx, "days": DAYS, "cases": cases, "posts": posts, "editors": eds, "races": races,
                "catalog": catalog_mod.load(data_dir),
                "standing": (cfg or {}).get("review_standing_calls") or [],
                "goals": (cfg or {}).get("goals") or {}}

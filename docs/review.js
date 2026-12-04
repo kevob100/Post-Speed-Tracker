@@ -15,7 +15,7 @@
   const CHOICES = {
     style: [["template", "Fix the template"], ["either", "Draft was fine"]],
     fix: [["change", "Fix the template"], ["desk", "Draft was fine"]],
-    wrong: [["fill", "Right template, filled in wrong"], ["other", "Wrong template"], ["new", "Needs a new template"], ["fine", "Draft was fine"]],
+    wrong: [["other", "Wrong template: use another"], ["fill", "Right template: change it to handle this"], ["fine", "Draft was fine"]],
     other: [["template", "Fix the template"], ["fine", "Nothing to fix"]],
     ff: [["template", "Should have used a template"], ["fine", "Fine as freeform"]],
   };
@@ -26,6 +26,8 @@
   const fp = v => v == null ? "–" : `${Math.round(v)}%`;
   const day = s => { const [y, m, d] = s.slice(0, 10).split("-"); return `${+m}/${+d}`; };
   const addD = (s, n) => { const x = new Date(s + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const median = xs => { if (!xs.length) return null; const a = [...xs].sort((x, y) => x - y), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+  const dur = v => { if (v == null) return "–"; const s = Math.round(v); return s >= 60 ? `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s` : `${s}s`; };
   const span = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5) + 1;
   try { dec = JSON.parse(localStorage.getItem(DEC_KEY) || "{}"); } catch (e) { dec = {}; }
   try { Object.assign(range, JSON.parse(localStorage.getItem(RANGE_KEY) || "{}")); } catch (e) { /* default */ }
@@ -181,6 +183,7 @@
     save();
   }
   function label(kind, v) { const o = (CHOICES[kind] || []).find(x => x[0] === v); return o ? o[1] : ""; }
+  const NEW_TPL = "(new template)";
   const SEC = { style: "Style edits", fix: "Template wording", wrong: "Wrong template picked", other: "Other edits", ff: "Freeform posts" };
   function markdown(all) {
     const b = bounds(), items = Object.values(dec).filter(x => all || x.day === today());
@@ -191,7 +194,7 @@
       md += `\n${SEC[k]}\n`;
       xs.forEach(x => {
         md += k === "wrong"
-          ? `- Picked ${x.title} (${x.n} post${x.n === 1 ? "" : "s"})${x.choice ? `: ${label(k, x.choice)}` : ""}${x.note ? (x.choice === "other" ? `. Should be: ${x.note}` : `. ${x.note}`) : ""}\n`
+          ? `- Picked ${x.title} (${x.n} post${x.n === 1 ? "" : "s"})${x.choice === "other" ? (x.note === NEW_TPL ? ": wrong template, needs a new one" : x.note ? `: wrong template, use ${x.note}` : ": wrong template") : x.choice === "fill" ? `: right template, change it${x.note ? `. ${x.note}` : ""}` : x.choice ? `: ${label(k, x.choice)}${x.note ? `. ${x.note}` : ""}` : x.note ? `. ${x.note}` : ""}\n`
           : `- ${x.title} (${x.n} post${x.n === 1 ? "" : "s"})${x.choice ? `: ${label(k, x.choice)}` : ""}${x.note ? `. ${x.note}` : ""}\n`;
         if (x.ex && x.ex.p) md += `  e.g. ${x.ex.d ? `Draft: ${x.ex.d.replace(/\n+/g, " ")} | ` : ""}Posted: ${x.ex.p.replace(/\n+/g, " ")}\n`;
       });
@@ -333,19 +336,6 @@
               `<div class="rv-still-one"><div class="rv-sub">${h([x.ed, day(x.at)].filter(Boolean).join(" · "))}${x.src ? ` · <a href="https://x.com/i/status/${h(x.src)}" target="_blank" rel="noopener">Source ↗</a>` : ""}</div><div>${diff(x.d, x.p)}</div></div>`).join("")}</details>` : ""}</td></tr>`; }).join("")}</tbody></table></div></section>`;
   }
 
-  // Step 3: posts where the template that fired was the wrong one. Overview here; decisions in the wizard.
-  function wrongStep(items) {
-    const ws = items.filter(it => it.kind === "wrong"); if (!ws.length) return "";
-    const n = ws.reduce((a, it) => a + it.n, 0);
-    return `<section class="rv-step" aria-labelledby="rv-sw"><h3 class="rv-h" id="rv-sw">Step 3 · Did it pick the right template?</h3>
-      <div class="sm-card rv-still rv-wrong"><p class="rv-still-lede"><b>${n} edited post${n === 1 ? "" : "s"}</b> came from the wrong template, across ${ws.length} template${ws.length === 1 ? "" : "s"}. The checker flagged these as the wrong template. For each, first check what the template already says: often it was the right template, filled in wrong.</p>
-      <div class="rv-wz-go rv-wrong-go"><button type="button" class="rv-btn primary" id="rv-wrong-go">Review these ${ws.length}</button><span class="rv-sub">or click a row to start there</span></div>
-      <table><thead><tr><th class="rv-l">Picked</th><th>Posts</th><th class="rv-l">Why it was wrong (example)</th><th class="rv-l">Decision</th></tr></thead>
-      <tbody>${ws.map(it => { const d = decidedBy(it), p = it.ex;
-        return `<tr data-wrong="${h(it.id)}" tabindex="0"><td class="rv-l"><b>${h(it.title)}</b></td><td>${it.n}</td><td class="rv-l">${h(p.why || "")}<div class="rv-sub">${h(p.p)}</div></td>
-          <td class="rv-l">${d ? `${h(d.text)}${d.note ? `<div class="rv-sub">Should be: ${h(d.note)}</div>` : ""}` : `<span class="rv-sub">Not decided</span>`}</td></tr>`; }).join("")}</tbody></table></div></section>`;
-  }
-
   // Which template it should have used: the picked template's own section first, then the rest by section.
   function tplPicker(it, cur) {
     const T = ((R.catalog || {}).types || []).filter(x => x.type !== it.c && x.section !== "FREEFORM");
@@ -353,6 +343,7 @@
     const secs = [...new Set(T.map(x => x.section))].sort((a, b) => (b === home) - (a === home));
     const pick = T.find(x => x.type === cur);
     return `<select id="rv-wz-tpl" aria-label="Template it should have used"><option value="">Which template should it have used?</option>
+      <option value="${NEW_TPL}"${cur === NEW_TPL ? " selected" : ""}>No template fits: needs a new one</option>
       ${secs.map(sc => `<optgroup label="${h(sc)}">${T.filter(x => x.section === sc).map(x => `<option value="${h(x.type)}"${x.type === cur ? " selected" : ""}>${h(x.type)}</option>`).join("")}</optgroup>`).join("")}</select>
       ${pick ? `<p class="rv-tplw"><span>${h(pick.type)} says</span>${h(pick.wording)}</p>` : ""}`;
   }
@@ -426,7 +417,7 @@
       <div class="rv-wz-body">${exampleCard(it)}</div>
       <div class="rv-dec">
         <div class="rv-chips" role="group" aria-label="Decision">${opts.map(([v, t], k) => `<button type="button" data-v="${v}" class="${d.choice === v ? "on" : ""}" aria-pressed="${d.choice === v}"><kbd>${k + 1}</kbd>${h(t)}</button>`).join("")}<button type="button" data-skip="1"><kbd>${opts.length + 1}</kbd>Skip</button></div>
-        ${it.kind === "wrong" && d.choice === "other" ? tplPicker(it, d.note) : it.kind === "wrong" ? `<textarea rows="1" id="rv-wz-note" placeholder="${{ fill: "What it filled in wrong (e.g. verb should follow yesterday's report)", new: "What should the new template say?" }[d.choice] || "Note (optional)"}" aria-label="Note">${h(d.note || "")}</textarea>`
+        ${it.kind === "wrong" && d.choice === "other" ? tplPicker(it, d.note) : it.kind === "wrong" ? `<textarea rows="1" id="rv-wz-note" placeholder="${d.choice === "fill" ? "What should it handle? (e.g. say 'upgraded to' when the status improved)" : "Note (optional)"}" aria-label="Note">${h(d.note || "")}</textarea>`
         : `<textarea rows="1" id="rv-wz-note" placeholder="${it.kind === "ff" ? "Which template? (optional)" : "Note (optional)"}" aria-label="Note">${h(d.note || "")}</textarea>`}</div>
       <div class="rv-wz-nav"><button type="button" class="rv-btn quiet" id="rv-wz-close">Close</button>
         <button type="button" class="rv-btn" id="rv-wz-back" ${WZ.i ? "" : "disabled"}>← Back</button>
@@ -459,10 +450,10 @@
   });
 
   // By template case: sortable, small cases hidden, each row marked against the unedited goal.
-  let CS = { k: "unp", dir: 1, min: 5 }, CASES = [], CGOAL = 75;
+  let CS = { k: "unp", dir: 1, min: 5, open: new Set() }, CASES = [], CGOAL = 75;
   function caseTable() {
     const host = $("rv-cases"); if (!host) return;
-    const cols = [["name", "Template case"], ["posts", "Posts"], ["unp", "Sent unedited"], ["chg", "Share of draft changed"], [null, "Why edited (sample)"], [null, "vs goal"]];
+    const cols = [["name", "Template case"], ["posts", "Posts"], ["unp", "Sent unedited"], ["chg", "Share of draft changed"], ["ox", "Time editing"], [null, "Why edited (sample)"], [null, "vs goal"]];
     const val = (o, k) => k === "name" ? caseName(o.t, o.c) : o[k] == null ? -1 : o[k];
     const rows = CASES.filter(o => o.posts >= CS.min).sort((a, b) => { const x = val(a, CS.k), y = val(b, CS.k);
       return (typeof x === "string" ? x.localeCompare(y) : x - y) * CS.dir || b.posts - a.posts; });
@@ -470,13 +461,16 @@
     host.innerHTML = `<div class="rv-cases-ctl"><span class="rv-sub">${below} of ${rows.length} below the ${CGOAL}% unedited goal</span>
         <span class="seg-chips" role="group" aria-label="Minimum posts">${[[5, "5+ posts"], [10, "10+"], [1, "All"]].map(([v, t]) => `<button type="button" data-min="${v}" class="${CS.min === v ? "on" : ""}" aria-pressed="${CS.min === v}">${t}</button>`).join("")}</span></div>
       <table><thead><tr>${cols.map(([k, t]) => k ? `<th aria-sort="${CS.k === k ? (CS.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" class="rv-sort" data-k="${k}">${t}${CS.k === k ? (CS.dir > 0 ? " ▲" : " ▼") : ""}</button></th>` : `<th>${t}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map(o => { const ok = (o.unp || 0) >= CGOAL;
-        return `<tr><td>${h(caseName(o.t, o.c))}</td><td>${o.posts}</td>
-        <td><span class="rv-meter${ok ? " ok" : ""}"><i style="width:${o.unp || 0}%"></i></span>${fp(o.unp)}</td><td>${fp(o.chg)}</td>
+      <tbody>${rows.map(o => { const ok = (o.unp || 0) >= CGOAL, key = o.t + "|" + o.c, open = CS.open.has(key);
+        return `<tr class="rv-case-row${open ? " open" : ""}" data-case="${h(key)}" tabindex="0" aria-expanded="${open}"><td><span class="rv-caret" aria-hidden="true">${open ? "▾" : "▸"}</span>${h(caseName(o.t, o.c))}</td><td>${o.posts}</td>
+        <td><span class="rv-meter${ok ? " ok" : ""}"><i style="width:${o.unp || 0}%"></i></span>${fp(o.unp)}</td><td>${fp(o.chg)}</td><td>${o.ox == null ? "–" : dur(o.ox)}</td>
         <td><span class="rv-mini">${o.reasons.map((v, i) => v ? `<i style="flex:${v};background:${REASONS[i][2]}" title="${REASONS[i][1]}: ${v}"></i>` : "").join("")}</span><span class="rv-sub">${o.reasons.reduce((a, b) => a + b, 0) || ""}</span></td>
-        <td class="${ok ? "rv-ok" : (o.unp || 0) >= 50 ? "rv-close" : "rv-bad"}">${ok ? "OK" : (o.unp || 0) >= 50 ? "Close" : "Needs work"}</td></tr>`; }).join("")}</tbody></table>
+        <td class="${ok ? "rv-ok" : (o.unp || 0) >= 50 ? "rv-close" : "rv-bad"}">${ok ? "OK" : (o.unp || 0) >= 50 ? "Close" : "Needs work"}</td></tr>
+        ${open ? `<tr class="rv-case-ex"><td colspan="${cols.length}">${o.list.length ? posts(o.list, { showCase: false }, 5) : `<p class="rv-sub">No sampled posts for this case in the range.</p>`}</td></tr>` : ""}`; }).join("")}</tbody></table>
       ${hidden ? `<p class="rv-sub">${hidden} case${hidden === 1 ? "" : "s"} with fewer than ${CS.min} posts hidden.</p>` : ""}`;
     host.querySelectorAll("[data-min]").forEach(x => x.onclick = () => { CS.min = +x.dataset.min; caseTable(); });
+    host.querySelectorAll("tr[data-case]").forEach(tr => { const t = () => { const k = tr.dataset.case; CS.open.has(k) ? CS.open.delete(k) : CS.open.add(k); caseTable(); };
+      tr.onclick = t; tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } }; });
     host.querySelectorAll(".rv-sort").forEach(x => x.onclick = () => { const k = x.dataset.k;
       CS = { ...CS, k, dir: CS.k === k ? -CS.dir : (k === "name" || k === "unp" ? 1 : -1) }; caseTable(); });
   }
@@ -493,17 +487,11 @@
     const gap = o => { if (!o.g || !o.g.length) return "–"; const m = -med(o.g), s = Math.round(Math.abs(m)), t = s >= 60 ? `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s` : `${s}s`;
       return `${m > 0 ? t + " behind" : m < 0 ? t + " ahead" : "even"} <span class="rv-sub">(${o.g.length})</span>`; };
     const rows = Object.values(by).filter(o => o.posts >= 3).sort((a, b) => b.posts - a.posts);
-    const verdict = o => { const n = o.r.reduce((a, b) => a + b, 0); if (n < 3) return `<span class="rv-sub">too few judged</span>`;
-      const st = o.r[0] / n, fx = (o.r[1] + o.r[2]) / n;
-      return st >= .5 ? `<span class="rv-bad-s">Mostly style: send more as is</span>` : fx >= .5 ? "Mostly template fixes" : "Mixed"; };
-    return `<div class="rv-cases-h"><h4 class="rv-h4">Who's editing</h4>${key}</div>
+    return `<div class="rv-cases-h"><h4 class="rv-h4">Who's editing them</h4>${key}</div>
       <div class="sm-card hl-tbl rv-cases"><table>
-        <thead><tr><th>Editor</th><th>Posts to X</th><th>Gap to UD (races)</th><th>Edited</th><th class="rv-l">Why edited (sample)</th><th>Judged</th><th>Style</th><th>Read</th></tr></thead>
-        <tbody>${rows.map(o => { const n = o.r.reduce((a, b) => a + b, 0);
-          return `<tr><td>${h(o.who)}</td><td>${o.posts}</td><td>${gap(o)}</td><td>${fp(pct(o.edited, o.posts))}</td>
-            <td class="rv-l"><span class="rv-mini wide">${o.r.map((v, i) => v ? `<i style="flex:${v};background:${REASONS[i][2]}" title="${REASONS[i][1]}: ${v}"></i>` : "").join("")}</span></td>
-            <td>${n || "–"}</td><td>${n ? fp(pct(o.r[0], n)) : "–"}</td>
-            <td>${verdict(o)}</td></tr>`; }).join("")}</tbody></table>
+        <thead><tr><th>Editor</th><th>Edited</th><th>Posts to X</th><th>Gap to UD (races)</th><th class="rv-l">Why edited (sample)</th></tr></thead>
+        <tbody>${rows.map(o => `<tr><td>${h(o.who)}</td><td>${fp(pct(o.edited, o.posts))}</td><td>${o.posts}</td><td>${gap(o)}</td>
+            <td class="rv-l"><span class="rv-mini wide">${o.r.map((v, i) => v ? `<i style="flex:${v};background:${REASONS[i][2]}" title="${REASONS[i][1]}: ${v}"></i>` : "").join("")}</span></td></tr>`).join("")}</tbody></table>
         <p class="rv-sub">Posts and Edited count every post the editor sent to X, any template or none. Gap to UD is the typical time behind Underdog on stories both posted within 30 minutes. The reasons come from the judged sample.</p></div>`;
   }
 
@@ -527,7 +515,9 @@
       + `<button type="button" data-d="0" class="${!range.days ? "on" : ""}" aria-pressed="${!range.days}">Pick dates</button>`;
     const minDay = R.cases.length ? R.cases[0][0] : b.from;
     const caseRows = Object.values(cur.cases).map(o => ({ ...o, ed: o.scored - o.un, unp: pct(o.un, o.scored), chg: o.scored ? 100 * o.dist / o.scored : null,
-      reasons: REASONS.map(([k]) => judged.filter(p => p.t === o.t && p.c === o.c && p.reason === k).length) }))
+      reasons: REASONS.map(([k]) => judged.filter(p => p.t === o.t && p.c === o.c && p.reason === k).length),
+      list: tpl.filter(p => p.t === o.t && p.c === o.c).sort((a, b) => a.at < b.at ? 1 : -1),
+      ox: median(tpl.filter(p => p.t === o.t && p.c === o.c && p.ox != null).map(p => p.ox)) }))
       .sort((a, b) => b.ed - a.ed || b.posts - a.posts);
     const reasonKey = `<div class="hl-key rv-key">${REASONS.map(([, t, c]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
 
@@ -567,6 +557,16 @@
           <div class="rv-d">${cur.tu} of ${cur.ts} · ${delta(cur.unedited, prev.unedited)}</div>
           <svg class="hl-chart" id="rv-c2" role="img" aria-label="Share of template posts sent unedited, each day"></svg>
           <div class="hl-key"><span><i style="background:var(--green)"></i>7-day</span><span><i style="background:#3a4654;height:6px;width:6px;border-radius:50%"></i>Each day</span><span><i class="dash"></i>Goal</span></div></div>
+        ${(() => { const ox = (f, t) => (R.otx || []).filter(x => x[0] >= f && x[0] <= t), cE = ox(b.from, b.to), pE = ox(pfrom, pto);
+          const m = (xs, e) => median(xs.filter(x => x[1] === e).map(x => x[2])), ce = m(cE, true), cu = m(cE, false), pe = m(pE, true);
+          const d = ce == null || pe == null ? "" : Math.round(ce - pe) ? `<span class="rv-delta ${ce < pe ? "good" : "bad"}">${ce < pe ? "▼" : "▲"} ${dur(Math.abs(ce - pe))}</span> <span class="rv-delta">vs ${dur(pe)} the ${n} days before</span>` : `<span class="rv-delta">same as the ${n} days before</span>`;
+          return `<div class="sm-card"><div class="lbl">Time editing: opened to on X, edited posts</div>
+          <div class="rv-big">${dur(ce)}<span class="rv-goal">sent as is: ${dur(cu)}</span></div>
+          <div class="rv-d">median of ${cE.filter(x => x[1]).length} edited posts · ${d || "no earlier data"}</div>
+          <svg class="hl-chart" id="rv-c3" role="img" aria-label="Median time from opened to on X, edited and sent as is"></svg>
+          <div class="hl-key"><span><i style="background:var(--red)"></i>Edited, 7-day</span><span><i style="background:var(--green)"></i>Sent as is, 7-day</span></div></div>`; })()}
+      </div>
+      <div class="rv-g1">
         <div class="sm-card"><div class="lbl">Why the ${cur.ts - cur.tu} edited template posts changed</div>
           <div class="rv-reasons">${REASONS.map(([k, t, c, s]) => { const v = cnt(judged, k), pv = prevJudged.length ? pct(cnt(prevJudged, k), prevJudged.length) : null;
             return `<div class="rv-reason"><div class="rv-reason-t"><i style="background:${c}"></i>${t}</div><div class="rv-reason-n">${fp(pct(v, judged.length))}</div>
@@ -580,8 +580,6 @@
       ${editorTable(b, judged, reasonKey)}
     </section>
 
-
-    ${wrongStep(items)}
 
     <section class="rv-step" aria-labelledby="rv-s4">
       <h3 class="rv-h" id="rv-s4">Decide</h3>
@@ -612,6 +610,15 @@
       hlChart($("rv-c2"), { rows, lo: 0, hi: 100, ticks: t100, tf: pf, vf, goal: G.template_unedited || 75, dots: r => r[2],
         dotTip: r => r[8] ? `That day: ${vf(r[2])} (${r[7]} of ${r[8]})` : "No template posts", series: [{ get: r => r[4], color: "var(--green)", name: "7-day" }] });
     }
+    if (typeof hlChart === "function" && $("rv-c3") && (R.otx || []).length) {
+      const days = []; for (let d = cfrom; d <= b.to; d = addD(d, 1)) days.push(d);
+      const roll = (d, e) => median((R.otx || []).filter(x => x[1] === e && x[0] > addD(d, -7) && x[0] <= d).map(x => x[2]));
+      const orows = days.map(d => [d, roll(d, true), roll(d, false)]);
+      const top = Math.max(60, ...orows.flatMap(r => [r[1], r[2]]).filter(v => v != null)), step = top <= 120 ? 30 : top <= 300 ? 60 : 120;
+      const hi = Math.ceil(top / step) * step, tk = []; for (let v = 0; v <= hi; v += step) tk.push(v);
+      hlChart($("rv-c3"), { rows: orows, lo: 0, hi, ticks: tk, tf: v => v % 60 ? `${v}s` : v ? `${v / 60}m` : "0", vf: v => dur(v),
+        series: [{ get: r => r[1], color: "var(--red)", name: "Edited" }, { get: r => r[2], color: "var(--green)", name: "Sent as is" }] });
+    }
     renderWizard();
 
     // controls
@@ -625,12 +632,6 @@
     $("rv-lock").onclick = () => { localStorage.removeItem(PW_KEY); R = null; pw = null; gate(); };
     host.querySelectorAll("[data-reopen]").forEach(btn => btn.onclick = () => {
       WZ.items = items; WZ.queue = [btn.dataset.reopen]; WZ.i = 0; WZ.open = true; renderWizard(); $("rv-wz").scrollIntoView({ block: "start" }); });
-    // Step 3: review only the wrong-template cards, from the top or from the row clicked.
-    const wrongIds = items.filter(it => it.kind === "wrong").map(it => it.id);
-    const startWrong = id => { WZ.items = items; WZ.queue = wrongIds; WZ.i = Math.max(0, wrongIds.indexOf(id)); WZ.ex = 0; WZ.open = true; renderWizard(); };
-    const wg = $("rv-wrong-go"); if (wg) wg.onclick = () => startWrong(wrongIds[0]);
-    host.querySelectorAll("tr[data-wrong]").forEach(tr => { tr.onclick = () => startWrong(tr.dataset.wrong);
-      tr.onkeydown = e => { if (e.key === "Enter") startWrong(tr.dataset.wrong); }; });
     $("rv-file").onclick = () => { const a = $("rv-file").dataset.act; if (a === "link") linkFile(); else if (a === "reconnect") reconnectFile(); };
     $("rv-show").onclick = () => { const pre = $("rv-md"); pre.hidden = !pre.hidden; $("rv-show").textContent = pre.hidden ? "Show all" : "Hide"; tray(); };
     $("rv-copy").onclick = async () => { const btn = $("rv-copy");

@@ -232,3 +232,11 @@ html.rv-noscroll, html.rv-noscroll body { overflow: hidden; }
 .rv-dec .rv-tplw { margin-left: 0; }
 @media (max-width: 560px) { #rev .rv-wz-body > .rv-tplw { margin-left: 0; } }
 .rv-dec select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; }
+/* Step 2: reasons card under the two charts, one row of tiles when there's room */
+#rev .rv-g1 { margin-top: 12px; }
+#rev .rv-g1 .rv-reasons { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+/* By template case: rows open to their posts */
+#rev .rv-case-row { cursor: pointer; }
+#rev .rv-case-row:hover, #rev .rv-case-row:focus-visible, #rev .rv-case-row.open { background: color-mix(in srgb, var(--text) 5%, transparent); outline: none; }
+#rev .rv-caret { display: inline-block; width: 14px; color: var(--muted); }
+#rev .rv-case-ex > td { text-align: left; white-space: normal; padding: 4px 12px 12px 26px; background: color-mix(in srgb, var(--text) 3%, transparent); }
