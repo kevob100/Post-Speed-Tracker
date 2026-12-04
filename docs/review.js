@@ -15,6 +15,7 @@
   const CHOICES = {
     style: [["template", "Fix the template"], ["either", "Draft was fine"]],
     fix: [["change", "Fix the template"], ["desk", "Draft was fine"]],
+    wrong: [["other", "Use a different template"], ["new", "Needs a new template"], ["rule", "Fix the rule that picks it"], ["fine", "Template was right"]],
     other: [["template", "Fix the template"], ["fine", "Nothing to fix"]],
     ff: [["template", "Should have used a template"], ["fine", "Fine as freeform"]],
   };
@@ -180,7 +181,7 @@
     save();
   }
   function label(kind, v) { const o = (CHOICES[kind] || []).find(x => x[0] === v); return o ? o[1] : ""; }
-  const SEC = { style: "Style edits", fix: "Template wording and matching", other: "Other edits", ff: "Freeform posts" };
+  const SEC = { style: "Style edits", fix: "Template wording", wrong: "Wrong template picked", other: "Other edits", ff: "Freeform posts" };
   function markdown(all) {
     const b = bounds(), items = Object.values(dec).filter(x => all || x.day === today());
     let md = `Template review, NFL, ${day(b.from)}–${day(b.to)}${all ? " (every decision on file)" : ""}\n`;
@@ -189,7 +190,9 @@
       if (!xs.length) continue;
       md += `\n${SEC[k]}\n`;
       xs.forEach(x => {
-        md += `- ${x.title} (${x.n} post${x.n === 1 ? "" : "s"})${x.choice ? `: ${label(k, x.choice)}` : ""}${x.note ? `. ${x.note}` : ""}\n`;
+        md += k === "wrong"
+          ? `- Picked ${x.title} (${x.n} post${x.n === 1 ? "" : "s"})${x.choice ? `: ${label(k, x.choice)}` : ""}${x.note ? `. Should be: ${x.note}` : ""}\n`
+          : `- ${x.title} (${x.n} post${x.n === 1 ? "" : "s"})${x.choice ? `: ${label(k, x.choice)}` : ""}${x.note ? `. ${x.note}` : ""}\n`;
         if (x.ex && x.ex.p) md += `  e.g. ${x.ex.d ? `Draft: ${x.ex.d.replace(/\n+/g, " ")} | ` : ""}Posted: ${x.ex.p.replace(/\n+/g, " ")}\n`;
       });
     }
@@ -257,10 +260,14 @@
       if (pat === NOT_GROUPED) return;
       items.push({ id: "style:" + pat, kind: "style", title: pat, list: xs, cases: [...new Set(xs.map(p => caseName(p.t, p.c)))], t: xs[0].t, c: xs[0].c, sug: xs[0].sug, standing: standingFor(pat) });
     });
-    group(judged.filter(p => p.reason === "template" || p.reason === "wrong_match"), p => p.t + "|" + p.c).forEach(([k, xs]) => {
+    group(judged.filter(p => p.reason === "template"), p => p.t + "|" + p.c).forEach(([k, xs]) => {
       const [t, c] = k.split("|");
-      items.push({ id: "fix:" + k, kind: "fix", title: caseName(t, c), list: xs, t, c, pats: group(xs, p => p.pat),
-        mix: ["template", "wrong_match"].map(r => [r, xs.filter(p => p.reason === r).length]).filter(x => x[1]) });
+      items.push({ id: "fix:" + k, kind: "fix", title: caseName(t, c), list: xs, t, c, pats: group(xs, p => p.pat) });
+    });
+    // Wrong template picked: one card per template that was picked; the review names the one it should have been.
+    group(judged.filter(p => p.reason === "wrong_match"), p => p.t + "|" + p.c).forEach(([k, xs]) => {
+      const [t, c] = k.split("|");
+      items.push({ id: "wrong:" + k, kind: "wrong", title: caseName(t, c), list: xs, t, c });
     });
     group(judged.filter(p => p.reason === "other"), p => p.t + "|" + p.c).forEach(([k, xs]) => {
       const [t, c] = k.split("|");
@@ -326,12 +333,24 @@
               `<div class="rv-still-one"><div class="rv-sub">${h([x.ed, day(x.at)].filter(Boolean).join(" · "))}${x.src ? ` · <a href="https://x.com/i/status/${h(x.src)}" target="_blank" rel="noopener">Source ↗</a>` : ""}</div><div>${diff(x.d, x.p)}</div></div>`).join("")}</details>` : ""}</td></tr>`; }).join("")}</tbody></table></div></section>`;
   }
 
+  // Step 3: posts where the template that fired was the wrong one. Overview here; decisions in the wizard.
+  function wrongStep(items) {
+    const ws = items.filter(it => it.kind === "wrong"); if (!ws.length) return "";
+    const n = ws.reduce((a, it) => a + it.n, 0);
+    return `<section class="rv-step" aria-labelledby="rv-sw"><h3 class="rv-h" id="rv-sw">Step 3 · Did it pick the right template?</h3>
+      <div class="sm-card rv-still rv-wrong"><p class="rv-still-lede"><b>${n} edited post${n === 1 ? "" : "s"}</b> came from the wrong template, across ${ws.length} template${ws.length === 1 ? "" : "s"}. In Decide, name the template each should have used.</p>
+      <table><thead><tr><th class="rv-l">Picked</th><th>Posts</th><th class="rv-l">Why it was wrong (example)</th><th class="rv-l">Decision</th></tr></thead>
+      <tbody>${ws.map(it => { const d = decidedBy(it), p = it.ex;
+        return `<tr><td class="rv-l"><b>${h(it.title)}</b></td><td>${it.n}</td><td class="rv-l">${h(p.why || "")}<div class="rv-sub">${h(p.p)}</div></td>
+          <td class="rv-l">${d ? `${h(d.text)}${d.note ? `<div class="rv-sub">Should be: ${h(d.note)}</div>` : ""}` : `<span class="rv-sub">Not decided</span>`}</td></tr>`; }).join("")}</tbody></table></div></section>`;
+  }
+
   // ------------------------------------------------------------ wizard
   let WZ = { open: false, queue: [], i: 0, items: [] };
   // Impact = posts the item touches in the range. High first, then medium; low only on request or once it's all that's left.
   const TIER = it => it.n >= 4 ? "high" : it.n >= 2 ? "medium" : "low";
   const TIER_NAME = { high: "High impact", medium: "Medium", low: "Low" };
-  const KIND_ORDER = { style: 0, fix: 1, other: 2, ff: 3 };
+  const KIND_ORDER = { style: 0, fix: 1, wrong: 2, other: 3, ff: 4 };
   const byImpact = (a, b) => b.n - a.n || KIND_ORDER[a.kind] - KIND_ORDER[b.kind];
   // One example at a time: draft and posted on two plain lines, who posted it, the suggested fix; the rule on demand.
   function exampleCard(it) {
@@ -342,6 +361,7 @@
         ${p.d && (!ff || p.d !== p.p) ? `<dt>${ff ? "AI draft" : "Draft"}</dt><dd class="rv-ex-d">${h(p.d)}</dd>` : ""}
         <dt>Posted</dt><dd>${h(p.p)}</dd></dl>
       <div class="rv-ex-meta"><span>${h(who)}${p.src ? ` · <a href="https://x.com/i/status/${h(p.src)}" target="_blank" rel="noopener">Source tweet ↗</a>` : ""}</span>${xs.length > 1 ? `<span class="rv-ex-nav"><button type="button" class="rv-icon" id="rv-ex-prev" aria-label="Previous example" ${k ? "" : "disabled"}>‹</button>${k + 1} of ${xs.length} examples<button type="button" class="rv-icon" id="rv-ex-next" aria-label="Next example" ${k < xs.length - 1 ? "" : "disabled"}>›</button></span>` : ""}</div>
+      ${it.kind === "wrong" && p.why ? `<p class="rv-why">${h(p.why)}</p>` : ""}
       ${sug ? `<p class="rv-sug">${h(sug)}</p>` : ""}
       ${p.via ? `<p class="rv-via">Via ${h(p.via)}${p.dvia && p.dvia !== p.via ? ` <span class="rv-sub">(draft had ${h(p.dvia)})</span>` : ""}</p>` : ""}
       ${p.src ? `<details class="rv-rule rv-srcbox"><summary>Show source tweet</summary><iframe loading="lazy" title="Source tweet" src="https://platform.twitter.com/embed/Tweet.html?id=${h(p.src)}&theme=dark&dnt=true"></iframe></details>` : ""}
@@ -387,13 +407,15 @@
     const d = dec[it.id] || {}, opts = CHOICES[it.kind], prior = decidedBy(it);
     const unit = it.kind === "ff" ? "" : "edit";
     host.innerHTML = `<div class="sm-card rv-wz">
-      <div class="rv-wz-top"><span class="rv-wz-kind">${WZ.i + 1} of ${WZ.queue.length} · <span class="rv-tier ${TIER(it)}">${TIER_NAME[TIER(it)]}</span> · <b>${h(it.title)}</b>${unit ? ` · ${it.n} ${unit}${it.n === 1 ? "" : "s"}` : ""}</span>
+      <div class="rv-wz-top"><span class="rv-wz-kind">${WZ.i + 1} of ${WZ.queue.length} · <span class="rv-tier ${TIER(it)}">${TIER_NAME[TIER(it)]}</span> · <b>${it.kind === "wrong" ? "Picked: " : ""}${h(it.title)}</b>${unit ? ` · ${it.n} ${unit}${it.n === 1 ? "" : "s"}` : ""}</span>
         <span class="rv-dots" aria-hidden="true">${WZ.queue.map((id, k) => `<i class="${k === WZ.i ? "cur" : dec[id] && dec[id].choice ? "done" : ""}"></i>`).join("")}</span></div>
       ${prior && prior.by === "you" && d.day !== today() ? `<p class="rv-standing">You decided ${day(prior.when)}: ${h(prior.text)}</p>` : ""}
       <div class="rv-wz-body">${exampleCard(it)}</div>
       <div class="rv-dec">
         <div class="rv-chips" role="group" aria-label="Decision">${opts.map(([v, t], k) => `<button type="button" data-v="${v}" class="${d.choice === v ? "on" : ""}" aria-pressed="${d.choice === v}"><kbd>${k + 1}</kbd>${h(t)}</button>`).join("")}<button type="button" data-skip="1"><kbd>${opts.length + 1}</kbd>Skip</button></div>
-        <textarea rows="1" id="rv-wz-note" placeholder="${it.kind === "ff" ? "Which template? (optional)" : "Note (optional)"}" aria-label="Note">${h(d.note || "")}</textarea></div>
+        ${it.kind === "wrong" ? `<input id="rv-wz-note" list="rv-cat" placeholder="Which template should it have used?" aria-label="Template it should have used" value="${h(d.note || "")}">
+        <datalist id="rv-cat">${((R.catalog || {}).types || []).map(x => `<option value="${h(x.type)}">`).join("")}</datalist>`
+        : `<textarea rows="1" id="rv-wz-note" placeholder="${it.kind === "ff" ? "Which template? (optional)" : "Note (optional)"}" aria-label="Note">${h(d.note || "")}</textarea>`}</div>
       <div class="rv-wz-nav"><button type="button" class="rv-btn quiet" id="rv-wz-close">Close</button>
         <button type="button" class="rv-btn" id="rv-wz-back" ${WZ.i ? "" : "disabled"}>← Back</button>
         <button type="button" class="rv-btn primary" id="rv-wz-next">Next →</button></div></div>`;
@@ -404,7 +426,7 @@
     const pv = $("rv-ex-prev"), nx = $("rv-ex-next");
     if (pv) pv.onclick = () => { WZ.ex = Math.max(0, (WZ.ex || 0) - 1); renderWizard(); };
     if (nx) nx.onclick = () => { WZ.ex = Math.min(it.list.length - 1, (WZ.ex || 0) + 1); renderWizard(); };
-    const ta = $("rv-wz-note"), grow = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
+    const ta = $("rv-wz-note"), grow = () => { if (ta.tagName !== "TEXTAREA") return; ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
     ta.oninput = () => { grow(); setDec(it.id, base, { note: ta.value.trim() }); }; grow();
     $("rv-wz-back").onclick = () => { WZ.i = Math.max(0, WZ.i - 1); WZ.ex = 0; renderWizard(); };
     $("rv-wz-next").onclick = () => { WZ.i++; WZ.ex = 0; renderWizard(); };
@@ -545,6 +567,8 @@
       ${editorTable(b, judged, reasonKey)}
     </section>
 
+
+    ${wrongStep(items)}
 
     <section class="rv-step" aria-labelledby="rv-s4">
       <h3 class="rv-h" id="rv-s4">Decide</h3>

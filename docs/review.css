@@ -83,6 +83,8 @@ body.sp-rev .wrap > :not(#pagetabs):not(#rev) { display: none !important; }
 .rv-standing { margin: 8px 0 0; font-size: 13px; color: var(--good, #3fb950); }
 .rv-sug { margin: 8px 0 0; font-size: 13px; }
 .rv-sug::before { content: "Suggested: "; color: var(--muted); }
+.rv-why { margin: 8px 0 0; font-size: 13px; }
+.rv-why::before { content: "Why: "; color: var(--muted); }
 .rv-pat { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 .rv-pat-h { font-weight: 600; font-size: 13.5px; }
 
@@ -91,8 +93,8 @@ body.sp-rev .wrap > :not(#pagetabs):not(#rev) { display: none !important; }
 .rv-chips button { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 12.5px; cursor: pointer; transition: background .12s ease-out, border-color .12s ease-out; }
 .rv-chips button:hover { border-color: #4a5868; }
 .rv-chips button.on { background: rgba(68, 147, 248, .18); border-color: var(--accent); color: #cfe2ff; }
-.rv-dec textarea { width: 100%; resize: none; overflow: hidden; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; line-height: 1.45; }
-.rv-dec textarea::placeholder { color: #6f7c89; }
+.rv-dec textarea, .rv-dec input { width: 100%; resize: none; overflow: hidden; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; line-height: 1.45; }
+.rv-dec textarea::placeholder, .rv-dec input::placeholder { color: #6f7c89; }
 
 .rv-foot { color: var(--muted); font-size: 12px; margin-top: 28px; }
 .rv-tray { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 70; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
@@ -163,11 +165,11 @@ body.sp-rev .wrap > :not(#pagetabs):not(#rev) { display: none !important; }
 .rv-ex-nav { display: inline-flex; align-items: center; gap: 6px; }
 .rv-icon { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; width: 26px; height: 24px; font: inherit; line-height: 1; cursor: pointer; }
 .rv-icon:disabled { opacity: .35; cursor: default; }
-.rv-wz .rv-sug, .rv-wz .rv-rule { margin-left: 76px; }
+.rv-wz .rv-sug, .rv-wz .rv-why, .rv-wz .rv-rule { margin-left: 76px; }
 .rv-wz .rv-rule summary { color: var(--muted); }
 .rv-wz-nav { justify-content: flex-end; }
 .rv-wz-nav #rv-wz-close { margin-right: auto; }
-@media (max-width: 560px) { .rv-ex { grid-template-columns: 1fr; } .rv-ex-meta, .rv-wz .rv-sug, .rv-wz .rv-rule { margin-left: 0; } }
+@media (max-width: 560px) { .rv-ex { grid-template-columns: 1fr; } .rv-ex-meta, .rv-wz .rv-sug, .rv-wz .rv-why, .rv-wz .rv-rule { margin-left: 0; } }
 .rv-owner { margin-top: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
 .rv-owner.hot { color: var(--red); }
 #rev #rv-c1, #rev #rv-c2 { height: 220px; }
@@ -216,3 +218,8 @@ html.rv-noscroll, html.rv-noscroll body { overflow: hidden; }
 #rev .rv-still-one { padding: 8px 0; border-top: 1px solid var(--line); }
 #rev .rv-still-one:first-of-type { border-top: 0; }
 #rev .rv-still-one a { color: #4493f8; text-decoration: none; }
+/* Step 3 · wrong template picked: same table as "still fixing", neutral border, wide reason column */
+#rev .rv-wrong { border-color: var(--line); }
+#rev .rv-wrong th:nth-child(1) { width: 20%; }
+#rev .rv-wrong th:nth-child(3) { width: auto; }
+#rev .rv-wrong th:nth-child(4) { width: 22%; }
