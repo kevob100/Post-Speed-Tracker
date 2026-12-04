@@ -100,8 +100,10 @@ def test_post_steps_keys_each_post_by_our_tweet_and_splits_monitor_from_add_line
              "draft_to_open_seconds": 40, "open_to_x_seconds": 50, "tweet_to_x_seconds": 125, "tweet_edited": "yes"},
             {"posted_to_x_at": "2026-10-14T16:00:00Z", "manual": True, "arrival_seconds": 0, "tweet_to_x_seconds": 300}]
     out = _post_steps(stories, rows)
-    assert out["a"] == {"hand": False, "monitor": 30, "open": 45, "post": 50, "total": 125, "edited": "yes"}
-    assert out["b"] == {"hand": True, "monitor": None, "open": None, "post": None, "total": 300, "edited": None}
+    assert out["a"] == {"hand": False, "monitor": 30, "open": 45, "post": 50, "draft": 5, "wait": 40,
+                        "total": 125, "edited": "yes", "src": None}
+    assert out["b"] == {"hand": True, "monitor": None, "open": None, "post": None, "draft": None, "wait": None,
+                        "total": 300, "edited": None, "src": None}
 
 
 def test_template_form_tells_template_wording_from_freeform():
