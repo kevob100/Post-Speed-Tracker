@@ -442,17 +442,24 @@ def _post_steps(stories: list[dict], rows: list[dict]) -> dict[str, dict]:
     """Each of our posts' own desk times, keyed by our tweet id, for the one-day story view.
     Monitor posts carry the three steps; Add Line posts only the total from source."""
     out = {}
+    def secs(a, b):
+        return round((parse_dt(b) - parse_dt(a)).total_seconds()) if a and b else None
+
     for s, r in _join(stories, rows):
         hand, opened = _is_manual(r), r.get("draft_to_open_seconds")
+        # Add Line rows carry their own timeline: step 1 is the source tweet until the editor submitted
+        # it by hand (finding it plus typing), and the total runs from the source tweet, not from the
+        # submit. Steps 2a, 2b and 3 are the same as a Monitor post's.
+        src_at = r.get("source_tweet_posted_at") if hand else None
         out[s["rotowire"]["tweet_id"]] = {
             "hand": hand,
-            "monitor": None if hand else r.get("arrival_seconds"),
+            "monitor": secs(src_at, r.get("record_created_at")) if hand else r.get("arrival_seconds"),
             "open": None if hand or opened is None else (r.get("ingest_to_draft_seconds") or 0) + opened,
-            "post": None if hand else r.get("open_to_x_seconds"),
+            "post": r.get("open_to_x_seconds"),
             # Step 2 in two parts for the one-day table: 2a AI drafting, 2b ready but not opened.
-            "draft": None if hand or opened is None else r.get("ingest_to_draft_seconds"),
-            "wait": None if hand else opened,
-            "total": r.get("tweet_to_x_seconds"),
+            "draft": r.get("ingest_to_draft_seconds") if opened is not None else None,
+            "wait": opened,
+            "total": (secs(src_at, r.get("posted_to_x_at")) or r.get("tweet_to_x_seconds")) if hand else r.get("tweet_to_x_seconds"),
             "edited": r.get("tweet_edited"),
             "src": r.get("tweet_url"),
         }

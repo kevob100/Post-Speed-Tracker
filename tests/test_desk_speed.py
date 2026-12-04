@@ -106,6 +106,18 @@ def test_post_steps_keys_each_post_by_our_tweet_and_splits_monitor_from_add_line
                         "total": 300, "edited": None, "src": None}
 
 
+def test_post_steps_add_line_runs_from_the_source_tweet():
+    from src.desk_speed import _post_steps
+    stories = [{"rotowire": {"tweet_id": "c", "created_at": "2026-12-03T20:59:41Z"}}]
+    rows = [{"posted_to_x_at": "2026-12-03T20:59:41Z", "manual": True, "source_tweet_posted_at": "2026-12-03T20:58:30Z",
+             "record_created_at": "2026-12-03T20:59:12Z", "ingest_to_draft_seconds": 11, "draft_to_open_seconds": 0,
+             "open_to_x_seconds": 18, "tweet_to_x_seconds": 29, "tweet_edited": "yes",
+             "tweet_url": "https://x.com/ryanohalloran/status/1"}]
+    out = _post_steps(stories, rows)["c"]
+    # step 1 = source tweet until submitted by hand (42s); total = source tweet to on X (71s), not from the submit
+    assert (out["monitor"], out["draft"], out["wait"], out["post"], out["total"]) == (42, 11, 0, 18, 71)
+
+
 def test_template_form_tells_template_wording_from_freeform():
     from src.desk_speed import template_form
     assert template_form("DJ Moore (shoulder) was listed as a non-participant on Wednesday's injury report.\n\nVia @BuffaloBillsPR") == "practice_report"

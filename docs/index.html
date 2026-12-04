@@ -3219,7 +3219,7 @@ function dyTable(day, P) {
       <td class="n" data-v="${g == null ? "" : g}">${gap}</td><td class="dy-links">${lk(p.src, "Source")} · ${lk(dyTw(H, s.rotowire.tweet_id), "Ours")} · ${lk(ud ? dyTw(UH, ud.tweet_id) : null, "Underdog")}</td></tr>`;
   }).join("");
   return `<div class="dy-posts"><h3 class="hl-h" style="margin-top:18px">Every post that day (${list.length})</h3>
-    <p class="dek">Step times run from the source tweet: 1 in Monitor, 2a AI drafts the tweet, 2b ready but not opened, 3 editing. Total is source tweet to on X. Add Line posts only have a total.</p>
+    <p class="dek">Step times run from the source tweet: 1 in Monitor, 2a AI drafts the tweet, 2b ready but not opened, 3 editing. Total is source tweet to on X. For Add Line posts (added by hand), step 1 is the source tweet until the editor submitted it.</p>
     <div class="hl-tbl"><table class="sortable"><thead><tr><th class="sorted asc">We posted</th><th>Story</th><th class="n">1</th><th class="n">2a</th><th class="n">2b</th><th class="n">3</th><th class="n">Total</th><th class="n">vs Underdog</th><th class="nosort">Links</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 function renderDay() {
