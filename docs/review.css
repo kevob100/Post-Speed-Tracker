@@ -223,3 +223,6 @@ html.rv-noscroll, html.rv-noscroll body { overflow: hidden; }
 #rev .rv-wrong th:nth-child(1) { width: 20%; }
 #rev .rv-wrong th:nth-child(3) { width: auto; }
 #rev .rv-wrong th:nth-child(4) { width: 22%; }
+#rev .rv-wrong-go { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+#rev .rv-wrong tbody tr { cursor: pointer; }
+#rev .rv-wrong tbody tr:hover, #rev .rv-wrong tbody tr:focus-visible { background: color-mix(in srgb, var(--text) 5%, transparent); outline: none; }

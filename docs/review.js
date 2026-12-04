@@ -338,10 +338,11 @@
     const ws = items.filter(it => it.kind === "wrong"); if (!ws.length) return "";
     const n = ws.reduce((a, it) => a + it.n, 0);
     return `<section class="rv-step" aria-labelledby="rv-sw"><h3 class="rv-h" id="rv-sw">Step 3 · Did it pick the right template?</h3>
-      <div class="sm-card rv-still rv-wrong"><p class="rv-still-lede"><b>${n} edited post${n === 1 ? "" : "s"}</b> came from the wrong template, across ${ws.length} template${ws.length === 1 ? "" : "s"}. In Decide, name the template each should have used.</p>
+      <div class="sm-card rv-still rv-wrong"><p class="rv-still-lede"><b>${n} edited post${n === 1 ? "" : "s"}</b> came from the wrong template, across ${ws.length} template${ws.length === 1 ? "" : "s"}. Go through them one at a time and name the template each should have used.</p>
+      <div class="rv-wz-go rv-wrong-go"><button type="button" class="rv-btn primary" id="rv-wrong-go">Review these ${ws.length}</button><span class="rv-sub">or click a row to start there</span></div>
       <table><thead><tr><th class="rv-l">Picked</th><th>Posts</th><th class="rv-l">Why it was wrong (example)</th><th class="rv-l">Decision</th></tr></thead>
       <tbody>${ws.map(it => { const d = decidedBy(it), p = it.ex;
-        return `<tr><td class="rv-l"><b>${h(it.title)}</b></td><td>${it.n}</td><td class="rv-l">${h(p.why || "")}<div class="rv-sub">${h(p.p)}</div></td>
+        return `<tr data-wrong="${h(it.id)}" tabindex="0"><td class="rv-l"><b>${h(it.title)}</b></td><td>${it.n}</td><td class="rv-l">${h(p.why || "")}<div class="rv-sub">${h(p.p)}</div></td>
           <td class="rv-l">${d ? `${h(d.text)}${d.note ? `<div class="rv-sub">Should be: ${h(d.note)}</div>` : ""}` : `<span class="rv-sub">Not decided</span>`}</td></tr>`; }).join("")}</tbody></table></div></section>`;
   }
 
@@ -612,6 +613,12 @@
     $("rv-lock").onclick = () => { localStorage.removeItem(PW_KEY); R = null; pw = null; gate(); };
     host.querySelectorAll("[data-reopen]").forEach(btn => btn.onclick = () => {
       WZ.items = items; WZ.queue = [btn.dataset.reopen]; WZ.i = 0; WZ.open = true; renderWizard(); $("rv-wz").scrollIntoView({ block: "start" }); });
+    // Step 3: review only the wrong-template cards, from the top or from the row clicked.
+    const wrongIds = items.filter(it => it.kind === "wrong").map(it => it.id);
+    const startWrong = id => { WZ.items = items; WZ.queue = wrongIds; WZ.i = Math.max(0, wrongIds.indexOf(id)); WZ.ex = 0; WZ.open = true; renderWizard(); };
+    const wg = $("rv-wrong-go"); if (wg) wg.onclick = () => startWrong(wrongIds[0]);
+    host.querySelectorAll("tr[data-wrong]").forEach(tr => { tr.onclick = () => startWrong(tr.dataset.wrong);
+      tr.onkeydown = e => { if (e.key === "Enter") startWrong(tr.dataset.wrong); }; });
     $("rv-file").onclick = () => { const a = $("rv-file").dataset.act; if (a === "link") linkFile(); else if (a === "reconnect") reconnectFile(); };
     $("rv-show").onclick = () => { const pre = $("rv-md"); pre.hidden = !pre.hidden; $("rv-show").textContent = pre.hidden ? "Show all" : "Hide"; tray(); };
     $("rv-copy").onclick = async () => { const btn = $("rv-copy");
