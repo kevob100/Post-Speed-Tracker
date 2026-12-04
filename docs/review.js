@@ -15,7 +15,7 @@
   const CHOICES = {
     style: [["template", "Fix the template"], ["either", "Draft was fine"]],
     fix: [["change", "Fix the template"], ["desk", "Draft was fine"]],
-    wrong: [["other", "Use a different template"], ["new", "Needs a new template"], ["rule", "Fix the rule that picks it"], ["fine", "Template was right"]],
+    wrong: [["fill", "Right template, filled in wrong"], ["other", "Wrong template"], ["new", "Needs a new template"], ["fine", "Draft was fine"]],
     other: [["template", "Fix the template"], ["fine", "Nothing to fix"]],
     ff: [["template", "Should have used a template"], ["fine", "Fine as freeform"]],
   };
@@ -191,7 +191,7 @@
       md += `\n${SEC[k]}\n`;
       xs.forEach(x => {
         md += k === "wrong"
-          ? `- Picked ${x.title} (${x.n} post${x.n === 1 ? "" : "s"})${x.choice ? `: ${label(k, x.choice)}` : ""}${x.note ? `. Should be: ${x.note}` : ""}\n`
+          ? `- Picked ${x.title} (${x.n} post${x.n === 1 ? "" : "s"})${x.choice ? `: ${label(k, x.choice)}` : ""}${x.note ? (x.choice === "other" ? `. Should be: ${x.note}` : `. ${x.note}`) : ""}\n`
           : `- ${x.title} (${x.n} post${x.n === 1 ? "" : "s"})${x.choice ? `: ${label(k, x.choice)}` : ""}${x.note ? `. ${x.note}` : ""}\n`;
         if (x.ex && x.ex.p) md += `  e.g. ${x.ex.d ? `Draft: ${x.ex.d.replace(/\n+/g, " ")} | ` : ""}Posted: ${x.ex.p.replace(/\n+/g, " ")}\n`;
       });
@@ -338,12 +338,23 @@
     const ws = items.filter(it => it.kind === "wrong"); if (!ws.length) return "";
     const n = ws.reduce((a, it) => a + it.n, 0);
     return `<section class="rv-step" aria-labelledby="rv-sw"><h3 class="rv-h" id="rv-sw">Step 3 · Did it pick the right template?</h3>
-      <div class="sm-card rv-still rv-wrong"><p class="rv-still-lede"><b>${n} edited post${n === 1 ? "" : "s"}</b> came from the wrong template, across ${ws.length} template${ws.length === 1 ? "" : "s"}. Go through them one at a time and name the template each should have used.</p>
+      <div class="sm-card rv-still rv-wrong"><p class="rv-still-lede"><b>${n} edited post${n === 1 ? "" : "s"}</b> came from the wrong template, across ${ws.length} template${ws.length === 1 ? "" : "s"}. The checker flagged these as the wrong template. For each, first check what the template already says: often it was the right template, filled in wrong.</p>
       <div class="rv-wz-go rv-wrong-go"><button type="button" class="rv-btn primary" id="rv-wrong-go">Review these ${ws.length}</button><span class="rv-sub">or click a row to start there</span></div>
       <table><thead><tr><th class="rv-l">Picked</th><th>Posts</th><th class="rv-l">Why it was wrong (example)</th><th class="rv-l">Decision</th></tr></thead>
       <tbody>${ws.map(it => { const d = decidedBy(it), p = it.ex;
         return `<tr data-wrong="${h(it.id)}" tabindex="0"><td class="rv-l"><b>${h(it.title)}</b></td><td>${it.n}</td><td class="rv-l">${h(p.why || "")}<div class="rv-sub">${h(p.p)}</div></td>
           <td class="rv-l">${d ? `${h(d.text)}${d.note ? `<div class="rv-sub">Should be: ${h(d.note)}</div>` : ""}` : `<span class="rv-sub">Not decided</span>`}</td></tr>`; }).join("")}</tbody></table></div></section>`;
+  }
+
+  // Which template it should have used: the picked template's own section first, then the rest by section.
+  function tplPicker(it, cur) {
+    const T = ((R.catalog || {}).types || []).filter(x => x.type !== it.c && x.section !== "FREEFORM");
+    const home = (T.find(x => x.type === it.c) || ((R.catalog || {}).types || []).find(x => x.type === it.c) || {}).section;
+    const secs = [...new Set(T.map(x => x.section))].sort((a, b) => (b === home) - (a === home));
+    const pick = T.find(x => x.type === cur);
+    return `<select id="rv-wz-tpl" aria-label="Template it should have used"><option value="">Which template should it have used?</option>
+      ${secs.map(sc => `<optgroup label="${h(sc)}">${T.filter(x => x.section === sc).map(x => `<option value="${h(x.type)}"${x.type === cur ? " selected" : ""}>${h(x.type)}</option>`).join("")}</optgroup>`).join("")}</select>
+      ${pick ? `<p class="rv-tplw"><span>${h(pick.type)} says</span>${h(pick.wording)}</p>` : ""}`;
   }
 
   // ------------------------------------------------------------ wizard
@@ -362,6 +373,7 @@
         ${p.d && (!ff || p.d !== p.p) ? `<dt>${ff ? "AI draft" : "Draft"}</dt><dd class="rv-ex-d">${h(p.d)}</dd>` : ""}
         <dt>Posted</dt><dd>${h(p.p)}</dd></dl>
       <div class="rv-ex-meta"><span>${h(who)}${p.src ? ` · <a href="https://x.com/i/status/${h(p.src)}" target="_blank" rel="noopener">Source tweet ↗</a>` : ""}</span>${xs.length > 1 ? `<span class="rv-ex-nav"><button type="button" class="rv-icon" id="rv-ex-prev" aria-label="Previous example" ${k ? "" : "disabled"}>‹</button>${k + 1} of ${xs.length} examples<button type="button" class="rv-icon" id="rv-ex-next" aria-label="Next example" ${k < xs.length - 1 ? "" : "disabled"}>›</button></span>` : ""}</div>
+      ${it.kind === "wrong" && rule(it.t, it.c) ? `<p class="rv-tplw"><span>${h(it.title)} says</span>${h(rule(it.t, it.c).lines[0])}</p>` : ""}
       ${it.kind === "wrong" && p.why ? `<p class="rv-why">${h(p.why)}</p>` : ""}
       ${sug ? `<p class="rv-sug">${h(sug)}</p>` : ""}
       ${p.via ? `<p class="rv-via">Via ${h(p.via)}${p.dvia && p.dvia !== p.via ? ` <span class="rv-sub">(draft had ${h(p.dvia)})</span>` : ""}</p>` : ""}
@@ -414,8 +426,7 @@
       <div class="rv-wz-body">${exampleCard(it)}</div>
       <div class="rv-dec">
         <div class="rv-chips" role="group" aria-label="Decision">${opts.map(([v, t], k) => `<button type="button" data-v="${v}" class="${d.choice === v ? "on" : ""}" aria-pressed="${d.choice === v}"><kbd>${k + 1}</kbd>${h(t)}</button>`).join("")}<button type="button" data-skip="1"><kbd>${opts.length + 1}</kbd>Skip</button></div>
-        ${it.kind === "wrong" ? `<input id="rv-wz-note" list="rv-cat" placeholder="Which template should it have used?" aria-label="Template it should have used" value="${h(d.note || "")}">
-        <datalist id="rv-cat">${((R.catalog || {}).types || []).map(x => `<option value="${h(x.type)}">`).join("")}</datalist>`
+        ${it.kind === "wrong" && d.choice === "other" ? tplPicker(it, d.note) : it.kind === "wrong" ? `<textarea rows="1" id="rv-wz-note" placeholder="${{ fill: "What it filled in wrong (e.g. verb should follow yesterday's report)", new: "What should the new template say?" }[d.choice] || "Note (optional)"}" aria-label="Note">${h(d.note || "")}</textarea>`
         : `<textarea rows="1" id="rv-wz-note" placeholder="${it.kind === "ff" ? "Which template? (optional)" : "Note (optional)"}" aria-label="Note">${h(d.note || "")}</textarea>`}</div>
       <div class="rv-wz-nav"><button type="button" class="rv-btn quiet" id="rv-wz-close">Close</button>
         <button type="button" class="rv-btn" id="rv-wz-back" ${WZ.i ? "" : "disabled"}>← Back</button>
@@ -427,7 +438,8 @@
     const pv = $("rv-ex-prev"), nx = $("rv-ex-next");
     if (pv) pv.onclick = () => { WZ.ex = Math.max(0, (WZ.ex || 0) - 1); renderWizard(); };
     if (nx) nx.onclick = () => { WZ.ex = Math.min(it.list.length - 1, (WZ.ex || 0) + 1); renderWizard(); };
-    const ta = $("rv-wz-note"), grow = () => { if (ta.tagName !== "TEXTAREA") return; ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
+    const sel = $("rv-wz-tpl"); if (sel) sel.onchange = () => { setDec(it.id, base, { note: sel.value }); renderWizard(); };
+    const ta = $("rv-wz-note") || { tagName: "", style: {} }, grow = () => { if (ta.tagName !== "TEXTAREA") return; ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
     ta.oninput = () => { grow(); setDec(it.id, base, { note: ta.value.trim() }); }; grow();
     $("rv-wz-back").onclick = () => { WZ.i = Math.max(0, WZ.i - 1); WZ.ex = 0; renderWizard(); };
     $("rv-wz-next").onclick = () => { WZ.i++; WZ.ex = 0; renderWizard(); };
@@ -436,7 +448,7 @@
   }
   addEventListener("keydown", e => {
     if (!WZ.open || !document.body.classList.contains("sp-rev") || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.target.matches("textarea, input")) { if (e.key === "Escape") e.target.blur(); return; }
+    if (e.target.matches("textarea, input, select")) { if (e.key === "Escape") e.target.blur(); return; }
     const inCard = WZ.i < WZ.queue.length;
     if (e.key === "Escape") { e.preventDefault(); WZ.open = false; render(); return; }
     if (inCard && /^[1-9]$/.test(e.key) && +e.key <= WZ.nOpts) { e.preventDefault(); WZ.pick(CHOICES[(WZ.items.find(x => x.id === WZ.queue[WZ.i]) || {}).kind][+e.key - 1][0]); }

@@ -226,3 +226,9 @@ html.rv-noscroll, html.rv-noscroll body { overflow: hidden; }
 #rev .rv-wrong-go { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
 #rev .rv-wrong tbody tr { cursor: pointer; }
 #rev .rv-wrong tbody tr:hover, #rev .rv-wrong tbody tr:focus-visible { background: color-mix(in srgb, var(--text) 5%, transparent); outline: none; }
+#rev .rv-tplw { margin: 8px 0 0; font-size: 13px; color: var(--text); background: color-mix(in srgb, var(--text) 4%, transparent); border-radius: 6px; padding: 8px 10px; }
+#rev .rv-tplw span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+#rev .rv-wz .rv-ex ~ .rv-tplw, #rev .rv-wz-body > .rv-tplw { margin-left: 76px; }
+.rv-dec .rv-tplw { margin-left: 0; }
+@media (max-width: 560px) { #rev .rv-wz-body > .rv-tplw { margin-left: 0; } }
+.rv-dec select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; }
