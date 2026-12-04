@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-03T04:48:23.507481+00:00",
+ "fetched_at": "2026-12-04T05:51:29.866041+00:00",
  "root": "RD-8315",
  "issues": [
   {
@@ -307,18 +307,18 @@
    "resolved": null,
    "sprints": [
     {
-     "id": 21840,
-     "name": "2026.Q4.S23",
-     "state": "active",
-     "start": "2026-11-12T14:57:27.126Z",
-     "end": "2026-11-25T21:00:00.000Z"
-    },
-    {
      "id": 21839,
      "name": "2026.Q4.S22",
      "state": "closed",
      "start": "2026-10-28T21:11:15.393Z",
      "end": "2026-11-11T21:00:00.000Z"
+    },
+    {
+     "id": 23984,
+     "name": "2026.Q4.S25",
+     "state": "future",
+     "start": "2026-12-10T13:00:00.000Z",
+     "end": "2026-12-23T21:00:00.000Z"
     }
    ]
   },
@@ -426,6 +426,66 @@
      "state": "closed",
      "start": "2026-10-28T21:11:15.393Z",
      "end": "2026-11-11T21:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "key": "RD-8572",
+   "summary": "NBA Injury Report: Status Changes Arrive in the Monitor as Drafted Tweets",
+   "type": "Story",
+   "parent": "RD-8145",
+   "status": "Ready for Work",
+   "category": "new",
+   "assignee": "Matthew Kulina",
+   "priority": "High",
+   "resolved": null,
+   "sprints": [
+    {
+     "id": 21840,
+     "name": "2026.Q4.S23",
+     "state": "active",
+     "start": "2026-11-12T14:57:27.126Z",
+     "end": "2026-11-25T21:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "key": "RD-8574",
+   "summary": "NBA Injury Report: Player Note Drafted With Each Status Change",
+   "type": "Story",
+   "parent": "RD-8145",
+   "status": "On Hold",
+   "category": "new",
+   "assignee": "Matthew Kulina",
+   "priority": "High",
+   "resolved": null,
+   "sprints": [
+    {
+     "id": 23983,
+     "name": "2026.Q4.S24",
+     "state": "future",
+     "start": "2026-11-26T13:00:00.000Z",
+     "end": "2026-12-09T21:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "key": "RD-8575",
+   "summary": "NBA Injury Report: Write Injury Status to the Database From the Official Report",
+   "type": "Story",
+   "parent": "RD-8145",
+   "status": "Ready for Work",
+   "category": "new",
+   "assignee": "Matthew Kulina",
+   "priority": "High",
+   "resolved": null,
+   "sprints": [
+    {
+     "id": 23983,
+     "name": "2026.Q4.S24",
+     "state": "future",
+     "start": "2026-11-26T13:00:00.000Z",
+     "end": "2026-12-09T21:00:00.000Z"
     }
    ]
   }
