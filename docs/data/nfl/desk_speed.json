@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:50:17.542144+00:00",
+  "generated_at": "2026-12-07T16:43:44.942108+00:00",
   "window": {
     "from": "2026-11-07",
     "to": "2026-12-07",
@@ -8,9 +8,9 @@
   "opens_tracked_since": "2026-10-13",
   "paths": {
     "all": {
-      "posts": 1037,
+      "posts": 1038,
       "race": {
-        "n": 662,
+        "n": 663,
         "median_gap": 47,
         "underdog_first_pct": 86.4,
         "gaps": [
@@ -271,6 +271,7 @@
           31,
           31,
           31,
+          32,
           32,
           32,
           32,
@@ -686,7 +687,7 @@
       },
       "from_source": {
         "median": 86,
-        "n": 640
+        "n": 641
       }
     },
     "monitor": {
@@ -1240,24 +1241,24 @@
       "steps": {
         "sent_to_monitor": {
           "median": 14,
-          "n": 849
+          "n": 850
         },
         "monitor_to_open": {
           "median": 40,
-          "n": 823
+          "n": 824
         },
         "open_to_x": {
           "median": 21,
-          "n": 823
+          "n": 824
         },
         "monitor_to_x": {
-          "median": 71,
-          "n": 849
+          "median": 70,
+          "n": 850
         },
         "split": true,
         "edited": {
-          "pct": 83.3,
-          "n": 849
+          "pct": 83.2,
+          "n": 850
         }
       }
     },
@@ -1391,17 +1392,18 @@
       }
     },
     "other": {
-      "posts": 60,
+      "posts": 61,
       "race": {
-        "n": 28,
-        "median_gap": 152,
-        "underdog_first_pct": 96.4,
+        "n": 29,
+        "median_gap": 149,
+        "underdog_first_pct": 96.6,
         "gaps": [
           -1052,
           7,
           26,
           28,
           30,
+          32,
           60,
           76,
           78,
@@ -1428,12 +1430,12 @@
         ]
       },
       "from_source": {
-        "median": 224,
-        "n": 21
+        "median": 222,
+        "n": 22
       }
     },
     "manual_pct": 18.1,
-    "other_pct": 5.8
+    "other_pct": 5.9
   },
   "manual_weekly": [
     {
@@ -1510,7 +1512,7 @@
     },
     {
       "week": "2026-12-07",
-      "posts": 1,
+      "posts": 2,
       "manual": 0,
       "pct": 0.0
     }
@@ -2491,14 +2493,14 @@
       },
       {
         "day": "2026-12-07",
-        "posts": 7,
-        "scored": 7,
-        "edited_pct": 100.0,
-        "change_pct": 35.5,
+        "posts": 8,
+        "scored": 8,
+        "edited_pct": 87.5,
+        "change_pct": 31.0,
         "stored_pct": 100.0,
         "open_to_x": {
-          "median": 29,
-          "n": 7
+          "median": 26,
+          "n": 8
         }
       }
     ],
@@ -2717,14 +2719,23 @@
         "version": "generate_v41_2026_11_06+nfl_catalog_v5_2026_12_03",
         "first_day": "2026-12-04",
         "last_day": "2026-12-07",
-        "posts": 142,
-        "scored": 142,
-        "edited_pct": 83.8,
-        "change_pct": 30.9,
+        "posts": 143,
+        "scored": 143,
+        "edited_pct": 83.2,
+        "change_pct": 30.7,
         "stored_pct": 100.0
       }
     ],
     "examples": [
+      {
+        "posted_at": "2026-12-07T15:52:20Z",
+        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v5_2026_12_03",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.0,
+        "draft": "J.K. Dobbins is signing with the Jaguars.\n\nVia @RapSheet",
+        "posted": "J.K. Dobbins is signing with the Jaguars.\n\nVia @RapSheet"
+      },
       {
         "posted_at": "2026-12-07T13:41:09Z",
         "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v5_2026_12_03",
@@ -3255,30 +3266,21 @@
         "distance": 0.0,
         "draft": "Christian Watson (concussion) is listed as questionable for Sunday's game against the Saints.\n\nVia @packers",
         "posted": "Christian Watson (concussion) is listed as questionable for Sunday's game against the Saints.\n\nVia @packers"
-      },
-      {
-        "posted_at": "2026-12-04T21:05:34Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v5_2026_12_03",
-        "manual": true,
-        "baseline_source": "stored",
-        "distance": 0.4217,
-        "draft": "Brenton Strange (concussion) will be ruled out for Sunday's game against the Bears.\n\nVia @_John_Shipley",
-        "posted": "Brenton Strange (concussion) has been ruled out for Week 13.\n\nVia @_John_Shipley"
       }
     ],
     "last30": {
-      "posts": 1033,
-      "scored": 1033,
-      "edited_pct": 82.4,
-      "change_pct": 33.2,
+      "posts": 1034,
+      "scored": 1034,
+      "edited_pct": 82.3,
+      "change_pct": 33.1,
       "stored_pct": 100.0
     },
     "by_path": {
       "monitor": {
-        "posts": 842,
-        "scored": 842,
-        "edited_pct": 83.4,
-        "change_pct": 33.6,
+        "posts": 843,
+        "scored": 843,
+        "edited_pct": 83.3,
+        "change_pct": 33.5,
         "stored_pct": 100.0
       },
       "manual": {
@@ -3650,10 +3652,10 @@
       },
       {
         "day": "2026-12-07",
-        "sampled": 7,
+        "sampled": 8,
         "drafted_by_template": 6,
         "posted_in_template_form": 4,
-        "untouched": 0
+        "untouched": 1
       }
     ],
     "breakdown": {
@@ -4577,11 +4579,11 @@
       "key": false,
       "paths": {
         "all": {
-          "posts": 130,
+          "posts": 131,
           "race": {
-            "n": 85,
+            "n": 86,
             "median_gap": 65,
-            "underdog_first_pct": 89.4,
+            "underdog_first_pct": 89.5,
             "gaps": [
               -56,
               -29,
@@ -4608,6 +4610,7 @@
               27,
               28,
               29,
+              32,
               37,
               38,
               38,
@@ -4678,7 +4681,7 @@
           },
           "from_source": {
             "median": 109,
-            "n": 84
+            "n": 85
           }
         },
         "monitor": {
@@ -4776,24 +4779,24 @@
           "steps": {
             "sent_to_monitor": {
               "median": 14,
-              "n": 118
+              "n": 119
             },
             "monitor_to_open": {
-              "median": 44,
-              "n": 118
+              "median": 43,
+              "n": 119
             },
             "open_to_x": {
-              "median": 38,
-              "n": 118
+              "median": 37,
+              "n": 119
             },
             "monitor_to_x": {
               "median": 90,
-              "n": 118
+              "n": 119
             },
             "split": true,
             "edited": {
-              "pct": 88.1,
-              "n": 118
+              "pct": 87.4,
+              "n": 119
             }
           }
         },
@@ -4829,12 +4832,13 @@
           }
         },
         "other": {
-          "posts": 13,
+          "posts": 14,
           "race": {
-            "n": 5,
-            "median_gap": 161,
+            "n": 6,
+            "median_gap": 158,
             "underdog_first_pct": 100.0,
             "gaps": [
+              32,
               137,
               154,
               161,
@@ -4843,12 +4847,12 @@
             ]
           },
           "from_source": {
-            "median": 192,
-            "n": 5
+            "median": 190,
+            "n": 6
           }
         },
-        "manual_pct": 8.5,
-        "other_pct": 10.0
+        "manual_pct": 8.4,
+        "other_pct": 10.7
       }
     },
     {
@@ -36219,7 +36223,7 @@
   "summary": {
     "margin": {
       "last30": {
-        "n": 664,
+        "n": 665,
         "median": 47,
         "rw_first_pct": 3.3,
         "tie_pct": 54.1,
@@ -36230,14 +36234,14 @@
         "ud_early_n": 16
       },
       "prior30": {
-        "n": 717,
+        "n": 715,
         "median": 97,
         "rw_first_pct": 1.7,
-        "tie_pct": 31.4,
-        "ud_first_pct": 66.9,
-        "ud_mid_pct": 52.2,
+        "tie_pct": 31.2,
+        "ud_first_pct": 67.1,
+        "ud_mid_pct": 52.3,
         "ud_blowout_pct": 14.8,
-        "rw_early_n": 73,
+        "rw_early_n": 72,
         "ud_early_n": 39
       },
       "rolling": [
@@ -36875,8 +36879,8 @@
           "2026-12-07",
           43,
           47,
-          483,
-          1
+          258,
+          2
         ]
       ]
     },
@@ -36925,11 +36929,11 @@
       "on": {
         "arrival": {
           "median": 15,
-          "n": 1617
+          "n": 1618
         },
         "margin": {
           "median": 69,
-          "n": 1324
+          "n": 1325
         }
       },
       "off": {
@@ -36966,7 +36970,7 @@
             },
             "after": {
               "value": 15,
-              "n": 1617,
+              "n": 1618,
               "unit": "s"
             }
           }
@@ -36994,7 +36998,7 @@
             },
             "after": {
               "value": 15,
-              "n": 1405,
+              "n": 1406,
               "unit": "s"
             }
           },
@@ -37012,7 +37016,7 @@
             },
             "after": {
               "value": 63,
-              "n": 1096,
+              "n": 1097,
               "unit": "s"
             }
           }
@@ -37185,7 +37189,7 @@
             },
             "after": {
               "value": 19.8,
-              "n": 1744,
+              "n": 1745,
               "unit": "%"
             }
           },
@@ -37203,7 +37207,7 @@
             },
             "after": {
               "value": 62,
-              "n": 1076,
+              "n": 1077,
               "unit": "s"
             }
           }
@@ -37281,7 +37285,7 @@
             },
             "after": {
               "value": 48,
-              "n": 1421,
+              "n": 1422,
               "unit": "s"
             }
           }
@@ -37289,7 +37293,7 @@
       }
     ],
     "roadmap": {
-      "fetched_at": "2026-12-07T15:50:16.820399+00:00",
+      "fetched_at": "2026-12-07T16:43:44.390337+00:00",
       "steps": [
         {
           "step": "s1",
@@ -37654,7 +37658,7 @@
     "initiative": {
       "root": "RD-8314",
       "label": "Breaking News AI",
-      "fetched_at": "2026-12-07T15:50:16.820399+00:00",
+      "fetched_at": "2026-12-07T16:43:44.390337+00:00",
       "url": "https://gdcgroup.atlassian.net/browse/RD-8314",
       "assignee": "Matthew Kulina",
       "sprints": [

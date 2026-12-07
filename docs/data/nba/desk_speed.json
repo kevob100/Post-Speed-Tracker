@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:51:58.229675+00:00",
+  "generated_at": "2026-12-07T16:45:01.933311+00:00",
   "window": {
     "from": "2026-11-07",
     "to": "2026-12-07",
@@ -8,10 +8,10 @@
   "opens_tracked_since": "2026-10-13",
   "paths": {
     "all": {
-      "posts": 713,
+      "posts": 715,
       "race": {
-        "n": 662,
-        "median_gap": 159,
+        "n": 664,
+        "median_gap": 160,
         "underdog_first_pct": 97.6,
         "gaps": [
           -2503,
@@ -395,6 +395,7 @@
           179,
           179,
           180,
+          180,
           181,
           181,
           181,
@@ -470,6 +471,7 @@
           225,
           225,
           225,
+          226,
           226,
           226,
           226,
@@ -677,7 +679,7 @@
           1937,
           3827
         ],
-        "underdog_before_source_pct": 33.2,
+        "underdog_before_source_pct": 33.1,
         "before_source": {
           "n": 218,
           "monitor_had_earlier": 58,
@@ -686,13 +688,13 @@
       },
       "from_source": {
         "median": 130,
-        "n": 482
+        "n": 483
       }
     },
     "monitor": {
-      "posts": 427,
+      "posts": 428,
       "race": {
-        "n": 393,
+        "n": 394,
         "median_gap": 152,
         "underdog_first_pct": 97.5,
         "gaps": [
@@ -925,6 +927,7 @@
           176,
           179,
           180,
+          180,
           181,
           181,
           183,
@@ -1090,7 +1093,7 @@
           1937,
           3827
         ],
-        "underdog_before_source_pct": 51.4,
+        "underdog_before_source_pct": 51.3,
         "before_source": {
           "n": 202,
           "monitor_had_earlier": 55,
@@ -1099,37 +1102,37 @@
       },
       "from_source": {
         "median": 123,
-        "n": 393
+        "n": 394
       },
       "steps": {
         "sent_to_monitor": {
           "median": 14,
-          "n": 471
+          "n": 472
         },
         "monitor_to_open": {
           "median": 92,
-          "n": 470
+          "n": 471
         },
         "open_to_x": {
           "median": 17,
-          "n": 470
+          "n": 471
         },
         "monitor_to_x": {
           "median": 113,
-          "n": 471
+          "n": 472
         },
         "split": true,
         "edited": {
           "pct": 70.1,
-          "n": 471
+          "n": 472
         }
       }
     },
     "manual": {
-      "posts": 281,
+      "posts": 282,
       "race": {
-        "n": 264,
-        "median_gap": 163,
+        "n": 265,
+        "median_gap": 165,
         "underdog_first_pct": 98.1,
         "gaps": [
           -48,
@@ -1312,6 +1315,7 @@
           220,
           222,
           226,
+          226,
           228,
           230,
           233,
@@ -1397,7 +1401,7 @@
           789,
           1796
         ],
-        "underdog_before_source_pct": 6.1,
+        "underdog_before_source_pct": 6.0,
         "before_source": {
           "n": 16,
           "monitor_had_earlier": 3,
@@ -1410,7 +1414,7 @@
       },
       "add_line_to_x": {
         "median": 45,
-        "n": 331
+        "n": 332
       }
     },
     "other": {
@@ -1480,9 +1484,9 @@
     },
     {
       "week": "2026-12-07",
-      "posts": 2,
-      "manual": 0,
-      "pct": 0.0
+      "posts": 4,
+      "manual": 1,
+      "pct": 25.0
     }
   ],
   "edits": {
@@ -2077,14 +2081,14 @@
       },
       {
         "day": "2026-12-07",
-        "posts": 5,
-        "scored": 5,
-        "edited_pct": 40.0,
-        "change_pct": 22.0,
+        "posts": 7,
+        "scored": 7,
+        "edited_pct": 57.1,
+        "change_pct": 30.1,
         "stored_pct": 100.0,
         "open_to_x": {
-          "median": 23,
-          "n": 5
+          "median": 29,
+          "n": 6
         }
       }
     ],
@@ -2183,14 +2187,32 @@
         "version": "generate_v41_2026_11_06",
         "first_day": "2026-11-07",
         "last_day": "2026-12-07",
-        "posts": 804,
-        "scored": 804,
+        "posts": 806,
+        "scored": 806,
         "edited_pct": 77.0,
         "change_pct": 22.8,
         "stored_pct": 100.0
       }
     ],
     "examples": [
+      {
+        "posted_at": "2026-12-07T16:18:56Z",
+        "generate_prompt_version": "generate_v41_2026_11_06",
+        "manual": true,
+        "baseline_source": "stored",
+        "distance": 0.2921,
+        "draft": "Pelle Larsson (ankle) is probable for Monday against the Pacers.\n\nVia",
+        "posted": "Pelle Larsson (ankle) has been upgraded to probable for Monday's game against the Pacers.\n\nVia @NBA"
+      },
+      {
+        "posted_at": "2026-12-07T16:04:09Z",
+        "generate_prompt_version": "generate_v41_2026_11_06",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.7114,
+        "draft": "Luguentz Dort (left shoulder) sustained a contusion during the first quarter of Friday's game against Philadelphia and did not return, with the Hawks reporting that a medical evaluation and MRI were performed at the Emory Sports Medicine Complex.\n\nVia @ATLHawks",
+        "posted": "Luguentz Dort (left shoulder AC joint sprain) will be re-evaluated in approximately seven to 10 days. \n\nVia @ATLHawks"
+      },
       {
         "posted_at": "2026-12-07T15:32:29Z",
         "generate_prompt_version": "generate_v41_2026_11_06",
@@ -2712,44 +2734,26 @@
         "distance": 0.0,
         "draft": "Matisse Thybulle (right rib) won't return to Wednesday's game against New Orleans.\n\nVia @DStarkand",
         "posted": "Matisse Thybulle (right rib) won't return to Wednesday's game against New Orleans.\n\nVia @DStarkand"
-      },
-      {
-        "posted_at": "2026-12-03T02:50:42Z",
-        "generate_prompt_version": "generate_v41_2026_11_06",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Wendell Carter Jr. (right hip) returned to Wednesday's game against the Mavericks.\n\nVia @OMagicDaily",
-        "posted": "Wendell Carter Jr. (right hip) returned to Wednesday's game against the Mavericks.\n\nVia @OMagicDaily"
-      },
-      {
-        "posted_at": "2026-12-03T02:44:48Z",
-        "generate_prompt_version": "generate_v41_2026_11_06",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Wendell Carter Jr. (right hip tightness) is questionable to return Wednesday.\n\nVia @OMagicDaily",
-        "posted": "Wendell Carter Jr. (right hip tightness) is questionable to return Wednesday.\n\nVia @OMagicDaily"
       }
     ],
     "last30": {
-      "posts": 798,
-      "scored": 798,
+      "posts": 800,
+      "scored": 800,
       "edited_pct": 77.6,
-      "change_pct": 22.9,
+      "change_pct": 23.0,
       "stored_pct": 100.0
     },
     "by_path": {
       "monitor": {
-        "posts": 467,
-        "scored": 467,
+        "posts": 468,
+        "scored": 468,
         "edited_pct": 70.7,
-        "change_pct": 20.1,
+        "change_pct": 20.2,
         "stored_pct": 100.0
       },
       "manual": {
-        "posts": 331,
-        "scored": 331,
+        "posts": 332,
+        "scored": 332,
         "edited_pct": 87.3,
         "change_pct": 27.0,
         "stored_pct": 100.0
@@ -2990,7 +2994,7 @@
       },
       {
         "day": "2026-12-07",
-        "sampled": 5,
+        "sampled": 7,
         "drafted_by_template": 1,
         "posted_in_template_form": 1,
         "untouched": 3
@@ -3786,10 +3790,10 @@
       "key": false,
       "paths": {
         "all": {
-          "posts": 141,
+          "posts": 143,
           "race": {
-            "n": 130,
-            "median_gap": 148,
+            "n": 132,
+            "median_gap": 151,
             "underdog_first_pct": 97.7,
             "gaps": [
               -27,
@@ -3871,6 +3875,7 @@
               174,
               175,
               178,
+              180,
               181,
               181,
               183,
@@ -3890,6 +3895,7 @@
               214,
               219,
               219,
+              226,
               226,
               226,
               234,
@@ -3923,7 +3929,7 @@
               1796,
               1844
             ],
-            "underdog_before_source_pct": 29.5,
+            "underdog_before_source_pct": 29.0,
             "before_source": {
               "n": 38,
               "monitor_had_earlier": 7,
@@ -3932,15 +3938,15 @@
           },
           "from_source": {
             "median": 122,
-            "n": 94
+            "n": 95
           }
         },
         "monitor": {
-          "posts": 74,
+          "posts": 75,
           "race": {
-            "n": 67,
-            "median_gap": 114,
-            "underdog_first_pct": 97.0,
+            "n": 68,
+            "median_gap": 118,
+            "underdog_first_pct": 97.1,
             "gaps": [
               -27,
               -20,
@@ -3990,6 +3996,7 @@
               167,
               167,
               175,
+              180,
               181,
               186,
               196,
@@ -4010,7 +4017,7 @@
               511,
               1844
             ],
-            "underdog_before_source_pct": 52.2,
+            "underdog_before_source_pct": 51.5,
             "before_source": {
               "n": 35,
               "monitor_had_earlier": 7,
@@ -4018,38 +4025,38 @@
             }
           },
           "from_source": {
-            "median": 97,
-            "n": 67
+            "median": 100,
+            "n": 68
           },
           "steps": {
             "sent_to_monitor": {
               "median": 14,
-              "n": 85
+              "n": 86
             },
             "monitor_to_open": {
-              "median": 73,
-              "n": 85
+              "median": 75,
+              "n": 86
             },
             "open_to_x": {
               "median": 15,
-              "n": 85
+              "n": 86
             },
             "monitor_to_x": {
-              "median": 96,
-              "n": 85
+              "median": 97,
+              "n": 86
             },
             "split": true,
             "edited": {
-              "pct": 69.4,
-              "n": 85
+              "pct": 69.8,
+              "n": 86
             }
           }
         },
         "manual": {
-          "posts": 66,
+          "posts": 67,
           "race": {
-            "n": 62,
-            "median_gap": 180,
+            "n": 63,
+            "median_gap": 181,
             "underdog_first_pct": 98.4,
             "gaps": [
               -14,
@@ -4096,6 +4103,7 @@
               214,
               219,
               226,
+              226,
               239,
               245,
               246,
@@ -4128,7 +4136,7 @@
           },
           "add_line_to_x": {
             "median": 44,
-            "n": 74
+            "n": 75
           }
         },
         "other": {
@@ -4146,7 +4154,7 @@
             "n": 0
           }
         },
-        "manual_pct": 46.8,
+        "manual_pct": 46.9,
         "other_pct": 0.7
       }
     },
@@ -16442,19 +16450,41 @@
       "total": 94,
       "edited": "yes",
       "src": "https://x.com/BlakeMurphyODC/status/2129961864381747645"
+    },
+    "2129970226431209932": {
+      "hand": false,
+      "monitor": 11,
+      "open": 85,
+      "post": 132,
+      "draft": 7,
+      "wait": 78,
+      "total": 228,
+      "edited": "yes",
+      "src": "https://x.com/ATLHawks/status/2129969271249719501"
+    },
+    "2129973945696727159": {
+      "hand": true,
+      "monitor": null,
+      "open": null,
+      "post": 22,
+      "draft": 4,
+      "wait": 2,
+      "total": 28,
+      "edited": "yes",
+      "src": null
     }
   },
   "sheets": [],
   "summary": {
     "margin": {
       "last30": {
-        "n": 662,
-        "median": 159,
+        "n": 664,
+        "median": 160,
         "rw_first_pct": 0.3,
-        "tie_pct": 12.1,
-        "ud_first_pct": 87.6,
-        "ud_mid_pct": 68.1,
-        "ud_blowout_pct": 19.5,
+        "tie_pct": 12.0,
+        "ud_first_pct": 87.7,
+        "ud_mid_pct": 68.2,
+        "ud_blowout_pct": 19.4,
         "rw_early_n": 0,
         "ud_early_n": 0
       },
@@ -17102,23 +17132,23 @@
         ],
         [
           "2026-12-07",
-          137,
+          150,
           159,
-          72,
-          2
+          136,
+          4
         ]
       ]
     },
     "turbo": null,
     "changes": [],
     "roadmap": {
-      "fetched_at": "2026-12-07T15:51:57.891843+00:00",
+      "fetched_at": "2026-12-07T16:45:01.607821+00:00",
       "steps": []
     },
     "initiative": {
       "root": "RD-8315",
       "label": "Breaking News AI: NBA",
-      "fetched_at": "2026-12-07T15:51:57.891843+00:00",
+      "fetched_at": "2026-12-07T16:45:01.607821+00:00",
       "url": "https://gdcgroup.atlassian.net/browse/RD-8315",
       "assignee": "Matthew Kulina",
       "sprints": [
