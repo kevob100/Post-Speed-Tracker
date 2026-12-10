@@ -1,0 +1,46 @@
+# Generated from the breaking_news staffing sheet; edit the sheet, not this file.
+date: '2026-12-10'
+timezone: America/Chicago
+source: breaking_news
+roles: {nfl: NFL desk, nfl_news: NFL News}
+slots:
+- start: 08:00
+  nfl: [KOB]
+- start: 09:00
+  nfl: [Adam, Sasha]
+- start: '10:00'
+  nfl: [Adam, Mike D., Sasha]
+- start: '11:00'
+  nfl: [Adam, Mike D., Sasha]
+- start: '12:00'
+  nfl: [Adam, Mike D.]
+  nfl_news: [Sasha]
+- start: '13:00'
+  nfl: [Adam, Mike D., John M.]
+  nfl_news: [Sasha]
+- start: '14:00'
+  nfl: [Adam, Mike D., John M.]
+  nfl_news: [Sasha]
+- start: '15:00'
+  nfl: [Adam, Mike D.]
+  nfl_news: [Sasha]
+- start: '16:00'
+  nfl: [Adam, Mike D.]
+- start: '17:00'
+  nfl: [Mike D., KOB]
+- start: '18:00'
+  nfl: [Paul]
+  nfl_news: [Mensio, Nick B., Nick R.]
+- start: '19:00'
+  nfl: [Paul]
+  nfl_news: [Mensio, Nick B., Nick R.]
+- start: '20:00'
+  nfl: [Paul]
+  nfl_news: [Mensio, Nick B., Nick R.]
+- start: '21:00'
+  nfl: [Paul]
+  nfl_news: [Mensio, Nick B.]
+- start: '22:00'
+  nfl: [Paul]
+- start: '23:00'
+  nfl: [Paul]
