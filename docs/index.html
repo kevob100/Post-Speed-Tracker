@@ -3674,6 +3674,7 @@ function hlPre(P) {
     ["ud_first", "var(--ud)", "#0f1419", "Underdog first", ""]].filter(g => S[g[0]]);
   const pc = n => Math.round(100 * n / S.days);
   return `<h3 class="hl-h">Pre-practice notes</h3>
+    <p class="sm-note hl-sub">The category where we edge Underdog: we tweet the before-practice updates they mostly skip, and they catch up only with the injury report, often hours later.</p>
     <div class="sm-card hl-pre" title="A pre-practice note is posted before or during practice: will he practice, was he seen, did he work on the side. Underdog mostly waits for the official injury report that afternoon.">
       <div class="hl-pre-l"><div class="lbl">We beat Underdog to the news · last ${P.days} days</div>
         <div class="hl-v">${pc(S.beat)}%</div>
