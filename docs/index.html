@@ -697,6 +697,11 @@
   .hl-pre-key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
   .hl-pre-key b { color: var(--text); font-variant-numeric: tabular-nums; }
   .hl-pre-key em { font-style: normal; }
+  .hl-change { border-left: 3px solid var(--accent); margin-bottom: 16px; }
+  .hl-change-t { font-size: 15px; font-weight: 600; margin: 4px 0 6px; }
+  .hl-change-w { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .hl-change-s { font-size: 13px; color: var(--muted); }
+  .hl-change-s b { color: var(--text); }
   .hl-tpl-card { position: relative; }
   .hl-tpl-card > .hl-tpl-v { position: absolute; top: 14px; right: 14px; }
   .hl-last { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 8px; white-space: nowrap; }
@@ -3704,6 +3709,30 @@ function hlLast(k) {
   const [a, b] = nOf(r);
   return ` <span class="hl-last">${smDay(r[0])}: <b>${Math.round(100 * a / b)}%</b> (${a} of ${b})</span>`;
 }
+// The latest MAJOR change per sport, pinned above the hero: trends before it matter less, so read from `from` on.
+// Hand-maintained: replace the entry when the next major change ships (minor tickets stay in config `changes`).
+const LATEST_CHANGE = {
+  nfl: { key: "RD-8570", title: "NFL template overhaul", live: "2026-12-08", from: "2026-12-09",
+    what: "Every NFL template reworked from the 12/3 desk review: practice lines say upgraded / downgraded / remained, injury and practice report alternate, coach credit goes last, the final report day posts the designation only, and new wording for week-to-week, avoiding IR, returns and medical-tent visits.",
+    reads: [["2026-12-14", "first weekend"], ["2026-12-16", "full week"]] },
+};
+// Template posts sent unedited since the change vs the 7 days before it, from headline.templates.daily (r[9] template posts, r[10] unedited).
+function hlChange(H) {
+  const C = LATEST_CHANGE[state.sport];
+  if (!C) return "";
+  const D = (H.templates && H.templates.daily) || [], addD = (d, k) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + k); return x.toISOString().slice(0, 10); };
+  const sum = rs => rs.reduce((a, r) => [a[0] + (r[10] || 0), a[1] + (r[9] || 0)], [0, 0]);
+  const [ua, na] = sum(D.filter(r => r[0] >= C.from)), [ub, nb] = sum(D.filter(r => r[0] >= addD(C.live, -7) && r[0] < C.live));
+  const pc = (u, n) => n ? Math.round(100 * u / n) + "%" : "–";
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+  const reads = C.reads.filter(([d]) => d >= today).map(([d, t]) => `${smDay(d)} (${t})`).join(" · ");
+  return `<div class="sm-card hl-change">
+      <div class="lbl">Latest major change · ${smDay(C.live)} · <a href="https://gdcgroup.atlassian.net/browse/${C.key}" target="_blank" rel="noopener">${C.key}</a></div>
+      <div class="hl-change-t">${esc(C.title)}: judge trends from ${smDay(C.from)} on</div>
+      <p class="hl-change-w">${esc(C.what)}</p>
+      <div class="hl-change-s">${na ? `Template posts sent unedited since ${smDay(C.from)}: <b>${pc(ua, na)}</b> (${ua} of ${na}) · 7 days before the change: ${pc(ub, nb)} (${ub} of ${nb})` : ""}${reads ? `${na ? " · " : ""}Next reads: ${reads}` : ""}</div>
+    </div>`;
+}
 function renderSummary() {
   const host = document.getElementById("sum"), d = state.desk, H = d && d.summary && d.summary.headline;
   if (!host) return;
@@ -3723,6 +3752,7 @@ function renderSummary() {
       <div class="hl-ctl"><span class="hl-ctl-l">Charts</span><div class="seg-chips hl-span" role="group" aria-label="Chart range">${[30, 90].map(x => `<button type="button" data-v="${x}" class="${x === hlSpan ? "on" : ""}" aria-pressed="${x === hlSpan}">${x} days</button>`).join("")}</div>
         <div class="seg-chips hl-line" role="group" aria-label="Chart line">${[["roll", "7-day avg"], ["day", "Each day"]].map(([v, t]) => `<button type="button" data-v="${v}" class="${v === hlLine ? "on" : ""}" aria-pressed="${v === hlLine}">${t}</button>`).join("")}</div></div></div>
 
+    ${hlChange(H)}
     <div class="hl-hero">
       <div class="sm-card hl-hero-card">${hasSR ? `<div class="seg-chips hl-hero-v" role="group" aria-label="Chart view">${[["gap", "Gap to Underdog"], ["both", "Both accounts"]].map(([v, t]) => `<button type="button" data-v="${v}" class="${v === heroV ? "on" : ""}" aria-pressed="${v === heroV}">${t}</button>`).join("")}</div>` : ""}<div class="lbl">Median behind Underdog</div><div class="hl-big">${hlGap(rc.median)}</div>
         <div class="hl-d">${hlDelta(rc.median, rp.median, { time: true, lowerBetter: true, w, priorN: rp.n })}</div>
