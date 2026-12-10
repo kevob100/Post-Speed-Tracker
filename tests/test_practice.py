@@ -73,7 +73,7 @@ def test_practice_line_in_weekly_post():
     assert practice_line(None, datetime(2026, 11, 16)) is None
 
 
-def test_head_start_counts_ud_first_post_of_either_phase():
+def test_head_start_compares_pre_practice_notes_only():
     from src.practice import head_start
     def row(rw_pre=None, ud_pre=None, ud_post=None):
         pre = {}; post = {}
@@ -82,8 +82,8 @@ def test_head_start_counts_ud_first_post_of_either_phase():
         if ud_post: post["underdog"] = {"created_at": ud_post}
         return {"pre": pre, "post": post}
     rows = [
-        row("2026-12-09T17:00:00Z", ud_post="2026-12-09T21:00:00Z"),   # later, 4h
-        row("2026-12-09T17:00:00Z"),                                     # never
+        row("2026-12-09T17:00:00Z", ud_pre="2026-12-09T21:00:00Z"),    # later, 4h
+        row("2026-12-09T17:00:00Z", ud_post="2026-12-09T21:00:00Z"),   # never: report ignored
         row("2026-12-09T17:00:00Z", ud_pre="2026-12-09T17:00:30Z"),      # tie
         row("2026-12-09T17:00:00Z", ud_pre="2026-12-09T16:00:00Z"),      # UD first
         row(None, ud_pre="2026-12-09T16:00:00Z"),                        # no RW note: not counted

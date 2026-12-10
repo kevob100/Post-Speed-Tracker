@@ -686,7 +686,7 @@
   .hl-state.focus { color: var(--good); background: rgba(79, 191, 138, .12); }
   .hl-tbar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 12px; }
   @media (max-width: 860px) { .hl-chain { grid-template-columns: 1fr; } .hl-arrow { width: auto; height: 22px; transform: rotate(90deg); } .hl-steps { grid-template-columns: 1fr 1fr; } }
-  /* Pre-practice notes: who had the news first (practice.head_start) */
+  /* Pre-practice notes: did Underdog post it first (practice.head_start) */
   .hl-pre { display: flex; align-items: center; gap: 16px 40px; flex-wrap: wrap; }
   .hl-pre-l { flex: 0 1 300px; }
   .hl-pre .hl-v { font-size: 40px; font-weight: 700; line-height: 1; color: var(--rw); font-variant-numeric: tabular-nums; margin: 4px 0; }
@@ -3661,27 +3661,27 @@ function hlNoTpl(tc, tpr, tpN, sc, sp, rc, rp, w) {
       <div class="hl-link end"><div class="hl-n">= Behind Underdog</div><div class="hl-v">${hlGap(rc.median)}</div><div class="hl-d">${hlDelta(rc.median, rp.median, { time: true, lowerBetter: true, w, priorN: rp.n })}</div></div>
     </div>`;
 }
-// Pre-practice notes (right under the hero chart since 2026-12-10, Nick's call): Underdog skips most "will he practice / seen at practice" updates and waits
-// for the injury report. practice.head_start: player practice days we posted one, against
-// Underdog's first post on that player that day (either phase). Later + never = we beat them.
+// Pre-practice notes (right under the hero chart since 2026-12-10, Nick's call): Underdog skips most
+// "will he practice / seen at practice" updates. practice.head_start: our pre-practice notes against
+// Underdog's pre-practice note on that player that day (injury-report posts ignored). Later + never =
+// they didn't post it first.
 function hlPre(P) {
   const S = P && P.head_start;
   if (!S || !S.days) return "";
-  const lead = S.median_lead_seconds, hm = lead == null ? "" : `${Math.floor(lead / 3600) ? Math.floor(lead / 3600) + " hr " : ""}${Math.round(lead % 3600 / 60)} min`;
-  const segs = [["ud_later", "#F22E45", "#fff7f8", "Underdog posted later", hm ? `typically ${hm} after us` : ""],
-    ["ud_none", "#f7909c", "#0f1419", "Underdog never posted about him that day", ""],
-    ["tie", "#5b6b85", "#f3f5f9", "Both within a minute", ""],
-    ["ud_first", "var(--ud)", "#0f1419", "Underdog first", ""]].filter(g => S[g[0]]);
+  const segs = [["ud_none", "#F22E45", "#fff7f8", "Underdog never posted one"],
+    ["ud_later", "#f7909c", "#0f1419", "Underdog posted one later"],
+    ["tie", "#5b6b85", "#f3f5f9", "Both within a minute"],
+    ["ud_first", "var(--ud)", "#0f1419", "Underdog first"]].filter(g => S[g[0]]);
   const pc = n => Math.round(100 * n / S.days);
   return `<h3 class="hl-h">Pre-practice notes</h3>
-    <p class="sm-note hl-sub">The category where we edge Underdog: we tweet the before-practice updates they mostly skip, and they catch up only with the injury report, often hours later.</p>
+    <p class="sm-note hl-sub">The category where we edge Underdog: we tweet before practice (will he practice, was he seen, did he work on the side) and Underdog mostly doesn't.</p>
     <div class="sm-card hl-pre" title="A pre-practice note is posted before or during practice: will he practice, was he seen, did he work on the side. Underdog mostly waits for the official injury report that afternoon.">
-      <div class="hl-pre-l"><div class="lbl">We beat Underdog to the news · last ${P.days} days</div>
+      <div class="hl-pre-l"><div class="lbl">Only we posted it, or we were first · last ${P.days} days</div>
         <div class="hl-v">${pc(S.beat)}%</div>
-        <div class="hl-d">${S.beat} of ${S.days} player practice days we posted a pre-practice note · <a href="#" id="hl-to-pre">Every practice day</a></div></div>
+        <div class="hl-d">${S.beat} of our ${S.days} pre-practice notes Underdog never matched or matched later · <a href="#" id="hl-to-pre">Every practice day</a></div></div>
       <div class="hl-pre-r">
         <div class="hl-pre-bar" role="img" aria-label="${segs.map(g => `${pc(S[g[0]])}% ${g[3]}`).join(", ")}">${segs.map(g => `<span style="flex:${S[g[0]]};background:${g[1]};color:${g[2]}">${pc(S[g[0]]) >= 6 ? pc(S[g[0]]) + "%" : ""}</span>`).join("")}</div>
-        <div class="hl-pre-key">${segs.map(g => `<span><i style="background:${g[1]}"></i><b>${S[g[0]]}</b> ${g[3]}${g[4] ? ` <em>· ${g[4]}</em>` : ""}</span>`).join("")}</div>
+        <div class="hl-pre-key">${segs.map(g => `<span><i style="background:${g[1]}"></i><b>${S[g[0]]}</b> ${g[3]}</span>`).join("")}</div>
       </div>
     </div>`;
 }

@@ -207,9 +207,10 @@ def weekly_pre(rows: list[dict], tie_s: int = 60) -> list[dict]:
 
 
 def head_start(rows: list[dict], tie_s: int = 60) -> dict:
-    """Player practice days with a RotoWire pre-practice note, against Underdog's FIRST post
-    on that player that day of either phase (usually their injury-report line): did they
-    post later, never, within `tie_s`, or first. Later + never = we beat them to the news."""
+    """Player practice days with a RotoWire pre-practice note, against Underdog's pre-practice
+    note on that player that day (their post-practice / injury-report posts are ignored, Nick
+    2026-12-10): did they post one later, never, within `tie_s`, or first. Later + never =
+    we beat them to it."""
     out = {"days": 0, "ud_later": 0, "ud_none": 0, "tie": 0, "ud_first": 0}
     leads = []
     for r in rows:
@@ -217,7 +218,7 @@ def head_start(rows: list[dict], tie_s: int = 60) -> dict:
         if not rw:
             continue
         out["days"] += 1
-        ud = [x for x in (r["pre"].get("underdog"), r["post"].get("underdog")) if x]
+        ud = [x for x in (r["pre"].get("underdog"),) if x]
         if not ud:
             out["ud_none"] += 1
             continue
