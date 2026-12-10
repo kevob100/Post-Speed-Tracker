@@ -3549,7 +3549,10 @@ function hlChart(el, { rows, lo, hi, ticks, tf, vf, goal, series, dots, dotTip, 
     return T + (invert ? c - lo : hi - c) / (hi - lo) * (H - T - B); };
   let s = ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--panel2)"/><text x="${L - 6}" y="${y(v) + 3}" text-anchor="end" fill="var(--muted)">${tf(v)}</text>`).join("");
   [0, Math.floor((n - 1) / 2), n - 1].forEach((i, k) => s += `<text x="${x(i)}" y="${H - 4}" text-anchor="${["start", "middle", "end"][k]}" fill="var(--muted)">${smDay(rows[i][0])}</text>`);
-  if (goal != null) s += `<line x1="${L}" x2="${W - R}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--good)" stroke-dasharray="4 4"/><text x="${W - R}" y="${y(goal) - 5}" text-anchor="end" fill="var(--good)">goal ${tf(goal)}</text>`;
+  // Goal label goes at whichever end the first line sits farther from the goal, with a dark halo, so the line never runs through it.
+  if (goal != null) { const g0 = series.length ? series[0].get : null, near = i => { if (!g0) return Infinity; for (let k = 0; k < Math.min(5, n); k++) { const v = g0(rows[i === 0 ? k : n - 1 - k]); if (v != null) return Math.abs(v - goal); } return Infinity; };
+    const left = near(0) > near(n - 1);
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--good)" stroke-dasharray="4 4"/><text x="${left ? L + 4 : W - R}" y="${y(goal) - 6}" text-anchor="${left ? "start" : "end"}" fill="var(--good)" stroke="var(--panel)" stroke-width="4" paint-order="stroke">goal ${tf(goal)}</text>`; }
   // dots: one function (grey), or a list of { get, color } for several each-day series
   if (dots) (typeof dots === "function" ? [{ get: dots, color: "#3a4654" }] : dots).forEach(({ get, color }) =>
     s += rows.map((r, i) => { const v = get(r); return v == null ? "" : `<circle cx="${x(i)}" cy="${y(v)}" r="2.5" fill="${color}"/>`; }).join(""));
