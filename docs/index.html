@@ -686,14 +686,17 @@
   .hl-state.focus { color: var(--good); background: rgba(79, 191, 138, .12); }
   .hl-tbar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 12px; }
   @media (max-width: 860px) { .hl-chain { grid-template-columns: 1fr; } .hl-arrow { width: auto; height: 22px; transform: rotate(90deg); } .hl-steps { grid-template-columns: 1fr 1fr; } }
-  /* Pre-practice notes only we posted (practice.weekly_pre) */
-  .hl-pre { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
-  .hl-pre .hl-v { font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-  .hl-pre-chart { flex: 0 1 360px; min-width: 220px; }
-  .hl-pre-bars { display: flex; align-items: flex-end; gap: 4px; height: 48px; }
-  .hl-pre-bars i { flex: 1; background: var(--green); opacity: .45; border-radius: 2px 2px 0 0; min-height: 2px; }
-  .hl-pre-bars i.cur { opacity: 1; }
-  .hl-pre-ax { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+  /* Pre-practice notes: who had the news first (practice.head_start) */
+  .hl-pre { display: flex; align-items: center; gap: 16px 40px; flex-wrap: wrap; }
+  .hl-pre-l { flex: 0 1 300px; }
+  .hl-pre .hl-v { font-size: 40px; font-weight: 700; line-height: 1; color: var(--rw); font-variant-numeric: tabular-nums; margin: 4px 0; }
+  .hl-pre-r { flex: 1 1 420px; min-width: 260px; }
+  .hl-pre-bar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; }
+  .hl-pre-bar span { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hl-pre-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .hl-pre-key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .hl-pre-key b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .hl-pre-key em { font-style: normal; }
   @media (max-width: 640px) { .hl-g2, .hl-steps { grid-template-columns: 1fr; } .hl-big { font-size: 42px; } }
   :is(#sum, #sum-old) h2.sm-h { font-size: 18px; margin: 32px 0 4px; }
   :is(#sum, #sum-old) h2.sm-h + .sm-note { margin: 0 0 12px; }
@@ -3658,23 +3661,27 @@ function hlNoTpl(tc, tpr, tpN, sc, sp, rc, rp, w) {
       <div class="hl-link end"><div class="hl-n">= Behind Underdog</div><div class="hl-v">${hlGap(rc.median)}</div><div class="hl-d">${hlDelta(rc.median, rp.median, { time: true, lowerBetter: true, w, priorN: rp.n })}</div></div>
     </div>`;
 }
-// Pre-practice notes only we posted: Underdog skips most "will he practice / seen at practice"
-// updates, so they never race and never reach the speed numbers. Counted per Monday week.
+// Pre-practice notes: Underdog skips most "will he practice / seen at practice" updates and waits
+// for the injury report. practice.head_start: player practice days we posted one, against
+// Underdog's first post on that player that day (either phase). Later + never = we beat them.
 function hlPre(P) {
-  if (!P || !P.weekly || !P.weekly.length) return "";
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
-  const addD = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
-  const full = P.weekly.filter(w => addD(w.week, 7) <= today);   // finished weeks only
-  if (!full.length) return "";
-  const cur = full[full.length - 1], prev = full[full.length - 2], wks = full.slice(-10);
-  const mx = Math.max(1, ...wks.map(w => w.rotowire_only));
+  const S = P && P.head_start;
+  if (!S || !S.days) return "";
+  const lead = S.median_lead_seconds, hm = lead == null ? "" : `${Math.floor(lead / 3600) ? Math.floor(lead / 3600) + " hr " : ""}${Math.round(lead % 3600 / 60)} min`;
+  const segs = [["ud_later", "#F22E45", "#fff7f8", "Underdog posted later", hm ? `typically ${hm} after us` : ""],
+    ["ud_none", "#f7909c", "#0f1419", "Underdog never posted about him that day", ""],
+    ["tie", "#5b6b85", "#f3f5f9", "Both within a minute", ""],
+    ["ud_first", "var(--ud)", "#0f1419", "Underdog first", ""]].filter(g => S[g[0]]);
+  const pc = n => Math.round(100 * n / S.days);
   return `<h3 class="hl-h">Pre-practice notes</h3>
-    <div class="sm-card hl-pre" title="Will he practice, seen or not seen, worked on the side. Underdog rarely posts these, so they are not in the speed numbers.">
-      <div><div class="lbl">Posted by us, not Underdog · week of ${smDay(cur.week)}</div>
-        <div class="hl-v">${cur.rotowire_only}</div>
-        <div class="hl-d">${prev ? `${prev.rotowire_only} the week before · ` : ""}Underdog posted ${cur.underdog_only} we didn't</div></div>
-      <div class="hl-pre-chart"><div class="hl-pre-bars" role="img" aria-label="Pre-practice notes only we posted, last ${wks.length} weeks">${wks.map(w => `<i class="${w === cur ? "cur" : ""}" style="height:${100 * w.rotowire_only / mx}%" title="Week of ${smDay(w.week)}: ${w.rotowire_only} only we posted, ${w.underdog_only} only Underdog"></i>`).join("")}</div>
-        <div class="hl-pre-ax"><span>${smDay(wks[0].week)}</span><a href="#" id="hl-to-pre">Every practice day</a><span>${smDay(cur.week)}</span></div></div>
+    <div class="sm-card hl-pre" title="A pre-practice note is posted before or during practice: will he practice, was he seen, did he work on the side. Underdog mostly waits for the official injury report that afternoon.">
+      <div class="hl-pre-l"><div class="lbl">We beat Underdog to the news · last ${P.days} days</div>
+        <div class="hl-v">${pc(S.beat)}%</div>
+        <div class="hl-d">${S.beat} of ${S.days} player practice days we posted a pre-practice note · <a href="#" id="hl-to-pre">Every practice day</a></div></div>
+      <div class="hl-pre-r">
+        <div class="hl-pre-bar" role="img" aria-label="${segs.map(g => `${pc(S[g[0]])}% ${g[3]}`).join(", ")}">${segs.map(g => `<span style="flex:${S[g[0]]};background:${g[1]};color:${g[2]}">${pc(S[g[0]]) >= 6 ? pc(S[g[0]]) + "%" : ""}</span>`).join("")}</div>
+        <div class="hl-pre-key">${segs.map(g => `<span><i style="background:${g[1]}"></i><b>${S[g[0]]}</b> ${g[3]}${g[4] ? ` <em>· ${g[4]}</em>` : ""}</span>`).join("")}</div>
+      </div>
     </div>`;
 }
 function renderSummary() {

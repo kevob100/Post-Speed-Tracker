@@ -71,3 +71,23 @@ def test_practice_line_in_weekly_post():
                     "we covered 100% of 46 player practice days, Underdog 39%")
     assert practice_line(wk, datetime(2026, 11, 23)) is None
     assert practice_line(None, datetime(2026, 11, 16)) is None
+
+
+def test_head_start_counts_ud_first_post_of_either_phase():
+    from src.practice import head_start
+    def row(rw_pre=None, ud_pre=None, ud_post=None):
+        pre = {}; post = {}
+        if rw_pre: pre["rotowire"] = {"created_at": rw_pre}
+        if ud_pre: pre["underdog"] = {"created_at": ud_pre}
+        if ud_post: post["underdog"] = {"created_at": ud_post}
+        return {"pre": pre, "post": post}
+    rows = [
+        row("2026-12-09T17:00:00Z", ud_post="2026-12-09T21:00:00Z"),   # later, 4h
+        row("2026-12-09T17:00:00Z"),                                     # never
+        row("2026-12-09T17:00:00Z", ud_pre="2026-12-09T17:00:30Z"),      # tie
+        row("2026-12-09T17:00:00Z", ud_pre="2026-12-09T16:00:00Z"),      # UD first
+        row(None, ud_pre="2026-12-09T16:00:00Z"),                        # no RW note: not counted
+    ]
+    h = head_start(rows)
+    assert (h["days"], h["ud_later"], h["ud_none"], h["tie"], h["ud_first"]) == (4, 1, 1, 1, 1)
+    assert h["beat"] == 2 and h["beat_pct"] == 0.5 and h["median_lead_seconds"] == 14400

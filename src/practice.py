@@ -191,6 +191,7 @@ def rollup(data_dir: Path, rw_handle: str, phases: dict[str, str], now: datetime
     return {"days": days, "since": since, "tie_seconds": tie_s,
             "phases": {ph: _phase_summary(recent, ph, tie_s) for ph in PHASES},
             "weekly": weekly_pre(rows, tie_s),
+            "head_start": head_start(recent, tie_s),
             "recent": [r for r in rows if r["date"] >= list_since]}
 
 
@@ -203,3 +204,32 @@ def weekly_pre(rows: list[dict], tie_s: int = 60) -> list[dict]:
         d = datetime.fromisoformat(r["date"]).date()
         weeks.setdefault((d - timedelta(days=d.weekday())).isoformat(), []).append(r)
     return [{"week": wk, **_phase_summary(weeks[wk], "pre", tie_s)} for wk in sorted(weeks)]
+
+
+def head_start(rows: list[dict], tie_s: int = 60) -> dict:
+    """Player practice days with a RotoWire pre-practice note, against Underdog's FIRST post
+    on that player that day of either phase (usually their injury-report line): did they
+    post later, never, within `tie_s`, or first. Later + never = we beat them to the news."""
+    out = {"days": 0, "ud_later": 0, "ud_none": 0, "tie": 0, "ud_first": 0}
+    leads = []
+    for r in rows:
+        rw = r["pre"].get("rotowire")
+        if not rw:
+            continue
+        out["days"] += 1
+        ud = [x for x in (r["pre"].get("underdog"), r["post"].get("underdog")) if x]
+        if not ud:
+            out["ud_none"] += 1
+            continue
+        d = (min(parse_dt(x["created_at"]) for x in ud) - parse_dt(rw["created_at"])).total_seconds()
+        if d > tie_s:
+            out["ud_later"] += 1
+            leads.append(d)
+        elif d < -tie_s:
+            out["ud_first"] += 1
+        else:
+            out["tie"] += 1
+    out["beat"] = out["ud_later"] + out["ud_none"]
+    out["beat_pct"] = round(out["beat"] / out["days"], 4) if out["days"] else None
+    out["median_lead_seconds"] = round(statistics.median(leads)) if leads else None
+    return out
