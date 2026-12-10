@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-10T06:10:37.242041+00:00",
+  "generated_at": "2026-12-10T20:41:05.267730+00:00",
   "analysis_start": null,
   "summary": {
-    "matched": 1860,
+    "matched": 1871,
     "rotowire_first": 66,
-    "rotowire_first_rate": 0.0355,
-    "median_lead_seconds": -246.0,
-    "mean_lead_seconds": -374.4,
+    "rotowire_first_rate": 0.0353,
+    "median_lead_seconds": -246,
+    "mean_lead_seconds": -373.8,
     "avg_lead_seconds": 395.3,
-    "avg_trail_seconds": 402.8,
+    "avg_trail_seconds": 402.0,
     "median_win_lead_seconds": 104.5,
-    "median_win_trail_seconds": 255.0,
+    "median_win_trail_seconds": 254,
     "rotowire_only": 514,
-    "underdog_only": 797,
+    "underdog_only": 799,
     "roundup_only": 0,
     "rotowire_update_only": 0,
     "underdog_update_only": 0,
@@ -23,20 +23,20 @@
     "days": 30,
     "tie_seconds": 60,
     "since": "2026-11-10",
-    "matched": 637,
+    "matched": 645,
     "rotowire_first": 3,
     "ties": 82,
-    "underdog_first": 552,
+    "underdog_first": 560,
     "rotowire_first_rate": 0.0047,
-    "tie_rate": 0.1287,
-    "underdog_first_rate": 0.8666,
-    "median_lead_seconds": -153,
-    "stories": 805,
-    "matched_rate": 0.7913,
-    "rotowire_missed": 122,
-    "rotowire_missed_rate": 0.1516,
+    "tie_rate": 0.1271,
+    "underdog_first_rate": 0.8682,
+    "median_lead_seconds": -159,
+    "stories": 812,
+    "matched_rate": 0.7943,
+    "rotowire_missed": 121,
+    "rotowire_missed_rate": 0.149,
     "underdog_missed": 46,
-    "underdog_missed_rate": 0.0571
+    "underdog_missed_rate": 0.0567
   },
   "weekly": [
     {
@@ -725,17 +725,17 @@
     },
     {
       "period": "2026-W50",
-      "matched": 44,
+      "matched": 55,
       "rotowire_first": 3,
-      "rotowire_first_rate": 0.0682,
-      "median_lead_seconds": -144.0,
-      "mean_lead_seconds": -311.6,
+      "rotowire_first_rate": 0.0545,
+      "median_lead_seconds": -173,
+      "mean_lead_seconds": -303.9,
       "avg_lead_seconds": 42,
-      "avg_trail_seconds": 337.4,
+      "avg_trail_seconds": 323.8,
       "median_win_lead_seconds": 16,
-      "median_win_trail_seconds": 151,
+      "median_win_trail_seconds": 178.5,
       "rotowire_only": 3,
-      "underdog_only": 7,
+      "underdog_only": 9,
       "roundup_only": 0,
       "rotowire_update_only": 0,
       "underdog_update_only": 0,
@@ -898,17 +898,17 @@
     },
     {
       "period": "2026-12",
-      "matched": 133,
+      "matched": 144,
       "rotowire_first": 7,
-      "rotowire_first_rate": 0.0526,
-      "median_lead_seconds": -151,
-      "mean_lead_seconds": -219.8,
+      "rotowire_first_rate": 0.0486,
+      "median_lead_seconds": -159.0,
+      "mean_lead_seconds": -223.9,
       "avg_lead_seconds": 389.9,
-      "avg_trail_seconds": 253.7,
+      "avg_trail_seconds": 255.3,
       "median_win_lead_seconds": 27,
-      "median_win_trail_seconds": 159.0,
+      "median_win_trail_seconds": 168,
       "rotowire_only": 11,
-      "underdog_only": 31,
+      "underdog_only": 33,
       "roundup_only": 0,
       "rotowire_update_only": 0,
       "underdog_update_only": 0,
@@ -10827,23 +10827,23 @@
       {
         "period": "2026-12-10",
         "label": "Dec 10",
-        "matched": 0,
+        "matched": 11,
         "rotowire_first": 0,
-        "median_lead_seconds": null,
-        "rolling1_median_seconds": -164.5,
-        "rolling1_matched": 10,
-        "rolling1_days": 1.5,
+        "median_lead_seconds": -230,
+        "rolling1_median_seconds": -230,
+        "rolling1_matched": 11,
+        "rolling1_days": 1.0,
         "rolling1_sourced": 0,
         "rolling1_rw_from_source": null,
         "rolling1_ud_from_source": null,
-        "rolling7_median_seconds": -106.0,
-        "rolling7_matched": 74,
+        "rolling7_median_seconds": -132,
+        "rolling7_matched": 85,
         "rolling7_days": 7.0,
         "rolling7_sourced": 0,
         "rolling7_rw_from_source": null,
         "rolling7_ud_from_source": null,
-        "rolling30_median_seconds": -154.0,
-        "rolling30_matched": 624,
+        "rolling30_median_seconds": -158,
+        "rolling30_matched": 635,
         "rolling30_days": 30.0,
         "rolling30_sourced": 0,
         "rolling30_rw_from_source": null,
@@ -10851,8 +10851,47 @@
         "sourced": 0,
         "rw_from_source": null,
         "ud_from_source": null,
-        "rolling_median_seconds": -106.0,
-        "rolling_matched": 74,
+        "rolling_median_seconds": -132,
+        "rolling_matched": 85,
+        "detail": {
+          "rotowire_first": 0,
+          "ties": 1,
+          "underdog_first": 10,
+          "median_win_lead_seconds": null,
+          "median_win_trail_seconds": 230,
+          "rotowire_only": 0,
+          "underdog_only": 2
+        }
+      },
+      {
+        "period": "2026-12-11",
+        "label": "Dec 11",
+        "matched": 0,
+        "rotowire_first": 0,
+        "median_lead_seconds": null,
+        "rolling1_median_seconds": -235.0,
+        "rolling1_matched": 10,
+        "rolling1_days": 1.5,
+        "rolling1_sourced": 0,
+        "rolling1_rw_from_source": null,
+        "rolling1_ud_from_source": null,
+        "rolling7_median_seconds": -125.0,
+        "rolling7_matched": 84,
+        "rolling7_days": 7.0,
+        "rolling7_sourced": 0,
+        "rolling7_rw_from_source": null,
+        "rolling7_ud_from_source": null,
+        "rolling30_median_seconds": -162.0,
+        "rolling30_matched": 586,
+        "rolling30_days": 30.0,
+        "rolling30_sourced": 0,
+        "rolling30_rw_from_source": null,
+        "rolling30_ud_from_source": null,
+        "sourced": 0,
+        "rw_from_source": null,
+        "ud_from_source": null,
+        "rolling_median_seconds": -125.0,
+        "rolling_matched": 84,
         "detail": {
           "rotowire_first": 0,
           "ties": 0,
@@ -11516,19 +11555,19 @@
       {
         "period": "2026-12-07",
         "label": "Wk of Dec 7",
-        "matched": 41,
+        "matched": 52,
         "rotowire_first": 3,
-        "median_lead_seconds": -151,
-        "rolling_median_seconds": -159,
-        "rolling_matched": 467,
+        "median_lead_seconds": -178.5,
+        "rolling_median_seconds": -160.0,
+        "rolling_matched": 478,
         "detail": {
           "rotowire_first": 1,
-          "ties": 9,
-          "underdog_first": 31,
+          "ties": 10,
+          "underdog_first": 41,
           "median_win_lead_seconds": 16,
-          "median_win_trail_seconds": 164.5,
+          "median_win_trail_seconds": 181,
           "rotowire_only": 3,
-          "underdog_only": 6
+          "underdog_only": 8
         }
       }
     ],
@@ -11698,19 +11737,19 @@
       {
         "period": "2026-12",
         "label": "Dec 2026",
-        "matched": 130,
+        "matched": 141,
         "rotowire_first": 7,
-        "median_lead_seconds": -150.5,
-        "rolling_median_seconds": -168,
-        "rolling_matched": 1025,
+        "median_lead_seconds": -159,
+        "rolling_median_seconds": -169.5,
+        "rolling_matched": 1036,
         "detail": {
           "rotowire_first": 2,
-          "ties": 17,
-          "underdog_first": 111,
+          "ties": 18,
+          "underdog_first": 121,
           "median_win_lead_seconds": 27,
-          "median_win_trail_seconds": 159,
+          "median_win_trail_seconds": 166.5,
           "rotowire_only": 11,
-          "underdog_only": 31
+          "underdog_only": 33
         }
       }
     ]
@@ -12423,12 +12462,12 @@
     {
       "date": "2026-12-10",
       "account": "rotowire",
-      "followers_count": 33627
+      "followers_count": 33634
     },
     {
       "date": "2026-12-10",
       "account": "underdog",
-      "followers_count": 785479
+      "followers_count": 785746
     }
   ],
   "audience": {
@@ -14537,7 +14576,7 @@
         },
         {
           "date": "2026-12-10",
-          "followers": 33627
+          "followers": 33634
         }
       ],
       "underdog": [
@@ -14819,7 +14858,7 @@
         },
         {
           "date": "2026-12-10",
-          "followers": 785479
+          "followers": 785746
         }
       ]
     },
@@ -14828,19 +14867,19 @@
         "first_date": "2026-10-01",
         "last_date": "2026-12-10",
         "days": 70,
-        "followers": 33627,
-        "gained": 4904,
-        "gained_rate": 0.17073,
-        "per_day": 70.1
+        "followers": 33634,
+        "gained": 4911,
+        "gained_rate": 0.17098,
+        "per_day": 70.2
       },
       "underdog": {
         "first_date": "2026-10-01",
         "last_date": "2026-12-10",
         "days": 70,
-        "followers": 785479,
-        "gained": 34561,
-        "gained_rate": 0.04602,
-        "per_day": 493.7
+        "followers": 785746,
+        "gained": 34828,
+        "gained_rate": 0.04638,
+        "per_day": 497.5
       }
     },
     "views_by_week": [
@@ -15044,12 +15083,12 @@
       },
       {
         "week": "2026-12-07",
-        "rotowire_posts": 37,
-        "rotowire_median_views": 3675,
-        "rotowire_total_views": 143421,
-        "underdog_posts": 62,
-        "underdog_median_views": 177390,
-        "underdog_total_views": 12666871
+        "rotowire_posts": 50,
+        "rotowire_median_views": 3768,
+        "rotowire_total_views": 196608,
+        "underdog_posts": 85,
+        "underdog_median_views": 176195,
+        "underdog_total_views": 18526898
       }
     ],
     "head_to_head": {
@@ -15060,27 +15099,27 @@
         "rotowire_share": 0.02
       },
       "tie": {
-        "stories": 116,
+        "stories": 118,
         "rotowire_median_views": 3617,
-        "underdog_median_views": 160984,
-        "rotowire_share": 0.0222
+        "underdog_median_views": 160560,
+        "rotowire_share": 0.0223
       },
       "underdog_first": {
-        "stories": 912,
-        "rotowire_median_views": 3440,
-        "underdog_median_views": 159516,
-        "rotowire_share": 0.0215
+        "stories": 920,
+        "rotowire_median_views": 3444,
+        "underdog_median_views": 159558,
+        "rotowire_share": 0.0216
       },
       "underdog_first_10m": {
-        "stories": 80,
-        "rotowire_median_views": 3388,
-        "underdog_median_views": 168252,
+        "stories": 84,
+        "rotowire_median_views": 3400,
+        "underdog_median_views": 173632,
         "rotowire_share": 0.0202
       },
       "all": {
-        "stories": 1042,
-        "rotowire_median_views": 3461,
-        "underdog_median_views": 159566,
+        "stories": 1052,
+        "rotowire_median_views": 3462,
+        "underdog_median_views": 159659,
         "rotowire_share": 0.0216
       }
     },
