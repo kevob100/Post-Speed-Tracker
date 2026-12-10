@@ -203,7 +203,8 @@ def weekly_pre(rows: list[dict], tie_s: int = 60) -> list[dict]:
     for r in rows:
         d = datetime.fromisoformat(r["date"]).date()
         weeks.setdefault((d - timedelta(days=d.weekday())).isoformat(), []).append(r)
-    return [{"week": wk, **_phase_summary(weeks[wk], "pre", tie_s)} for wk in sorted(weeks)]
+    return [{"week": wk, **_phase_summary(weeks[wk], "pre", tie_s), "head_start": head_start(weeks[wk], tie_s)}
+            for wk in sorted(weeks)]
 
 
 def head_start(rows: list[dict], tie_s: int = 60) -> dict:

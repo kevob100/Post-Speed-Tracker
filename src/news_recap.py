@@ -99,13 +99,20 @@ def daily_message(stories: list[dict], edit_daily: list[dict], day: datetime, da
 
 
 def practice_line(practice_weekly: list[dict] | None, start: datetime) -> str | None:
-    """Pre-practice notes only we posted that week (practice.weekly_pre, Monday weeks).
-    Underdog skips most of these, so they never race and aren't in the speed numbers."""
+    """Pre-practice notes that week (practice.weekly_pre, Monday weeks). Since 2026-12-10 it reads
+    the week's head_start: our pre-practice note vs Underdog's pre-practice note only, same as the
+    Speed-tab card (Nick). Older weeks without head_start fall back to the RW-only count."""
     by = {w["week"]: w for w in practice_weekly or []}
     w = by.get(start.date().isoformat())
     if not w or not w.get("days"):
         return None
     p = by.get((start - timedelta(days=7)).date().isoformat())
+    h, hp = w.get("head_start"), (p or {}).get("head_start")
+    if h and h.get("days"):
+        was = f" (was {_pct(100 * hp['beat_pct'])})" if hp and hp.get("beat_pct") is not None else ""
+        return (f"Pre-practice notes only we posted or we were first: *{_pct(100 * h['beat_pct'])}*{was} "
+                f"({h['beat']} of {h['days']}) · Underdog never posted one on {h['ud_none']}, "
+                f"later on {h['ud_later']}, first on {h['ud_first']}")
     was = f" (was {p['rotowire_only']})" if p else ""
     return (f"Pre-practice notes only we posted: *{w['rotowire_only']}*{was} · "
             f"only Underdog: {w['underdog_only']} · we covered {_pct(100 * w['rotowire_posted_rate'])} "

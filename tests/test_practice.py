@@ -71,6 +71,11 @@ def test_practice_line_in_weekly_post():
                     "we covered 100% of 46 player practice days, Underdog 39%")
     assert practice_line(wk, datetime(2026, 11, 23)) is None
     assert practice_line(None, datetime(2026, 11, 16)) is None
+    wk[0]["head_start"] = {"days": 30, "beat": 18, "beat_pct": 0.6, "ud_none": 15, "ud_later": 3, "ud_first": 4}
+    wk[1]["head_start"] = {"days": 40, "beat": 28, "beat_pct": 0.7, "ud_none": 25, "ud_later": 3, "ud_first": 5}
+    assert practice_line(wk, datetime(2026, 11, 16)) == (
+        "Pre-practice notes only we posted or we were first: *70%* (was 60%) (28 of 40) · "
+        "Underdog never posted one on 25, later on 3, first on 5")
 
 
 def test_head_start_compares_pre_practice_notes_only():
