@@ -3661,7 +3661,7 @@ function hlNoTpl(tc, tpr, tpN, sc, sp, rc, rp, w) {
       <div class="hl-link end"><div class="hl-n">= Behind Underdog</div><div class="hl-v">${hlGap(rc.median)}</div><div class="hl-d">${hlDelta(rc.median, rp.median, { time: true, lowerBetter: true, w, priorN: rp.n })}</div></div>
     </div>`;
 }
-// Pre-practice notes: Underdog skips most "will he practice / seen at practice" updates and waits
+// Pre-practice notes (right under the hero chart since 2026-12-10, Nick's call): Underdog skips most "will he practice / seen at practice" updates and waits
 // for the injury report. practice.head_start: player practice days we posted one, against
 // Underdog's first post on that player that day (either phase). Later + never = we beat them.
 function hlPre(P) {
@@ -3711,6 +3711,7 @@ function renderSummary() {
         ${heroV === "both" && H.source_race["d" + w] ? `<div class="hl-d hl-vs">Last ${w} days, ${H.source_race["d" + w].n} stories where we found the source Underdog credits: we took <b>${dkFmt(H.source_race["d" + w].rw)}</b>, Underdog <b>${dkFmt(H.source_race["d" + w].ud)}</b>.</div>` : ""}
         <div class="hl-d hl-vs hl-foot">We post first on <b>${hlPct(rc.rw_first_pct)}</b> of stories, ${hlDelta(rc.rw_first_pct, rp.rw_first_pct, { w, priorN: rp.n })} · tied within a minute: ${hlPct(rc.tie_pct)} (was ${hlPct(rp.tie_pct)}) · Underdog first: ${hlPct(rc.ud_first_pct)}</div></div>
     </div>
+    ${hlPre(state.agg && state.agg.practice)}
 
     ${H.uses_templates === false ? hlNoTpl(tc, tpr, tpN, sc, sp, rc, rp, w) : `<h3 class="hl-h">How we close the gap</h3>
     <p class="sm-note hl-sub">Templates write more posts → template posts go out unedited → step 3 (opened to posted) gets faster → we post sooner → the gap to Underdog shrinks.</p>
@@ -3756,7 +3757,7 @@ function renderSummary() {
     ${hlShare([[s1, "s1", "1 · In Monitor"], [s2a, "s2a", "2a · AI drafts"], [s2b, "s2", "2b · Not opened yet"], [s3, "s3", "3 · Editing"]])}
     ${hlEditTime(H.edit_time, w)}
     <p class="sm-note">Medians don't add up: each step is the middle value of its own step. The gap counts every story both accounts posted; steps count Monitor posts only. ${H.uses_templates === false ? "Edit numbers come from News Admin's post edit data." : `Template numbers come from News Admin's post edit data, tracked since ${since || "–"}.`} What each shipped change did, the step tickets and every story are in <a href="#" id="hl-to-det">Details</a>.</p>
-    ${hlPre(state.agg && state.agg.practice)}`;
+`;
   host.querySelectorAll(".hl-csv").forEach(b => b.onclick = () => {
     const E = H.edit_reasons, since = Date.now() - (+b.dataset.w) * 864e5, q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
     const strip = t => String(t || "").replace(/\s*\n\nVia @\S+\s*$/, "");
