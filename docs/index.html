@@ -7,7 +7,7 @@
 <style>
   :root {
     --bg: #0f1419; --panel: #1a2029; --panel2: #222b36; --line: #2d3743;
-    --text: #e6edf3; --muted: #8b98a5; --green: #1fa2b8; --red: #dd6b28;  /* RotoWire teal / Underdog orange: CVD-safe pair */
+    --text: #e6edf3; --muted: #8b98a5; --green: #1fa2b8; --red: #dd6b28; --rw: #f22e45; --ud: #e3b341;  /* RotoWire teal / Underdog orange: CVD-safe pair */
     --accent: #4493f8; --chip: #2d3743;
     color-scheme: dark;
   }
@@ -3700,7 +3700,7 @@ function renderSummary() {
       <div class="sm-card hl-hero-card">${hasSR ? `<div class="seg-chips hl-hero-v" role="group" aria-label="Chart view">${[["gap", "Gap to Underdog"], ["both", "Both accounts"]].map(([v, t]) => `<button type="button" data-v="${v}" class="${v === heroV ? "on" : ""}" aria-pressed="${v === heroV}">${t}</button>`).join("")}</div>` : ""}<div class="lbl">Median behind Underdog</div><div class="hl-big">${hlGap(rc.median)}</div>
         <div class="hl-d">${hlDelta(rc.median, rp.median, { time: true, lowerBetter: true, w, priorN: rp.n })}</div>
         <svg class="hl-chart" id="hl-gap" role="img" aria-label="${heroV === "both" ? "Source tweet to post, RotoWire and Underdog" : "Median gap behind Underdog"}, last ${hlSpan} days"></svg>
-        <div class="hl-key">${heroV === "both" ? `<span><i style="background:var(--green)"></i>RotoWire</span><span><i style="background:var(--red)"></i>Underdog</span><span>source tweet to on X, ${hlLine === "day" ? "each day's median" : "7-day median"}, same stories</span>` : `<span><i style="background:var(--red)"></i>${hlLine === "day" ? "Each day" : "7-day median"} gap, last ${hlSpan} days</span>`}<span><i class="hl-trend-key"></i>Trend</span></div>
+        <div class="hl-key">${heroV === "both" ? `<span><i style="background:var(--rw)"></i>RotoWire</span><span><i style="background:var(--ud)"></i>Underdog</span><span>source tweet to on X, ${hlLine === "day" ? "each day's median" : "7-day median"}, same stories</span>` : `<span><i style="background:var(--rw)"></i>${hlLine === "day" ? "Each day" : "7-day median"} gap, last ${hlSpan} days</span>`}<span><i class="hl-trend-key"></i>Trend</span>${hlLine === "day" ? `<span>Days with fewer than ${SM_DAY_MIN} stories left out</span>` : ""}</div>
         ${heroV === "both" && H.source_race["d" + w] ? `<div class="hl-d hl-vs">Last ${w} days, ${H.source_race["d" + w].n} stories where we found the source Underdog credits: we took <b>${dkFmt(H.source_race["d" + w].rw)}</b>, Underdog <b>${dkFmt(H.source_race["d" + w].ud)}</b>.</div>` : ""}
         <div class="hl-d hl-vs hl-foot">We post first on <b>${hlPct(rc.rw_first_pct)}</b> of stories, ${hlDelta(rc.rw_first_pct, rp.rw_first_pct, { w, priorN: rp.n })} · tied within a minute: ${hlPct(rc.tie_pct)} (was ${hlPct(rp.tie_pct)}) · Underdog first: ${hlPct(rc.ud_first_pct)}</div></div>
     </div>
@@ -3777,14 +3777,16 @@ function hlDraw() {
   const [H, w, G] = hlDrawArgs;
   // rolling rows: [day, gap 7d, gap 30d, first% 7d, first% 30d, gap that day, first% that day, stories that day]
   const day = hlLine === "day", gi = day ? 5 : 1, fi = day ? 6 : 3, nTip = r => day ? `${r[7] || 0} stor${r[7] === 1 ? "y" : "ies"} both posted that day` : "";
-  const span = H.race.rolling.slice(-hlSpan), roll = span.slice(Math.max(0, span.findIndex(r => r[gi] != null || r[fi] != null)));
-  const ga = hlAxis(roll.map(r => r[gi]), [30, 60, 120, 300, 600], 5);
-  const SR = ((H.source_race || {}).daily || []).slice(-hlSpan);
-  if (hlHero === "both" && SR.length > 1) { const q = day ? 3 : 1, ta = hlAxis(SR.flatMap(r => [r[q], r[q + 1]]).concat(0), [30, 60, 120, 300, 600, 1200], 5);
+  // Each day: a day with fewer than SM_DAY_MIN stories both accounts posted is an outlier, dropped so the line joins across it.
+  const gGap = r => r[gi], keep = (r, n) => !day || (r[n] || 0) >= SM_DAY_MIN;
+  const span = H.race.rolling.slice(-hlSpan).filter(r => keep(r, 7)), roll = span.slice(Math.max(0, span.findIndex(r => r[gi] != null || r[fi] != null)));
+  const ga = hlAxis(roll.map(gGap), [30, 60, 120, 300, 600], 5);
+  const SR = ((H.source_race || {}).daily || []).slice(-hlSpan).filter(r => keep(r, 5));
+  if (hlHero === "both" && SR.length > 1) { const q = day ? 3 : 1, gS = k => r => r[q + k], ta = hlAxis(SR.flatMap(r => [gS(0)(r), gS(1)(r)]).concat(0), [30, 60, 120, 300, 600, 1200], 5);
     hlChart(document.getElementById("hl-gap"), { rows: SR, lo: ta.lo, hi: ta.hi, invert: true, ticks: ta.ticks, trend: "all", tf: v => dkFmt(v), dotTip: r => day ? `${r[5] || 0} stor${r[5] === 1 ? "y" : "ies"} that day` : "",
-      series: [{ get: r => r[q], color: "var(--green)", name: "RotoWire" }, { get: r => r[q + 1], color: "var(--red)", name: "Underdog" }] });
+      series: [{ get: gS(0), color: "var(--rw)", name: "RotoWire" }, { get: gS(1), color: "var(--ud)", name: "Underdog" }] });
   } else
-  hlChart(document.getElementById("hl-gap"), { rows: roll, lo: ga.lo, hi: ga.hi, invert: true, ticks: ga.ticks, trend: true, tf: v => v > 0 ? "+" + dkFmt(v) : v < 0 ? "−" + dkFmt(-v) : "0:00", vf: v => { const r = Math.round(v); return r > 0 ? `${dkFmt(r)} behind` : r < 0 ? `${dkFmt(-r)} ahead` : "tied"; }, dotTip: nTip, series: [{ get: r => r[gi], color: "var(--red)", name: day ? "That day's median" : "7-day median" }] });
+  hlChart(document.getElementById("hl-gap"), { rows: roll, lo: ga.lo, hi: ga.hi, invert: true, ticks: ga.ticks, trend: true, tf: v => v > 0 ? "+" + dkFmt(v) : v < 0 ? "−" + dkFmt(-v) : "0:00", vf: v => { const r = Math.round(v); return r > 0 ? `${dkFmt(r)} behind` : r < 0 ? `${dkFmt(-r)} ahead` : "tied"; }, dotTip: nTip, series: [{ get: gGap, color: "var(--rw)", name: day ? "That day's median" : "7-day median" }] });
   if (H.templates && H.uses_templates !== false) {
     const td2 = H.templates.daily, o = w === 7 ? 3 : 6, t100 = [0, 25, 50, 75, 100], pf = v => v + "%";
     hlChart(document.getElementById("hl-c1"), { rows: td2, lo: 0, hi: 100, ticks: t100, tf: pf, vf: hlPctX, goal: G.template_share, dots: r => r[1] + r[2] ? 100 * r[1] / (r[1] + r[2]) : null,
