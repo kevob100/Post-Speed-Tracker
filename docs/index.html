@@ -697,6 +697,8 @@
   .hl-pre-key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
   .hl-pre-key b { color: var(--text); font-variant-numeric: tabular-nums; }
   .hl-pre-key em { font-style: normal; }
+  .hl-last { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 8px; white-space: nowrap; }
+  .hl-last b { color: var(--text); font-weight: 600; }
   @media (max-width: 640px) { .hl-g2, .hl-steps { grid-template-columns: 1fr; } .hl-big { font-size: 42px; } }
   :is(#sum, #sum-old) h2.sm-h { font-size: 18px; margin: 32px 0 4px; }
   :is(#sum, #sum-old) h2.sm-h + .sm-note { margin: 0 0 12px; }
@@ -3685,6 +3687,16 @@ function hlPre(P) {
       </div>
     </div>`;
 }
+// The latest day with posts, under a template card's headline: "12/9: 29% (12 of 42)".
+// k 1 = template share of posts (r[1] of r[1]+r[2]), k 2 = template posts unedited (r[10] of r[9]).
+function hlLast(k) {
+  const T = ((state.desk || {}).summary || {}).headline, D = T && T.templates && T.templates.daily;
+  if (!D) return "";
+  const nOf = r => k === 1 ? [r[1], r[1] + r[2]] : [r[10], r[9]], r = D.slice().reverse().find(r => nOf(r)[1]);
+  if (!r) return "";
+  const [a, b] = nOf(r);
+  return ` <span class="hl-last">${smDay(r[0])}: <b>${Math.round(100 * a / b)}%</b> (${a} of ${b})</span>`;
+}
 function renderSummary() {
   const host = document.getElementById("sum"), d = state.desk, H = d && d.summary && d.summary.headline;
   if (!host) return;
@@ -3730,12 +3742,12 @@ function renderSummary() {
       <div class="hl-d">${hlDelta(tc.automated, tpr.automated, { w, priorN: tpN, none: tNone })}</div></div>
 
     <div class="hl-g2">
-      <div class="sm-card"><div class="lbl">1 · Posts a template wrote</div><div class="hl-mid">${hlPct(tc.share)} <span class="hl-goal">goal ${G.template_share}%</span></div>
+      <div class="sm-card"><div class="lbl">1 · Posts a template wrote</div><div class="hl-mid">${hlPct(tc.share)} <span class="hl-goal">goal ${G.template_share}%</span>${hlLast(1)}</div>
         <svg class="hl-chart" id="hl-c1" role="img" aria-label="Template share of posts, ${w}-day, since ${since}"></svg>
-        <div class="hl-key"><span><i style="background:var(--green)"></i>${w}-day</span><span><i style="background:#3a4654;height:6px;width:6px;border-radius:50%"></i>Each day</span><span><i class="dash"></i>Goal</span></div></div>
-      <div class="sm-card"><div class="lbl">2 · Template posts sent unedited</div><div class="hl-mid">${hlPct(tc.template_unedited)} <span class="hl-goal">goal ${G.template_unedited}%</span></div>
+        <div class="hl-key">${hlLine === "day" ? `<span><i style="background:var(--green)"></i>Each day</span><span>days under ${SM_DAY_MIN} posts left out</span>` : `<span><i style="background:var(--green)"></i>${w}-day</span><span><i style="background:#3a4654;height:6px;width:6px;border-radius:50%"></i>Each day</span>`}<span><i class="dash"></i>Goal</span></div></div>
+      <div class="sm-card"><div class="lbl">2 · Template posts sent unedited</div><div class="hl-mid">${hlPct(tc.template_unedited)} <span class="hl-goal">goal ${G.template_unedited}%</span>${hlLast(2)}</div>
         <svg class="hl-chart" id="hl-c2" role="img" aria-label="Share of template posts sent unedited, ${w}-day, since ${since}"></svg>
-        <div class="hl-key"><span><i style="background:var(--green)"></i>Template, ${w}-day</span><span><i style="background:#6b7888"></i>Freeform, ${w}-day</span><span><i style="background:#1f6673;height:6px;width:6px;border-radius:50%"></i>Template, each day</span><span><i style="background:#4a5563;height:6px;width:6px;border-radius:50%"></i>Freeform, each day</span><span><i class="dash"></i>Goal</span></div></div>
+        <div class="hl-key">${hlLine === "day" ? `<span><i style="background:var(--green)"></i>Template, each day</span><span>days under ${SM_DAY_MIN} template posts left out</span>` : `<span><i style="background:var(--green)"></i>Template, ${w}-day</span><span><i style="background:#6b7888"></i>Freeform, ${w}-day</span><span><i style="background:#1f6673;height:6px;width:6px;border-radius:50%"></i>Template, each day</span><span><i style="background:#4a5563;height:6px;width:6px;border-radius:50%"></i>Freeform, each day</span>`}<span><i class="dash"></i>Goal</span></div></div>
     </div>
     <div class="sm-card hl-tbl"><table>
       <thead><tr><th>Last ${w} days</th><th>Template</th><th>Freeform</th></tr></thead><tbody>
@@ -3798,11 +3810,21 @@ function hlDraw() {
   hlChart(document.getElementById("hl-gap"), { rows: roll, lo: ga.lo, hi: ga.hi, invert: true, ticks: ga.ticks, trend: true, tf: v => v > 0 ? "+" + dkFmt(v) : v < 0 ? "−" + dkFmt(-v) : "0:00", vf: v => { const r = Math.round(v); return r > 0 ? `${dkFmt(r)} behind` : r < 0 ? `${dkFmt(-r)} ahead` : "tied"; }, dotTip: nTip, series: [{ get: gGap, color: "var(--gap)", name: day ? "That day's median" : "7-day median" }] });
   if (H.templates && H.uses_templates !== false) {
     const td2 = H.templates.daily, o = w === 7 ? 3 : 6, t100 = [0, 25, 50, 75, 100], pf = v => v + "%";
-    hlChart(document.getElementById("hl-c1"), { rows: td2, lo: 0, hi: 100, ticks: t100, tf: pf, vf: hlPctX, goal: G.template_share, dots: r => r[1] + r[2] ? 100 * r[1] / (r[1] + r[2]) : null,
-      dotTip: r => r[1] + r[2] ? `That day: ${hlPctX(100 * r[1] / (r[1] + r[2]))} (${r[1]} of ${r[1] + r[2]} posts)` : "No posts that day",
+    // Each day: the line is that day's own value; days under SM_DAY_MIN posts are dropped so the line joins across them.
+    const sh = r => r[1] + r[2] ? 100 * r[1] / (r[1] + r[2]) : null, ue = r => r[9] ? 100 * r[10] / r[9] : null;
+    const tip1 = r => r[1] + r[2] ? `That day: ${hlPctX(sh(r))} (${r[1]} of ${r[1] + r[2]} posts)` : "No posts that day";
+    const tip2 = r => r[9] == null ? "" : ["Template", "Freeform"].map((t, k) => { const n = r[9 + 2 * k], u = r[10 + 2 * k]; return n ? `${t} that day: ${hlPctX(100 * u / n)} (${u} of ${n})` : `${t} that day: no posts`; }).join("<br>");
+    if (day) {
+      hlChart(document.getElementById("hl-c1"), { rows: td2.filter(r => r[1] + r[2] >= SM_DAY_MIN), lo: 0, hi: 100, ticks: t100, tf: pf, vf: hlPctX, goal: G.template_share, dotTip: tip1,
+        series: [{ get: sh, color: "var(--green)", name: "That day" }] });
+      hlChart(document.getElementById("hl-c2"), { rows: td2.filter(r => (r[9] || 0) >= SM_DAY_MIN), lo: 0, hi: 100, ticks: t100, tf: pf, vf: hlPctX, goal: G.template_unedited, dotTip: tip2,
+        series: [{ get: ue, color: "var(--green)", name: "Template, that day" }] });
+      return;
+    }
+    hlChart(document.getElementById("hl-c1"), { rows: td2, lo: 0, hi: 100, ticks: t100, tf: pf, vf: hlPctX, goal: G.template_share, dots: sh, dotTip: tip1,
       series: [{ get: r => r[o], color: "var(--green)", name: `${w}-day` }] });
-    hlChart(document.getElementById("hl-c2"), { rows: td2, lo: 0, hi: 100, ticks: t100, tf: pf, vf: hlPctX, goal: G.template_unedited, dots: [{ get: r => r[9] ? 100 * r[10] / r[9] : null, color: "#1f6673" }, { get: r => r[11] ? 100 * r[12] / r[11] : null, color: "#4a5563" }],
-      dotTip: r => r[9] == null ? "" : ["Template", "Freeform"].map((t, k) => { const n = r[9 + 2 * k], u = r[10 + 2 * k]; return n ? `${t} that day: ${hlPctX(100 * u / n)} (${u} of ${n})` : `${t} that day: no posts`; }).join("<br>"), series: [{ get: r => r[o + 1], color: "var(--green)", name: `Template, ${w}-day` }, { get: r => r[o + 2], color: "#6b7888", width: 1.5, name: `Freeform, ${w}-day` }] });
+    hlChart(document.getElementById("hl-c2"), { rows: td2, lo: 0, hi: 100, ticks: t100, tf: pf, vf: hlPctX, goal: G.template_unedited, dots: [{ get: ue, color: "#1f6673" }, { get: r => r[11] ? 100 * r[12] / r[11] : null, color: "#4a5563" }],
+      dotTip: tip2, series: [{ get: r => r[o + 1], color: "var(--green)", name: `Template, ${w}-day` }, { get: r => r[o + 2], color: "#6b7888", width: 1.5, name: `Freeform, ${w}-day` }] });
   }
 }
 // The previous Summary, now the first Details group: is each shipped change working, and the tickets behind each step.
