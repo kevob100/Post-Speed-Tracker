@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T06:10:48.135935+00:00",
+  "generated_at": "2026-12-12T20:30:04.302947+00:00",
   "window": {
     "from": "2026-11-12",
     "to": "2026-12-12",
@@ -8,11 +8,11 @@
   "opens_tracked_since": "2026-10-13",
   "paths": {
     "all": {
-      "posts": 1047,
+      "posts": 1042,
       "race": {
-        "n": 622,
-        "median_gap": 45,
-        "underdog_first_pct": 87.0,
+        "n": 630,
+        "median_gap": 44,
+        "underdog_first_pct": 86.0,
         "gaps": [
           -1759,
           -1407,
@@ -22,6 +22,7 @@
           -770,
           -505,
           -274,
+          -182,
           -161,
           -144,
           -142,
@@ -35,12 +36,15 @@
           -75,
           -70,
           -67,
+          -67,
           -58,
           -57,
           -56,
           -53,
+          -52,
           -51,
           -50,
+          -49,
           -46,
           -45,
           -45,
@@ -48,6 +52,7 @@
           -39,
           -39,
           -38,
+          -34,
           -30,
           -29,
           -28,
@@ -73,11 +78,13 @@
           -14,
           -14,
           -13,
+          -13,
           -12,
           -12,
           -12,
           -10,
           -9,
+          -7,
           -7,
           -7,
           -5,
@@ -147,6 +154,7 @@
           14,
           14,
           14,
+          15,
           15,
           15,
           15,
@@ -637,7 +645,7 @@
           1613,
           1687
         ],
-        "underdog_before_source_pct": 11.8,
+        "underdog_before_source_pct": 11.6,
         "before_source": {
           "n": 70,
           "monitor_had_earlier": 40,
@@ -646,15 +654,15 @@
       },
       "from_source": {
         "median": 82,
-        "n": 599
+        "n": 606
       }
     },
     "monitor": {
-      "posts": 795,
+      "posts": 791,
       "race": {
-        "n": 492,
-        "median_gap": 39,
-        "underdog_first_pct": 86.4,
+        "n": 497,
+        "median_gap": 38,
+        "underdog_first_pct": 85.7,
         "gaps": [
           -1759,
           -1407,
@@ -678,13 +686,16 @@
           -58,
           -57,
           -56,
+          -52,
           -51,
           -50,
+          -49,
           -45,
           -45,
           -39,
           -39,
           -38,
+          -34,
           -30,
           -29,
           -28,
@@ -709,6 +720,7 @@
           -12,
           -10,
           -9,
+          -7,
           -7,
           -7,
           -5,
@@ -767,6 +779,7 @@
           14,
           14,
           14,
+          15,
           15,
           15,
           15,
@@ -1149,7 +1162,7 @@
           1419,
           1613
         ],
-        "underdog_before_source_pct": 12.6,
+        "underdog_before_source_pct": 12.5,
         "before_source": {
           "n": 62,
           "monitor_had_earlier": 35,
@@ -1158,38 +1171,38 @@
       },
       "from_source": {
         "median": 76,
-        "n": 492
+        "n": 497
       },
       "steps": {
         "sent_to_monitor": {
           "median": 15,
-          "n": 859
+          "n": 855
         },
         "monitor_to_open": {
           "median": 37,
-          "n": 830
+          "n": 825
         },
         "open_to_x": {
           "median": 20,
-          "n": 830
+          "n": 825
         },
         "monitor_to_x": {
           "median": 66,
-          "n": 859
+          "n": 855
         },
         "split": true,
         "edited": {
-          "pct": 82.3,
-          "n": 859
+          "pct": 82.2,
+          "n": 855
         }
       }
     },
     "manual": {
-      "posts": 191,
+      "posts": 190,
       "race": {
-        "n": 103,
-        "median_gap": 68,
-        "underdog_first_pct": 87.4,
+        "n": 104,
+        "median_gap": 66,
+        "underdog_first_pct": 86.5,
         "gaps": [
           -130,
           -53,
@@ -1201,6 +1214,7 @@
           -23,
           -21,
           -18,
+          -13,
           -5,
           -4,
           0,
@@ -1295,7 +1309,7 @@
           1298,
           1687
         ],
-        "underdog_before_source_pct": 7.8,
+        "underdog_before_source_pct": 7.7,
         "before_source": {
           "n": 8,
           "monitor_had_earlier": 5,
@@ -1304,21 +1318,23 @@
       },
       "from_source": {
         "median": 116,
-        "n": 88
+        "n": 89
       },
       "add_line_to_x": {
-        "median": 44,
-        "n": 198
+        "median": 43,
+        "n": 197
       }
     },
     "other": {
       "posts": 61,
       "race": {
-        "n": 27,
-        "median_gap": 159,
-        "underdog_first_pct": 96.3,
+        "n": 29,
+        "median_gap": 154,
+        "underdog_first_pct": 89.7,
         "gaps": [
           -1052,
+          -182,
+          -67,
           7,
           26,
           28,
@@ -1348,12 +1364,12 @@
         ]
       },
       "from_source": {
-        "median": 246,
-        "n": 19
+        "median": 235,
+        "n": 20
       }
     },
     "manual_pct": 18.2,
-    "other_pct": 5.8
+    "other_pct": 5.9
   },
   "manual_weekly": [
     {
@@ -1430,9 +1446,9 @@
     },
     {
       "week": "2026-12-07",
-      "posts": 174,
-      "manual": 36,
-      "pct": 20.7
+      "posts": 184,
+      "manual": 37,
+      "pct": 20.1
     }
   ],
   "edits": {
@@ -2468,6 +2484,18 @@
           "median": 16,
           "n": 39
         }
+      },
+      {
+        "day": "2026-12-12",
+        "posts": 8,
+        "scored": 8,
+        "edited_pct": 87.5,
+        "change_pct": 40.4,
+        "stored_pct": 100.0,
+        "open_to_x": {
+          "median": 10,
+          "n": 6
+        }
       }
     ],
     "versions": [
@@ -2714,15 +2742,87 @@
       {
         "version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
         "first_day": "2026-12-08",
-        "last_day": "2026-12-11",
-        "posts": 148,
-        "scored": 148,
-        "edited_pct": 72.3,
-        "change_pct": 26.3,
+        "last_day": "2026-12-12",
+        "posts": 156,
+        "scored": 156,
+        "edited_pct": 73.1,
+        "change_pct": 27.0,
         "stored_pct": 100.0
       }
     ],
     "examples": [
+      {
+        "posted_at": "2026-12-12T19:39:02Z",
+        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.0,
+        "draft": "Rico Dowdle (concussion/illness) is listed as questionable for Monday's matchup with the Jaguars.\n\nVia @MikeDeFabo",
+        "posted": "Rico Dowdle (concussion/illness) is listed as questionable for Monday's matchup with the Jaguars.\n\nVia @MikeDeFabo"
+      },
+      {
+        "posted_at": "2026-12-12T18:38:20Z",
+        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.4224,
+        "draft": "Bhayshul Tuten (ankle) said he's \"feeling pretty good\" after returning to practice this week, but he isn't sure about his status for Monday against the Steelers.\n\nVia @_John_Shipley",
+        "posted": "Bhayshul Tuten (ankle/foot) said he is \"feeling pretty good\" but is unsure if he will play Monday against the Steelers.\n\nVia @_John_Shipley"
+      },
+      {
+        "posted_at": "2026-12-12T17:15:47Z",
+        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.5447,
+        "draft": "Parker Washington (shoulder) is on the field and participating during the portion of Saturday's practice open to the media.\n\nVia @Demetrius82",
+        "posted": "Parker Washington (shoulder) is practicing Saturday for a third straight day.\n\nVia @Demetrius82"
+      },
+      {
+        "posted_at": "2026-12-12T17:11:28Z",
+        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.45,
+        "draft": "Bhayshul Tuten (ankle) is not on the field for the portion of Saturday's practice open to the media.\n\nVia @Demetrius82",
+        "posted": "Bhayshul Tuten (ankle) was not spotted during the media-viewing portion of Saturday's practice.\n\nVia @Demetrius82"
+      },
+      {
+        "posted_at": "2026-12-12T17:08:08Z",
+        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.0674,
+        "draft": "Seth McGowan (hamstring) was downgraded to out for Sunday's game against the Eagles.\n\nVia @Colts",
+        "posted": "Seth McGowan (hamstring) has been downgraded to out for Sunday's game against the Eagles.\n\nVia @Colts"
+      },
+      {
+        "posted_at": "2026-12-12T15:35:02Z",
+        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
+        "manual": true,
+        "baseline_source": "stored",
+        "distance": 0.7687,
+        "draft": "Couldn't read the source (likely an image or video with no player details). Please write this one from the source.\n\nVia @ryanohalloran",
+        "posted": "Bhayshul Tuten (ankle/foot) is \"definitely close\" to playing, but head coach Liam Coen was \"noncommital\" about his status for Week 14.\n\nVia @ryanohalloran"
+      },
+      {
+        "posted_at": "2026-12-12T15:34:26Z",
+        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.4296,
+        "draft": "Parker Washington (shoulder) is \"definitely close\" to playing Monday against the Steelers, per head coach Liam Coen.\n\nVia @ryanohalloran",
+        "posted": "Parker Washington (shoulder) is \"definitely close\" to playing, but head coach Liam Coen was \"noncommital\" about his status for Week 14.\n\nVia @ryanohalloran"
+      },
+      {
+        "posted_at": "2026-12-12T15:28:05Z",
+        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.547,
+        "draft": "Brandon Aiyuk won't be activated from the Commanders' practice squad ahead of Sunday's game against the Texans, and the team will continue getting him ready before his season debut.\n\nVia @AdamSchefter",
+        "posted": "Brandon Aiyuk will not be elevated from the practice squad for Sunday’s game against the Texans.\n\nVia @AdamSchefter"
+      },
       {
         "posted_at": "2026-12-11T22:14:10Z",
         "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
@@ -3190,100 +3290,28 @@
         "distance": 0.4783,
         "draft": "Malik Nabers (heel) is back at practice Thursday.\n\nVia @Connor_J_Hughes",
         "posted": "Malik Nabers (heel) is practicing Thursday for a second straight day.\n\nVia @Connor_J_Hughes"
-      },
-      {
-        "posted_at": "2026-12-10T18:33:21Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.4412,
-        "draft": "Cam Skattebo (calf) is back at practice Thursday.\n\nVia @DDuggan21",
-        "posted": "Cam Skattebo (calf) is participating in Thursday's practice session.\n\nVia @DDuggan21"
-      },
-      {
-        "posted_at": "2026-12-10T18:30:28Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.4737,
-        "draft": "Kyle Pitts (foot) is not on the field for the portion of Thursday's practice open to the media.\n\nVia @ByDanielFlick",
-        "posted": "Kyle Pitts (foot) was not spotted during the media-viewing portion of Thursday's practice.\n\nVia @ByDanielFlick"
-      },
-      {
-        "posted_at": "2026-12-10T18:15:07Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
-        "manual": true,
-        "baseline_source": "stored",
-        "distance": 0.5392,
-        "draft": "Seth McGowan (hamstring) is not on the field for the portion of Thursday's practice open to the media.\n\nVia @JakeArthurNFL",
-        "posted": "Seth McGowan (hamstring) \"does not appear to be practicing\" Thursday.\n\nVia @JakeArthurNFL"
-      },
-      {
-        "posted_at": "2026-12-10T18:07:38Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
-        "manual": true,
-        "baseline_source": "stored",
-        "distance": 0.25,
-        "draft": "Matthew Golden (ankle) is back at practice Thursday.\n\nVia @mattschneidman",
-        "posted": "Matthew Golden (ankle) is practicing again Thursday.\n\nVia @mattschneidman"
-      },
-      {
-        "posted_at": "2026-12-10T18:06:07Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
-        "manual": true,
-        "baseline_source": "stored",
-        "distance": 0.5763,
-        "draft": "Christian Watson (ribs) is on the field and participating during the portion of Thursday's practice open to the media.\n\nVia @mattschneidman",
-        "posted": "Christian Watson (rib) is practicing Thursday for a second straight day.\n\nVia @mattschneidman"
-      },
-      {
-        "posted_at": "2026-12-10T18:00:39Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.4054,
-        "draft": "Harold Fannin Jr. (groin) is back at practice Thursday.\n\nVia @DanielOyefusi",
-        "posted": "Harold Fannin Jr. (groin) is participating in Thursday's practice session.\n\nVia @DanielOyefusi"
-      },
-      {
-        "posted_at": "2026-12-10T18:00:12Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.1495,
-        "draft": "Quinshon Judkins (concussion) is not on the field for the portion of Thursday's practice open to the media.\n\nVia @DanielOyefusi",
-        "posted": "Quinshon Judkins (concussion) was not spotted during the portion of Thursday's practice open to the media.\n\nVia @DanielOyefusi"
-      },
-      {
-        "posted_at": "2026-12-10T17:58:00Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v9_2026_12_08",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Ollie Gordon (ankle) is not practicing Thursday.\n\nVia @DavidFurones_",
-        "posted": "Ollie Gordon (ankle) is not practicing Thursday.\n\nVia @DavidFurones_"
       }
     ],
     "last30": {
-      "posts": 1023,
-      "scored": 1023,
-      "edited_pct": 80.8,
+      "posts": 1031,
+      "scored": 1031,
+      "edited_pct": 80.9,
       "change_pct": 32.1,
       "stored_pct": 100.0
     },
     "by_path": {
       "monitor": {
-        "posts": 832,
-        "scored": 832,
+        "posts": 839,
+        "scored": 839,
         "edited_pct": 82.5,
         "change_pct": 32.6,
         "stored_pct": 100.0
       },
       "manual": {
-        "posts": 191,
-        "scored": 191,
-        "edited_pct": 73.8,
-        "change_pct": 29.7,
+        "posts": 192,
+        "scored": 192,
+        "edited_pct": 74.0,
+        "change_pct": 29.9,
         "stored_pct": 100.0
       }
     },
@@ -3680,6 +3708,13 @@
         "drafted_by_template": 7,
         "posted_in_template_form": 5,
         "untouched": 9
+      },
+      {
+        "day": "2026-12-12",
+        "sampled": 8,
+        "drafted_by_template": 0,
+        "posted_in_template_form": 0,
+        "untouched": 1
       }
     ],
     "breakdown": {
@@ -4931,7 +4966,7 @@
       "key": false,
       "paths": {
         "all": {
-          "posts": 207,
+          "posts": 192,
           "race": {
             "n": 64,
             "median_gap": 38,
@@ -5015,7 +5050,7 @@
           }
         },
         "monitor": {
-          "posts": 152,
+          "posts": 142,
           "race": {
             "n": 51,
             "median_gap": 32,
@@ -5087,29 +5122,29 @@
           "steps": {
             "sent_to_monitor": {
               "median": 17,
-              "n": 162
+              "n": 151
             },
             "monitor_to_open": {
               "median": 39,
-              "n": 161
+              "n": 150
             },
             "open_to_x": {
               "median": 16,
-              "n": 161
+              "n": 150
             },
             "monitor_to_x": {
               "median": 66,
-              "n": 162
+              "n": 151
             },
             "split": true,
             "edited": {
-              "pct": 77.2,
-              "n": 162
+              "pct": 76.2,
+              "n": 151
             }
           }
         },
         "manual": {
-          "posts": 45,
+          "posts": 43,
           "race": {
             "n": 11,
             "median_gap": 51,
@@ -5140,11 +5175,11 @@
           },
           "add_line_to_x": {
             "median": 37,
-            "n": 45
+            "n": 43
           }
         },
         "other": {
-          "posts": 10,
+          "posts": 7,
           "race": {
             "n": 2,
             "median_gap": 260,
@@ -5159,8 +5194,8 @@
             "n": 1
           }
         },
-        "manual_pct": 21.7,
-        "other_pct": 4.8
+        "manual_pct": 22.4,
+        "other_pct": 3.6
       }
     },
     {
@@ -5575,15 +5610,20 @@
       "key": false,
       "paths": {
         "all": {
-          "posts": 55,
+          "posts": 65,
           "race": {
-            "n": 41,
-            "median_gap": 22,
-            "underdog_first_pct": 70.7,
+            "n": 49,
+            "median_gap": 15,
+            "underdog_first_pct": 61.2,
             "gaps": [
               -1052,
+              -182,
+              -67,
+              -52,
               -51,
+              -49,
               -46,
+              -34,
               -23,
               -22,
               -22,
@@ -5591,12 +5631,15 @@
               -18,
               -14,
               -13,
+              -13,
+              -7,
               -7,
               -4,
               1,
               1,
               12,
               14,
+              15,
               15,
               15,
               20,
@@ -5631,18 +5674,21 @@
             }
           },
           "from_source": {
-            "median": 83,
-            "n": 39
+            "median": 82,
+            "n": 46
           }
         },
         "monitor": {
-          "posts": 43,
+          "posts": 49,
           "race": {
-            "n": 35,
-            "median_gap": 24,
-            "underdog_first_pct": 74.3,
+            "n": 40,
+            "median_gap": 20,
+            "underdog_first_pct": 67.5,
             "gaps": [
+              -52,
               -51,
+              -49,
+              -34,
               -22,
               -22,
               -20,
@@ -5650,11 +5696,13 @@
               -14,
               -13,
               -7,
+              -7,
               -4,
               1,
               1,
               12,
               14,
+              15,
               15,
               20,
               21,
@@ -5686,42 +5734,43 @@
             }
           },
           "from_source": {
-            "median": 82,
-            "n": 35
+            "median": 80,
+            "n": 40
           },
           "steps": {
             "sent_to_monitor": {
               "median": 14,
-              "n": 50
+              "n": 57
             },
             "monitor_to_open": {
-              "median": 40,
-              "n": 48
+              "median": 35,
+              "n": 54
             },
             "open_to_x": {
               "median": 24,
-              "n": 48
+              "n": 54
             },
             "monitor_to_x": {
-              "median": 74,
-              "n": 50
+              "median": 70,
+              "n": 57
             },
             "split": true,
             "edited": {
-              "pct": 90.0,
-              "n": 50
+              "pct": 89.5,
+              "n": 57
             }
           }
         },
         "manual": {
-          "posts": 6,
+          "posts": 7,
           "race": {
-            "n": 3,
-            "median_gap": -23,
-            "underdog_first_pct": 33.3,
+            "n": 4,
+            "median_gap": -18,
+            "underdog_first_pct": 25.0,
             "gaps": [
               -46,
               -23,
+              -13,
               15
             ],
             "underdog_before_source_pct": 0.0,
@@ -5732,33 +5781,35 @@
             }
           },
           "from_source": {
-            "median": 98,
-            "n": 3
+            "median": 106,
+            "n": 4
           },
           "add_line_to_x": {
-            "median": 28,
-            "n": 7
+            "median": 34,
+            "n": 8
           }
         },
         "other": {
-          "posts": 6,
+          "posts": 9,
           "race": {
-            "n": 3,
-            "median_gap": 118,
-            "underdog_first_pct": 66.7,
+            "n": 5,
+            "median_gap": -67,
+            "underdog_first_pct": 40.0,
             "gaps": [
               -1052,
+              -182,
+              -67,
               118,
               266
             ]
           },
           "from_source": {
-            "median": 334,
-            "n": 1
+            "median": 194,
+            "n": 2
           }
         },
-        "manual_pct": 10.9,
-        "other_pct": 10.9
+        "manual_pct": 10.8,
+        "other_pct": 13.8
       }
     }
   ],
@@ -37926,6 +37977,83 @@
       "total": 54,
       "edited": "yes",
       "src": "https://x.com/sarahbarshop/status/2131512669559751116"
+    },
+    "2131773090078015953": {
+      "hand": false,
+      "monitor": 14,
+      "open": 18,
+      "post": 11,
+      "draft": 13,
+      "wait": 5,
+      "total": 43,
+      "edited": "yes",
+      "src": "https://x.com/AdamSchefter/status/2131772910193016996"
+    },
+    "2131774685301952565": {
+      "hand": false,
+      "monitor": 19,
+      "open": 303,
+      "post": null,
+      "draft": 18,
+      "wait": 285,
+      "total": 142,
+      "edited": "yes",
+      "src": "https://x.com/ryanohalloran/status/2131774089878700404"
+    },
+    "2131774837194449060": {
+      "hand": true,
+      "monitor": null,
+      "open": null,
+      "post": 1210,
+      "draft": 6,
+      "wait": 1,
+      "total": 1217,
+      "edited": "yes",
+      "src": null
+    },
+    "2131798265972523470": {
+      "hand": false,
+      "monitor": 14,
+      "open": 22,
+      "post": 7,
+      "draft": 9,
+      "wait": 13,
+      "total": 43,
+      "edited": "yes",
+      "src": "https://x.com/Colts/status/2131798085382836388"
+    },
+    "2131800191145492586": {
+      "hand": false,
+      "monitor": 16,
+      "open": 16,
+      "post": 9,
+      "draft": 11,
+      "wait": 5,
+      "total": 41,
+      "edited": "yes",
+      "src": "https://x.com/Demetrius82/status/2131800018789023841"
+    },
+    "2131820967663968669": {
+      "hand": false,
+      "monitor": 11,
+      "open": 25,
+      "post": 34,
+      "draft": 10,
+      "wait": 15,
+      "total": 70,
+      "edited": "yes",
+      "src": "https://x.com/_John_Shipley/status/2131820675258286558"
+    },
+    "2131836243008745937": {
+      "hand": false,
+      "monitor": 22,
+      "open": 47,
+      "post": 10,
+      "draft": 13,
+      "wait": 34,
+      "total": 79,
+      "edited": "no",
+      "src": "https://x.com/MikeDeFabo/status/2131835910736253026"
     }
   },
   "sheets": [
@@ -37980,25 +38108,25 @@
   "summary": {
     "margin": {
       "last30": {
-        "n": 626,
-        "median": 45,
-        "rw_first_pct": 3.4,
-        "tie_pct": 55.4,
-        "ud_first_pct": 41.2,
-        "ud_mid_pct": 34.8,
-        "ud_blowout_pct": 6.4,
-        "rw_early_n": 82,
+        "n": 634,
+        "median": 44,
+        "rw_first_pct": 3.6,
+        "tie_pct": 55.7,
+        "ud_first_pct": 40.7,
+        "ud_mid_pct": 34.4,
+        "ud_blowout_pct": 6.3,
+        "rw_early_n": 73,
         "ud_early_n": 16
       },
       "prior30": {
-        "n": 676,
-        "median": 85,
+        "n": 674,
+        "median": 84,
         "rw_first_pct": 1.5,
-        "tie_pct": 36.7,
-        "ud_first_pct": 61.8,
+        "tie_pct": 36.8,
+        "ud_first_pct": 61.7,
         "ud_mid_pct": 47.6,
-        "ud_blowout_pct": 14.2,
-        "rw_early_n": 77,
+        "ud_blowout_pct": 14.1,
+        "rw_early_n": 86,
         "ud_early_n": 34
       },
       "rolling": [
@@ -38634,10 +38762,10 @@
         ],
         [
           "2026-12-12",
-          42,
-          45,
-          null,
-          0
+          39,
+          44,
+          -42,
+          8
         ]
       ]
     },
@@ -38686,11 +38814,11 @@
       "on": {
         "arrival": {
           "median": 15,
-          "n": 1756
+          "n": 1763
         },
         "margin": {
-          "median": 68,
-          "n": 1398
+          "median": 67,
+          "n": 1406
         }
       },
       "off": {
@@ -38727,7 +38855,7 @@
             },
             "after": {
               "value": 15,
-              "n": 1756,
+              "n": 1763,
               "unit": "s"
             }
           }
@@ -38755,7 +38883,7 @@
             },
             "after": {
               "value": 15,
-              "n": 1544,
+              "n": 1551,
               "unit": "s"
             }
           },
@@ -38772,8 +38900,8 @@
               "unit": "s"
             },
             "after": {
-              "value": 62,
-              "n": 1170,
+              "value": 61,
+              "n": 1178,
               "unit": "s"
             }
           }
@@ -38945,8 +39073,8 @@
               "unit": "%"
             },
             "after": {
-              "value": 19.9,
-              "n": 1917,
+              "value": 19.8,
+              "n": 1927,
               "unit": "%"
             }
           },
@@ -38964,7 +39092,7 @@
             },
             "after": {
               "value": 60,
-              "n": 1150,
+              "n": 1158,
               "unit": "s"
             }
           }
@@ -39025,7 +39153,7 @@
         "covers": [],
         "label": "Live editor page (no 10s refresh)",
         "live": "2026-10-16T19:20:00",
-        "days_since": 56,
+        "days_since": 57,
         "too_soon": false,
         "metrics": [
           {
@@ -39041,8 +39169,8 @@
               "unit": "s"
             },
             "after": {
-              "value": 46,
-              "n": 1557,
+              "value": 45,
+              "n": 1563,
               "unit": "s"
             }
           }
@@ -39050,7 +39178,7 @@
       }
     ],
     "roadmap": {
-      "fetched_at": "2026-12-12T06:10:47.618748+00:00",
+      "fetched_at": "2026-12-12T20:30:03.944316+00:00",
       "steps": [
         {
           "step": "s1",
@@ -39415,7 +39543,7 @@
     "initiative": {
       "root": "RD-8314",
       "label": "Breaking News AI",
-      "fetched_at": "2026-12-12T06:10:47.618748+00:00",
+      "fetched_at": "2026-12-12T20:30:03.944316+00:00",
       "url": "https://gdcgroup.atlassian.net/browse/RD-8314",
       "assignee": "Matthew Kulina",
       "sprints": [
@@ -46921,14 +47049,54 @@
         "since": {
           "start": "2026-11-16",
           "label": "Send as-is",
-          "judged": 298,
+          "judged": 302,
           "edited": 483,
           "template": 68,
-          "wrong_match": 60,
-          "style": 169,
+          "wrong_match": 61,
+          "style": 172,
           "other": 1
         },
         "posts": [
+          {
+            "posted_at": "2026-12-12T17:15:47Z",
+            "template": "catalog",
+            "template_case": "sighting/participating",
+            "manual": false,
+            "draft": "Parker Washington (shoulder) is on the field and participating during the portion of Saturday's practice open to the media.\n\nVia @Demetrius82",
+            "posted": "Parker Washington (shoulder) is practicing Saturday for a third straight day.\n\nVia @Demetrius82",
+            "reason": "style",
+            "why": "Editor reworded participation detail to 'third straight day' phrasing."
+          },
+          {
+            "posted_at": "2026-12-12T17:11:28Z",
+            "template": "catalog",
+            "template_case": "sighting/not_seen",
+            "manual": false,
+            "draft": "Bhayshul Tuten (ankle) is not on the field for the portion of Saturday's practice open to the media.\n\nVia @Demetrius82",
+            "posted": "Bhayshul Tuten (ankle) was not spotted during the media-viewing portion of Saturday's practice.\n\nVia @Demetrius82",
+            "reason": "style",
+            "why": "Reworded 'is not on the field for the portion open to media' to 'was not spotted during the media-viewing portion'"
+          },
+          {
+            "posted_at": "2026-12-12T17:08:08Z",
+            "template": "catalog",
+            "template_case": "designation/ruled_out",
+            "manual": false,
+            "draft": "Seth McGowan (hamstring) was downgraded to out for Sunday's game against the Eagles.\n\nVia @Colts",
+            "posted": "Seth McGowan (hamstring) has been downgraded to out for Sunday's game against the Eagles.\n\nVia @Colts",
+            "reason": "style",
+            "why": "Changed 'was downgraded' to 'has been downgraded'."
+          },
+          {
+            "posted_at": "2026-12-12T15:34:26Z",
+            "template": "catalog",
+            "template_case": "outlook/play",
+            "manual": false,
+            "draft": "Parker Washington (shoulder) is \"definitely close\" to playing Monday against the Steelers, per head coach Liam Coen.\n\nVia @ryanohalloran",
+            "posted": "Parker Washington (shoulder) is \"definitely close\" to playing, but head coach Liam Coen was \"noncommital\" about his status for Week 14.\n\nVia @ryanohalloran",
+            "reason": "wrong_match",
+            "why": "Draft says 'Monday against the Steelers'; post says 'noncommittal' and 'Week 14', changing the status meaning"
+          },
           {
             "posted_at": "2026-12-11T22:14:10Z",
             "template": "practice_report",
