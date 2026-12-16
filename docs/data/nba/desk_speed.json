@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T06:09:32.496780+00:00",
+  "generated_at": "2026-12-16T15:53:43.530917+00:00",
   "window": {
     "from": "2026-11-16",
     "to": "2026-12-16",
@@ -8,9 +8,9 @@
   "opens_tracked_since": "2026-10-13",
   "paths": {
     "all": {
-      "posts": 639,
+      "posts": 640,
       "race": {
-        "n": 593,
+        "n": 594,
         "median_gap": 163,
         "underdog_first_pct": 97.3,
         "gaps": [
@@ -367,6 +367,7 @@
           189,
           189,
           189,
+          189,
           190,
           190,
           191,
@@ -608,23 +609,23 @@
           3827,
           4403
         ],
-        "underdog_before_source_pct": 33.4,
+        "underdog_before_source_pct": 33.5,
         "before_source": {
-          "n": 197,
+          "n": 198,
           "monitor_had_earlier": 51,
-          "monitor_never_had": 146
+          "monitor_never_had": 147
         }
       },
       "from_source": {
-        "median": 140,
-        "n": 448
+        "median": 139,
+        "n": 449
       }
     },
     "monitor": {
-      "posts": 405,
+      "posts": 406,
       "race": {
-        "n": 373,
-        "median_gap": 161,
+        "n": 374,
+        "median_gap": 162,
         "underdog_first_pct": 96.8,
         "gaps": [
           -2503,
@@ -851,6 +852,7 @@
           188,
           188,
           189,
+          189,
           190,
           191,
           191,
@@ -1001,38 +1003,38 @@
           3827,
           4403
         ],
-        "underdog_before_source_pct": 50.4,
+        "underdog_before_source_pct": 50.5,
         "before_source": {
-          "n": 188,
+          "n": 189,
           "monitor_had_earlier": 49,
-          "monitor_never_had": 139
+          "monitor_never_had": 140
         }
       },
       "from_source": {
-        "median": 130,
-        "n": 373
+        "median": 132,
+        "n": 374
       },
       "steps": {
         "sent_to_monitor": {
           "median": 14,
-          "n": 449
+          "n": 450
         },
         "monitor_to_open": {
-          "median": 103,
-          "n": 448
+          "median": 102,
+          "n": 449
         },
         "open_to_x": {
           "median": 16,
-          "n": 448
+          "n": 449
         },
         "monitor_to_x": {
           "median": 124,
-          "n": 449
+          "n": 450
         },
         "split": true,
         "edited": {
           "pct": 68.4,
-          "n": 449
+          "n": 450
         }
       }
     },
@@ -1294,7 +1296,7 @@
         "n": 0
       }
     },
-    "manual_pct": 36.2,
+    "manual_pct": 36.1,
     "other_pct": 0.5
   },
   "manual_weekly": [
@@ -1348,9 +1350,9 @@
     },
     {
       "week": "2026-12-14",
-      "posts": 63,
+      "posts": 64,
       "manual": 36,
-      "pct": 57.1
+      "pct": 56.2
     }
   ],
   "edits": {
@@ -2050,6 +2052,18 @@
           "median": 14,
           "n": 18
         }
+      },
+      {
+        "day": "2026-12-16",
+        "posts": 1,
+        "scored": 1,
+        "edited_pct": 100.0,
+        "change_pct": 59.5,
+        "stored_pct": 100.0,
+        "open_to_x": {
+          "median": 51,
+          "n": 1
+        }
       }
     ],
     "versions": [
@@ -2146,15 +2160,24 @@
       {
         "version": "generate_v41_2026_11_06",
         "first_day": "2026-11-07",
-        "last_day": "2026-12-15",
-        "posts": 981,
-        "scored": 981,
+        "last_day": "2026-12-16",
+        "posts": 982,
+        "scored": 982,
         "edited_pct": 74.7,
         "change_pct": 21.9,
         "stored_pct": 100.0
       }
     ],
     "examples": [
+      {
+        "posted_at": "2026-12-16T15:03:31Z",
+        "generate_prompt_version": "generate_v41_2026_11_06",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.5952,
+        "draft": "Stephen Curry (elbow) is questionable for Wednesday.\n\nVia @FantasyLabsNBA",
+        "posted": "Stephen Curry (right elbow inflammation/soreness) has been downgraded to questionable for Wednesday's game against the Pacers.\n\nVia @NBA"
+      },
       {
         "posted_at": "2026-12-15T23:31:20Z",
         "generate_prompt_version": "generate_v41_2026_11_06",
@@ -2685,30 +2708,21 @@
         "distance": 0.1696,
         "draft": "Jalen Duren (right hamstring strain, left ankle sprain) is doubtful for Monday against the Nets.\n\nVia @NBA",
         "posted": "Jalen Duren (right hamstring strain/left ankle sprain) is listed as doubtful for Monday's game against the Nets.\n\nVia @NBA"
-      },
-      {
-        "posted_at": "2026-12-14T18:01:53Z",
-        "generate_prompt_version": "",
-        "manual": true,
-        "baseline_source": "stored",
-        "distance": 0.0642,
-        "draft": "Trey Murphy (bilateral patellar tendinopathy injury management) is out for Monday against the Pistons.\n\nVia @NBA",
-        "posted": "Trey Murphy (bilateral patellar tendinopathy injury management) is out for Monday's game against the Pistons.\n\nVia @NBA"
       }
     ],
     "last30": {
-      "posts": 704,
-      "scored": 704,
-      "edited_pct": 75.1,
+      "posts": 705,
+      "scored": 705,
+      "edited_pct": 75.2,
       "change_pct": 21.4,
       "stored_pct": 100.0
     },
     "by_path": {
       "monitor": {
-        "posts": 432,
-        "scored": 432,
+        "posts": 433,
+        "scored": 433,
         "edited_pct": 68.8,
-        "change_pct": 18.9,
+        "change_pct": 19.0,
         "stored_pct": 100.0
       },
       "manual": {
@@ -3014,6 +3028,13 @@
         "drafted_by_template": 0,
         "posted_in_template_form": 0,
         "untouched": 9
+      },
+      {
+        "day": "2026-12-16",
+        "sampled": 1,
+        "drafted_by_template": 0,
+        "posted_in_template_form": 0,
+        "untouched": 0
       }
     ]
   },
@@ -3344,10 +3365,10 @@
       "key": true,
       "paths": {
         "all": {
-          "posts": 114,
+          "posts": 115,
           "race": {
-            "n": 109,
-            "median_gap": 165,
+            "n": 110,
+            "median_gap": 166,
             "underdog_first_pct": 98.2,
             "gaps": [
               -51,
@@ -3417,6 +3438,7 @@
               184,
               188,
               188,
+              189,
               190,
               191,
               194,
@@ -3460,23 +3482,23 @@
               3827,
               4403
             ],
-            "underdog_before_source_pct": 39.4,
+            "underdog_before_source_pct": 40.0,
             "before_source": {
-              "n": 43,
+              "n": 44,
               "monitor_had_earlier": 12,
-              "monitor_never_had": 31
+              "monitor_never_had": 32
             }
           },
           "from_source": {
-            "median": 139,
-            "n": 87
+            "median": 137,
+            "n": 88
           }
         },
         "monitor": {
-          "posts": 78,
+          "posts": 79,
           "race": {
-            "n": 74,
-            "median_gap": 162,
+            "n": 75,
+            "median_gap": 165,
             "underdog_first_pct": 97.3,
             "gaps": [
               -51,
@@ -3526,6 +3548,7 @@
               184,
               188,
               188,
+              189,
               191,
               194,
               194,
@@ -3554,38 +3577,38 @@
               3827,
               4403
             ],
-            "underdog_before_source_pct": 55.4,
+            "underdog_before_source_pct": 56.0,
             "before_source": {
-              "n": 41,
+              "n": 42,
               "monitor_had_earlier": 12,
-              "monitor_never_had": 29
+              "monitor_never_had": 30
             }
           },
           "from_source": {
-            "median": 126,
-            "n": 74
+            "median": 129,
+            "n": 75
           },
           "steps": {
             "sent_to_monitor": {
               "median": 14,
-              "n": 83
+              "n": 84
             },
             "monitor_to_open": {
-              "median": 101,
-              "n": 83
+              "median": 100,
+              "n": 84
             },
             "open_to_x": {
-              "median": 15,
-              "n": 83
+              "median": 16,
+              "n": 84
             },
             "monitor_to_x": {
-              "median": 124,
-              "n": 83
+              "median": 122,
+              "n": 84
             },
             "split": true,
             "edited": {
-              "pct": 65.1,
-              "n": 83
+              "pct": 65.5,
+              "n": 84
             }
           }
         },
@@ -3661,7 +3684,7 @@
             "n": 0
           }
         },
-        "manual_pct": 31.6,
+        "manual_pct": 31.3,
         "other_pct": 0.0
       }
     },
@@ -18237,13 +18260,24 @@
       "total": 76,
       "edited": "yes",
       "src": "https://x.com/mattgzman/status/2132981547150328296"
+    },
+    "2133216457555157062": {
+      "hand": false,
+      "monitor": 13,
+      "open": 69,
+      "post": 51,
+      "draft": 11,
+      "wait": 58,
+      "total": 133,
+      "edited": "yes",
+      "src": "https://x.com/FantasyLabsNBA/status/2133215898508882106"
     }
   },
   "sheets": [],
   "summary": {
     "margin": {
       "last30": {
-        "n": 593,
+        "n": 594,
         "median": 163,
         "rw_first_pct": 0.5,
         "tie_pct": 12.1,
@@ -18897,23 +18931,23 @@
         ],
         [
           "2026-12-16",
-          177,
+          178,
           160,
-          null,
-          0
+          189,
+          1
         ]
       ]
     },
     "turbo": null,
     "changes": [],
     "roadmap": {
-      "fetched_at": "2026-12-16T06:09:32.159288+00:00",
+      "fetched_at": "2026-12-16T15:53:43.157465+00:00",
       "steps": []
     },
     "initiative": {
       "root": "RD-8315",
       "label": "Breaking News AI: NBA",
-      "fetched_at": "2026-12-16T06:09:32.159288+00:00",
+      "fetched_at": "2026-12-16T15:53:43.157465+00:00",
       "url": "https://gdcgroup.atlassian.net/browse/RD-8315",
       "assignee": "Matthew Kulina",
       "sprints": [
@@ -18962,8 +18996,8 @@
               "key": "RD-8575",
               "summary": "NBA Injury Report: Prefill Injury Status From the Official Report",
               "type": "Story",
-              "status": "Ready for Work",
-              "category": "new",
+              "status": "In Progress",
+              "category": "indeterminate",
               "assignee": "Matthew Kulina",
               "priority": "High",
               "resolved": null,
