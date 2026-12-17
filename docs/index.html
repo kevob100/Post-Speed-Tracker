@@ -494,6 +494,11 @@
   .pagetabs button:hover { color: var(--text); }
   .pagetabs button.on { color: var(--text); border-bottom-color: var(--accent); }
   .pagetabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  /* Five tabs (six with Review) on a phone: tighter tabs, and the row scrolls sideways rather than running off the page. */
+  .pagetabs { overflow-x: auto; scrollbar-width: none; }
+  .pagetabs::-webkit-scrollbar { display: none; }
+  .pagetabs button { flex: none; white-space: nowrap; }
+  @media (max-width: 480px) { .pagetabs button { padding: 10px 7px; font-size: 14px; } }
   #sum, #sum-old { --s1: #8fdbe6; --s2a: #f778ba; --s2: #b392f0; --s3: #2f81f7; --hand: #a7b4c2; --good: #4fbf8a; }
   #sum, #sum-old { display: none; }
   body.sp-sum #sum, body.sp-det #sum-old { display: block; }
@@ -529,6 +534,26 @@
   body.sp-aud #audience-top { display: block; }
   body.sp-aud .wrap > :not(#pagetabs):not(#audience-top) { display: none !important; }
   body.sp-road .wrap > :not(#pagetabs):not(#road) { display: none !important; }
+  /* Notes tab: step 4, our tweet on X to the player note sent. Our own speed, so it sits apart from the race on Speed. */
+  #notes { display: none; --s4: #b5e853; --good: #4fbf8a; }
+  body.sp-note #notes { display: block; }
+  body.sp-note .wrap > :not(#pagetabs):not(#notes) { display: none !important; }
+  #notes > h3.hl-h:first-child { margin-top: 6px; }
+  .nt-g2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; }
+  .nt-g2 > .sm-card { min-width: 0; }
+  .nt-big { font-size: 40px; font-weight: 700; line-height: 1; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+  table.nt-stats { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 14px; font-size: 13px; }
+  table.nt-stats td { padding: 7px 0; border-top: 1px solid var(--line); border-bottom: 0; vertical-align: baseline; white-space: normal; }
+  table.nt-stats td:first-child { width: 56%; color: var(--muted); }
+  table.nt-stats td:last-child { text-align: right; font-variant-numeric: tabular-nums; padding-left: 12px; }
+  table.nt-stats td .hl-vs { white-space: nowrap; }
+  table.nt-days { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.nt-days th, table.nt-days td { padding: 6px 10px; border-top: 1px solid var(--line); border-bottom: 0; text-align: right; white-space: nowrap; }
+  table.nt-days thead th { border-top: 0; color: var(--muted); font-weight: 600; font-size: 12px; }
+  table.nt-days :is(th, td):first-child { text-align: left; }
+  table.nt-days .wd { color: var(--muted); display: inline-block; width: 34px; }
+  @media (max-width: 900px) { .nt-g2 { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { table.nt-days th, table.nt-days td { padding: 6px 5px; } table.nt-days .wd { width: 30px; } }
   .rm-head h2 { font-size: 20px; margin: 0 0 4px; } .rm-head p { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
   .rm-sprints { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 18px; }
   .rm-sp .n { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
@@ -543,8 +568,8 @@
   .rm-list { list-style: none; padding: 0; margin: 6px 0 0; }
   .rm-list li { display: grid; grid-template-columns: auto auto 1fr; gap: 8px; align-items: baseline; padding: 5px 0; border-top: 1px solid var(--line); font-size: 13px; }
   .rm-list li:first-child { border-top: 0; }
-  :is(#sum, #sum-old) .lbl, #det-cols .lbl { font-size: 12px; color: var(--muted); }
-  :is(#sum, #sum-old) .up, #det-cols .up { color: var(--good, #4fbf8a); } :is(#sum, #sum-old) .worse { color: #f0a070; }
+  :is(#sum, #sum-old, #notes) .lbl, #det-cols .lbl { font-size: 12px; color: var(--muted); }
+  :is(#sum, #sum-old, #notes) .up, #det-cols .up { color: var(--good, #4fbf8a); } :is(#sum, #sum-old, #notes) .worse { color: #f0a070; }
   .sm-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; }
   @media (max-width: 900px) { .sm-top { grid-template-columns: minmax(0, 1fr); } }
   .sm-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
@@ -562,8 +587,8 @@
   .sm-mode { margin-top: 10px; }
   #edits .sm-mode { margin: 4px 0 10px; }
   .sm-mode button { padding: 4px 10px; }
-  :is(#sum, #sum-old) svg, #det-cols svg { display: block; width: 100%; height: auto; overflow: visible; }
-  :is(#sum, #sum-old) svg text { font-size: 11px; font-variant-numeric: tabular-nums; }
+  :is(#sum, #sum-old, #notes) svg, #det-cols svg { display: block; width: 100%; height: auto; overflow: visible; }
+  :is(#sum, #sum-old, #notes) svg text { font-size: 11px; font-variant-numeric: tabular-nums; }
   .sm-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
   @media (max-width: 900px) { .sm-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .sm-cols { grid-template-columns: minmax(0, 1fr); } }
@@ -592,9 +617,9 @@
   .hl-goal { font-size: 14px; font-weight: 400; color: var(--muted); }
   .hl-d { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
   .hl-vs { color: var(--muted); }
-  #sum svg.hl-chart { width: 100%; height: 180px; margin-top: 10px; }
+  :is(#sum, #notes) svg.hl-chart { width: 100%; height: 180px; margin-top: 10px; }
   #sum svg.hl-chart.sm { height: 160px; }
-  #sum svg.hl-chart text { font-size: 10.5px; }
+  :is(#sum, #notes) svg.hl-chart text { font-size: 10.5px; }
   .hl-foot { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--panel2); }
   .hl-key i.hl-trend-key { background: none !important; border-top: 1.5px dashed var(--muted); height: 0; opacity: .7; }
   .hl-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin-top: 6px; }
@@ -605,8 +630,8 @@
   .hl-why .hl-wk .hl-tbar { margin: 0; height: 8px; }
   @media (max-width: 560px) { .hl-wk { grid-template-columns: 1fr; gap: 2px; } }
   .hl-key i.dash { height: 0; border-top: 2px dashed var(--good); }
-  #sum h3.hl-h { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; margin: 30px 0 2px; }
-  #sum .hl-sub { margin: 0 0 12px; font-size: 13px; }
+  :is(#sum, #notes) h3.hl-h { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; margin: 30px 0 2px; }
+  :is(#sum, #notes) .hl-sub { margin: 0 0 12px; font-size: 13px; }
   .hl-chain { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; }
   .hl-link { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
   .hl-link.end { background: var(--panel2); border-color: #3a4654; }
@@ -803,9 +828,10 @@
 
   <!-- Per-sport views (shown when a single sport is selected) -->
   <div class="pagetabs hidden" id="pagetabs" role="tablist" aria-label="Report">
-    <button type="button" role="tab" data-t="sum">Speed</button><button type="button" role="tab" data-t="det">Details</button><button type="button" role="tab" data-t="road">Roadmap</button><button type="button" role="tab" data-t="aud" id="pt-aud" class="hidden">Audience</button><button type="button" role="tab" data-t="rev" id="pt-rev" class="hidden">Review</button>
+    <button type="button" role="tab" data-t="sum">Speed</button><button type="button" role="tab" data-t="note" id="pt-note" class="hidden">Notes</button><button type="button" role="tab" data-t="det">Details</button><button type="button" role="tab" data-t="road">Roadmap</button><button type="button" role="tab" data-t="aud" id="pt-aud" class="hidden">Audience</button><button type="button" role="tab" data-t="rev" id="pt-rev" class="hidden">Review</button>
   </div>
   <section id="sum" aria-label="Summary"></section>
+  <section id="notes" aria-label="Notes"></section>
   <section id="road" aria-label="Roadmap"></section>
   <section id="rev" aria-label="Template review"></section>
   <section id="audience-top" class="hidden"></section>
@@ -987,7 +1013,7 @@ function setMode(isAll) {
   document.getElementById("view-all").classList.toggle("hidden", !isAll);
   document.getElementById("kpis").classList.toggle("hidden", isAll);
   document.getElementById("trend").classList.toggle("hidden", isAll);
-  if (isAll) { document.body.classList.remove("sp-sum", "sp-det", "sp-road", "sp-rev"); document.getElementById("pagetabs").classList.add("hidden"); document.getElementById("desk").classList.add("hidden"); document.getElementById("credits").classList.add("hidden"); document.getElementById("edits").classList.add("hidden"); document.getElementById("day").classList.add("hidden"); }
+  if (isAll) { document.body.classList.remove("sp-sum", "sp-note", "sp-det", "sp-road", "sp-rev"); document.getElementById("pagetabs").classList.add("hidden"); document.getElementById("desk").classList.add("hidden"); document.getElementById("credits").classList.add("hidden"); document.getElementById("edits").classList.add("hidden"); document.getElementById("day").classList.add("hidden"); }
   document.getElementById("tabs-wrap").classList.toggle("hidden", isAll);
   applyTopMode();
   if (isAll) {
@@ -2801,6 +2827,7 @@ function init() {
   renderEdits();
   renderCredits();
   renderSummary();
+  renderNotes();
   renderSummaryOld();
   renderRoad();
   renderDetCols();
@@ -4031,10 +4058,14 @@ function applySpeedTab() {
   const revOk = state.sport === "nfl" && typeof window.reviewTabAllowed === "function" && window.reviewTabAllowed();
   document.getElementById("pt-rev").classList.toggle("hidden", !revOk);
   if (revOk && window.reviewRequested() && !state.revHashSeen) { state.revHashSeen = true; state.speedTab = "rev"; }
-  const tab = ["sum", "det", "road"].concat(hasAud ? ["aud"] : [], revOk ? ["rev"] : []).includes(state.speedTab) ? state.speedTab : "sum";
+  // Notes: step 4 (X post to note sent), offered once the sport has enough notes to show (NFL; NBA notes aren't sent through News Admin yet).
+  const hasNote = on && notesReady();
+  document.getElementById("pt-note").classList.toggle("hidden", !hasNote);
+  const tab = ["sum", "det", "road"].concat(hasNote ? ["note"] : [], hasAud ? ["aud"] : [], revOk ? ["rev"] : []).includes(state.speedTab) ? state.speedTab : "sum";
   const wantPage = on && tab === "aud" ? "audience" : "speed";
   if (state.page !== wantPage) { state.page = wantPage; applyTopMode(); }
   document.body.classList.toggle("sp-sum", on && tab === "sum");
+  document.body.classList.toggle("sp-note", on && tab === "note");
   document.body.classList.toggle("sp-det", on && tab === "det");
   document.body.classList.toggle("sp-road", on && tab === "road");
   document.body.classList.toggle("sp-rev", on && tab === "rev");
@@ -4049,11 +4080,51 @@ function applySpeedTab() {
       try { localStorage.setItem("pst-tab", b.dataset.t); } catch (e) { /* private window */ }
       applySpeedTab(); window.scrollTo(0, 0);
       // Charts measure their panel, so redraw whatever just became visible.
-      if (state.speedTab === "sum") renderSummary(); else if (state.speedTab === "aud") renderAudience(); else if (state.speedTab === "road") renderRoad(); else if (state.speedTab === "rev") { /* applySpeedTab rendered it */ } else { renderSummaryOld(); renderTrend(); renderDay(); renderDesk(); renderEdits(); updateTabFade(); }
+      if (state.speedTab === "sum") renderSummary(); else if (state.speedTab === "note") renderNotes(); else if (state.speedTab === "aud") renderAudience(); else if (state.speedTab === "road") renderRoad(); else if (state.speedTab === "rev") { /* applySpeedTab rendered it */ } else { renderSummaryOld(); renderTrend(); renderDay(); renderDesk(); renderEdits(); updateTabFade(); }
     };
   });
 }
-addEventListener("resize", () => { clearTimeout(window._smResize); window._smResize = setTimeout(() => { if (!state.desk) return; if (document.body.classList.contains("sp-sum")) renderSummary(); else if (document.body.classList.contains("sp-det")) renderSummaryOld(); }, 150); });
+addEventListener("resize", () => { clearTimeout(window._smResize); window._smResize = setTimeout(() => { if (!state.desk) return; if (document.body.classList.contains("sp-sum")) renderSummary(); else if (document.body.classList.contains("sp-note")) renderNotes(); else if (document.body.classList.contains("sp-det")) renderSummaryOld(); }, 150); });
+
+// ---------------------------------------------------------------- Notes
+// Step 4: from our tweet on X to the player note sent to RotoWire (desk_speed.json -> notes, src/notes.py).
+// Our own speed: Underdog doesn't post player notes, so it has its own tab and Speed stays about the race.
+function notesReady() { const N = state.desk && state.desk.notes; return !!(N && N.cur && N.cur.n >= (N.roll_min || 20)); }
+function renderNotes() {
+  const host = document.getElementById("notes");
+  if (!host) return;
+  if (!notesReady()) { host.innerHTML = ""; return; }
+  const N = state.desk.notes, c = N.cur, p = N.prior, hd = c.handoff || {};
+  const first = N.daily.find(r => r[3] > 0), since = first ? smDay(first[0]) : "";
+  const wd = iso => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(iso + "T12:00:00Z").getUTCDay()];
+  const stats = [
+    ["Middle half of notes", `${dkFmt(c.p25)} to ${dkFmt(c.p75)}`],
+    ["Slowest 5%", `${dkFmt(c.p95)} or longer`],
+    [`Took more than ${N.slow_minutes} min`, `${c.slow} of ${c.n} notes`],
+    hd.known ? ["Sent by someone other than the tweet's editor", `${Math.round(100 * hd.other / hd.known)}% (${hd.other} of ${hd.known})`] : null,
+    ["On X with no note sent", `${c.no_note} of ${c.posted} posts${p.posted ? ` <span class="hl-vs">(was ${p.no_note} of ${p.posted})</span>` : ""}`],
+  ].filter(Boolean);
+  const days = N.daily.slice(-14).reverse().map(([d, dm, roll, n]) => `<tr><td><span class="wd">${wd(d)}</span>${smDay(d)}</td><td>${n}</td>` +
+    `<td>${dm != null ? dkFmt(dm) : n ? `<span class="hl-vs">under ${N.day_min}</span>` : "–"}</td><td>${roll != null ? dkFmt(roll) : "–"}</td></tr>`).join("");
+  host.innerHTML = `<h3 class="hl-h">From our tweet on X to the note on RotoWire</h3>
+    <p class="sm-note hl-sub">Our own speed. Underdog doesn't post player notes, so nothing on this tab compares to them.</p>
+    <div class="nt-g2">
+      <div class="sm-card"><div class="lbl">On X → note sent · median, last 7 days</div>
+        <div class="nt-big">${dkFmt(c.median)}</div><div class="hl-d">${hlDelta(c.median, p.median, { time: true, lowerBetter: true, w: 7, priorN: p.n })}</div>
+        <table class="nt-stats"><tbody>${stats.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody></table></div>
+      <div class="sm-card"><div class="lbl">7-day median since ${since}</div>
+        <svg class="hl-chart" id="nt-chart" role="img" aria-label="Step 4, X post to note sent, 7-day median since ${since}"></svg>
+        <div class="hl-key"><span><i style="background:var(--s4)"></i>7-day median</span><span><i style="background:#3a4654;height:6px;width:6px;border-radius:50%"></i>Each day</span><span>days under ${N.day_min} notes left out</span></div></div>
+    </div>
+    <h3 class="hl-h">Each day · last 14 days</h3>
+    <div class="sm-card hl-tbl"><table class="nt-days"><thead><tr><th>Day</th><th>Notes</th><th>Median</th><th>7-day median</th></tr></thead><tbody>${days}</tbody></table></div>
+    <p class="sm-note">Monitor posts only, like steps 1–3 on Speed; Add Line posts are left out. Notes written outside News Admin aren't counted, and the clock stops when News Admin sends the note, not when it shows on RotoWire. Days run midnight to midnight Central, through ${smDay(N.through)}.</p>`;
+  const rows = N.daily.filter(r => r[1] != null || r[2] != null), vals = rows.flatMap(r => [r[1], r[2]]).filter(v => v != null);
+  const hi = Math.ceil(Math.min(Math.max(...vals), 1500) / 300) * 300;
+  hlChart(document.getElementById("nt-chart"), { rows, lo: 0, hi, ticks: [0, 300, 600, 900, 1200, 1500].filter(t => t <= hi),
+    tf: v => v ? (v / 60) + " min" : "0", vf: dkFmt, series: [{ get: r => r[2], color: "var(--s4)", name: "7-day median" }],
+    dots: r => r[1], dotTip: r => r[1] == null ? `${r[3]} notes that day` : `Day median ${dkFmt(r[1])} · ${r[3]} notes` });
+}
 
 // ---------------------------------------------------------------- Roadmap
 // The whole initiative from Jira: each epic and every ticket under it. Prioritized means

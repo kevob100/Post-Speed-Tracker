@@ -103,7 +103,11 @@ def sync(data_dir: Path, league: str) -> str:
     fresh = fetch_timeline(league, frm, today.isoformat())
     for r in fresh:
         # The repo and its Pages site are public: keep timings, drop who did what.
-        stored[r["tweet_id"]] = {k: v for k, v in r.items() if k not in PRIVATE_FIELDS}  # later pulls win
+        row = {k: v for k, v in r.items() if k not in PRIVATE_FIELDS}  # later pulls win
+        if r.get("sent_by") and r.get("x_posted_by"):
+            # Notes tab: whether the tweet's own editor sent the note, never who (src/notes.py).
+            row["note_same_editor"] = r["sent_by"] == r["x_posted_by"]
+        stored[r["tweet_id"]] = row
     rows = sorted(stored.values(), key=lambda r: r.get("record_created_at") or "")
     write_jsonl(path, rows)
     editors = _sync_editors(data_dir, fresh)
@@ -516,6 +520,9 @@ def build(data_dir: Path, docs_dir: Path, stories: list[dict], now: datetime | N
     out["summary"] = desk_summary.build(cfg or {}, data_dir, all_rows, stories, manual_pct, now)
     from . import headline
     out["summary"]["headline"] = headline.build(cfg or {}, data_dir, all_rows, stories, manual_pct, now)
+    # Step 4, X post to note sent: our own speed, shown on the Notes tab rather than the race.
+    from . import notes
+    out["notes"] = notes.build(all_rows, headline._midnight(now), desk_summary.TZ)  # Central days, like the Speed tab
     for d in ["Sun", "Wed", "Mon", "Tue", "Thu", "Fri", "Sat"]:
         out["weekdays"].append({"day": d, "note": KEY_DAYS.get(d), "key": d in KEY_DAYS,
                                 "paths": _paths([s for s in win if day(s["rotowire"]["created_at"]) == d],
