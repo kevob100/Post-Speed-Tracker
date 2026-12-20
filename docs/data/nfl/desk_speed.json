@@ -1,20 +1,19 @@
 {
-  "generated_at": "2026-12-19T10:31:51.670415+00:00",
+  "generated_at": "2026-12-20T06:10:42.419957+00:00",
   "window": {
-    "from": "2026-11-19",
-    "to": "2026-12-19",
+    "from": "2026-11-20",
+    "to": "2026-12-20",
     "days": 30
   },
   "opens_tracked_since": "2026-10-13",
   "paths": {
     "all": {
-      "posts": 1039,
+      "posts": 1022,
       "race": {
-        "n": 600,
+        "n": 601,
         "median_gap": 40,
-        "underdog_first_pct": 84.0,
+        "underdog_first_pct": 83.9,
         "gaps": [
-          -1759,
           -1392,
           -1104,
           -1052,
@@ -52,7 +51,6 @@
           -49,
           -46,
           -45,
-          -45,
           -43,
           -38,
           -35,
@@ -61,7 +59,9 @@
           -29,
           -28,
           -28,
+          -28,
           -27,
+          -26,
           -26,
           -26,
           -26,
@@ -104,6 +104,7 @@
           -3,
           -3,
           -2,
+          -2,
           -1,
           -1,
           -1,
@@ -129,6 +130,7 @@
           6,
           6,
           6,
+          6,
           7,
           7,
           7,
@@ -198,8 +200,6 @@
           19,
           19,
           19,
-          19,
-          20,
           20,
           20,
           20,
@@ -266,7 +266,7 @@
           29,
           29,
           29,
-          30,
+          29,
           30,
           30,
           30,
@@ -353,7 +353,6 @@
           48,
           48,
           48,
-          48,
           49,
           49,
           49,
@@ -361,7 +360,6 @@
           50,
           50,
           50,
-          51,
           51,
           51,
           51,
@@ -395,7 +393,7 @@
           60,
           60,
           61,
-          61,
+          62,
           62,
           62,
           64,
@@ -472,6 +470,7 @@
           99,
           99,
           100,
+          102,
           103,
           103,
           103,
@@ -510,6 +509,7 @@
           124,
           125,
           126,
+          126,
           129,
           129,
           131,
@@ -523,7 +523,6 @@
           144,
           147,
           149,
-          151,
           152,
           152,
           153,
@@ -579,6 +578,7 @@
           266,
           266,
           273,
+          274,
           275,
           288,
           304,
@@ -587,6 +587,7 @@
           307,
           311,
           328,
+          336,
           340,
           345,
           369,
@@ -605,9 +606,9 @@
           537,
           541,
           576,
+          670,
           712,
           884,
-          1008,
           1122,
           1258,
           1298,
@@ -615,26 +616,25 @@
           1403,
           1687
         ],
-        "underdog_before_source_pct": 11.2,
+        "underdog_before_source_pct": 11.3,
         "before_source": {
-          "n": 64,
-          "monitor_had_earlier": 37,
-          "monitor_never_had": 27
+          "n": 65,
+          "monitor_had_earlier": 39,
+          "monitor_never_had": 26
         }
       },
       "from_source": {
         "median": 81,
-        "n": 579
+        "n": 581
       }
     },
     "monitor": {
-      "posts": 781,
+      "posts": 765,
       "race": {
         "n": 462,
-        "median_gap": 34,
-        "underdog_first_pct": 83.3,
+        "median_gap": 33,
+        "underdog_first_pct": 83.1,
         "gaps": [
-          -1759,
           -1392,
           -1104,
           -994,
@@ -666,12 +666,13 @@
           -50,
           -49,
           -45,
-          -45,
           -38,
           -34,
           -30,
           -28,
+          -28,
           -27,
+          -26,
           -26,
           -26,
           -24,
@@ -706,6 +707,7 @@
           -3,
           -3,
           -2,
+          -2,
           -1,
           -1,
           -1,
@@ -725,6 +727,7 @@
           6,
           6,
           6,
+          6,
           7,
           7,
           7,
@@ -786,8 +789,6 @@
           19,
           19,
           19,
-          19,
-          20,
           20,
           20,
           20,
@@ -839,6 +840,7 @@
           28,
           28,
           28,
+          29,
           29,
           29,
           29,
@@ -918,7 +920,6 @@
           46,
           47,
           47,
-          48,
           48,
           48,
           48,
@@ -947,7 +948,6 @@
           58,
           59,
           60,
-          61,
           61,
           62,
           62,
@@ -1029,6 +1029,7 @@
           124,
           125,
           126,
+          126,
           129,
           133,
           135,
@@ -1036,7 +1037,6 @@
           143,
           144,
           147,
-          151,
           152,
           153,
           158,
@@ -1073,10 +1073,12 @@
           263,
           266,
           273,
+          274,
           275,
           304,
           304,
           328,
+          336,
           340,
           345,
           408,
@@ -1091,17 +1093,16 @@
           576,
           712,
           884,
-          1008,
           1122,
           1258,
           1379,
           1403
         ],
-        "underdog_before_source_pct": 11.9,
+        "underdog_before_source_pct": 12.1,
         "before_source": {
-          "n": 55,
-          "monitor_had_earlier": 31,
-          "monitor_never_had": 24
+          "n": 56,
+          "monitor_had_earlier": 33,
+          "monitor_never_had": 23
         }
       },
       "from_source": {
@@ -1111,32 +1112,32 @@
       "steps": {
         "sent_to_monitor": {
           "median": 15,
-          "n": 849
+          "n": 835
         },
         "monitor_to_open": {
-          "median": 36,
-          "n": 819
+          "median": 37,
+          "n": 803
         },
         "open_to_x": {
           "median": 19,
-          "n": 819
+          "n": 803
         },
         "monitor_to_x": {
           "median": 65,
-          "n": 849
+          "n": 835
         },
         "split": true,
         "edited": {
-          "pct": 77.1,
-          "n": 849
+          "pct": 77.4,
+          "n": 835
         }
       }
     },
     "manual": {
-      "posts": 200,
+      "posts": 196,
       "race": {
         "n": 111,
-        "median_gap": 55,
+        "median_gap": 59,
         "underdog_first_pct": 85.6,
         "gaps": [
           -130,
@@ -1189,7 +1190,6 @@
           51,
           51,
           51,
-          51,
           52,
           52,
           54,
@@ -1197,6 +1197,7 @@
           55,
           59,
           59,
+          62,
           65,
           65,
           68,
@@ -1264,28 +1265,28 @@
       },
       "add_line_to_x": {
         "median": 41,
-        "n": 209
+        "n": 206
       }
     },
     "other": {
-      "posts": 58,
+      "posts": 61,
       "race": {
-        "n": 27,
-        "median_gap": 149,
-        "underdog_first_pct": 88.9,
+        "n": 28,
+        "median_gap": 152,
+        "underdog_first_pct": 89.3,
         "gaps": [
           -1052,
           -182,
           -67,
           7,
           28,
-          30,
           32,
           50,
           60,
           76,
           77,
           83,
+          102,
           118,
           149,
           154,
@@ -1300,16 +1301,17 @@
           369,
           483,
           491,
-          537
+          537,
+          670
         ]
       },
       "from_source": {
         "median": 226,
-        "n": 18
+        "n": 20
       }
     },
     "manual_pct": 19.2,
-    "other_pct": 5.6
+    "other_pct": 6.0
   },
   "manual_weekly": [
     {
@@ -1392,9 +1394,9 @@
     },
     {
       "week": "2026-12-14",
-      "posts": 172,
-      "manual": 43,
-      "pct": 25.0
+      "posts": 192,
+      "manual": 46,
+      "pct": 24.0
     }
   ],
   "edits": {
@@ -2466,6 +2468,30 @@
           "median": 14,
           "n": 29
         }
+      },
+      {
+        "day": "2026-12-19",
+        "posts": 13,
+        "scored": 13,
+        "edited_pct": 69.2,
+        "change_pct": 38.6,
+        "stored_pct": 100.0,
+        "open_to_x": {
+          "median": 28,
+          "n": 10
+        }
+      },
+      {
+        "day": "2026-12-20",
+        "posts": 8,
+        "scored": 8,
+        "edited_pct": 62.5,
+        "change_pct": 17.4,
+        "stored_pct": 100.0,
+        "open_to_x": {
+          "median": 22,
+          "n": 6
+        }
       }
     ],
     "versions": [
@@ -2722,15 +2748,204 @@
       {
         "version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
         "first_day": "2026-12-17",
-        "last_day": "2026-12-18",
-        "posts": 95,
-        "scored": 95,
-        "edited_pct": 56.8,
-        "change_pct": 22.6,
+        "last_day": "2026-12-20",
+        "posts": 116,
+        "scored": 116,
+        "edited_pct": 58.6,
+        "change_pct": 24.1,
         "stored_pct": 100.0
       }
     ],
     "examples": [
+      {
+        "posted_at": "2026-12-20T01:38:31Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.2956,
+        "draft": "Joe Milton (ankle) said nothing is broken, but he's in a lot of pain and will know more about his injury Sunday.\n\nVia @EJSmith94",
+        "posted": "Joe Milton (ankle) said after Saturday's loss to the Seahawks that \"nothing is broken,\" but he's \"in a lot of pain and will know more about his injury\" Sunday.\n\nVia @EJSmith94"
+      },
+      {
+        "posted_at": "2026-12-20T01:25:43Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.213,
+        "draft": "Joe Milton (ankle) was spotted on crutches following Saturday's loss to the Seahawks.\n\nVia @JimmyKempski",
+        "posted": "Joe Milton (ankle) was spotted on crutches without a walking boot following Saturday's loss to the Seahawks.\n\nVia @JimmyKempski"
+      },
+      {
+        "posted_at": "2026-12-20T00:42:16Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": true,
+        "baseline_source": "stored",
+        "distance": 0.0,
+        "draft": "Joe Milton (ankle) is questionable to return to Saturday's game against the Seahawks.\n\nVia @EJSmith94",
+        "posted": "Joe Milton (ankle) is questionable to return to Saturday's game against the Seahawks.\n\nVia @EJSmith94"
+      },
+      {
+        "posted_at": "2026-12-20T00:34:33Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.3333,
+        "draft": "Joe Milton went to the medical tent during Saturday's game against the Seahawks.\n\nVia @ReinerOlivia",
+        "posted": "Joe Milton (undisclosed) was carted to the locker room during Saturday's game against the Seahawks.\n\nVia @ReinerOlivia"
+      },
+      {
+        "posted_at": "2026-12-20T00:32:40Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.0,
+        "draft": "Zach Charbonnet (concussion) has been ruled out for the rest of Saturday's game against the Eagles.\n\nVia @seahawksPR",
+        "posted": "Zach Charbonnet (concussion) has been ruled out for the rest of Saturday's game against the Eagles.\n\nVia @seahawksPR"
+      },
+      {
+        "posted_at": "2026-12-20T00:29:35Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.1458,
+        "draft": "Zach Charbonnet went to the locker room during Saturday's game against the Eagles.\n\nVia @gbellseattle",
+        "posted": "Zach Charbonnet (undisclosed) went to the locker room during Saturday's game against the Eagles.\n\nVia @gbellseattle"
+      },
+      {
+        "posted_at": "2026-12-20T00:22:14Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.0,
+        "draft": "DeVonta Smith (back) has returned to Saturday's game against the Seahawks.\n\nVia @BKubena",
+        "posted": "DeVonta Smith (back) has returned to Saturday's game against the Seahawks.\n\nVia @BKubena"
+      },
+      {
+        "posted_at": "2026-12-20T00:12:34Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.4034,
+        "draft": "DeVonta Smith sustained an apparent tailbone injury in Saturday's game against the Seahawks.\n\nVia @BKubena",
+        "posted": "DeVonta Smith was favoring his back on the sideline after taking a big hit during Saturday's game against the Seahawks.\n\nVia @BKubena"
+      },
+      {
+        "posted_at": "2026-12-19T23:30:17Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.0,
+        "draft": "Saquon Barkley (stinger) has been ruled out for the rest of Saturday's game against the Seahawks.\n\nVia @Eagles",
+        "posted": "Saquon Barkley (stinger) has been ruled out for the rest of Saturday's game against the Seahawks.\n\nVia @Eagles"
+      },
+      {
+        "posted_at": "2026-12-19T23:03:25Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.7368,
+        "draft": "Bucky Irving remains away from a football update after Mike Garafolo reported Saturday that he stayed in Tampa rather than returning to Chicago, with the Buccaneers and Irving working to help him move forward.\n\nVia @MikeGarafolo",
+        "posted": "There has been “positive communication” between Bucky Irving (ankle/personal) and the Buccaneers “over the last day or so.”\n\nVia @MikeGarafolo"
+      },
+      {
+        "posted_at": "2026-12-19T22:30:14Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": true,
+        "baseline_source": "stored",
+        "distance": 0.7982,
+        "draft": "Couldn't read the source (likely an image or video with no player details). Please write this one from the source.\n\nVia @nflonfox",
+        "posted": "Bucky Irving (ankle/personal) returned to the Buccaneers facility Friday.\n\nVia @JayGlazer"
+      },
+      {
+        "posted_at": "2026-12-19T21:02:31Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.5758,
+        "draft": "Jeremiyah Love (ankle) will not play Sunday against the Jets after the Cardinals did not activate him from injured reserve Saturday.\n\nVia @Cardschatter",
+        "posted": "Jeremiyah Love (ankle) was not activated from juried reserve for Week 15.\n\nVia @Cardschatter"
+      },
+      {
+        "posted_at": "2026-12-19T20:32:02Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.0,
+        "draft": "Zach Charbonnet (knee) is listed as active for Saturday's game against the Eagles.\n\nVia @seahawksPR",
+        "posted": "Zach Charbonnet (knee) is listed as active for Saturday's game against the Eagles.\n\nVia @seahawksPR"
+      },
+      {
+        "posted_at": "2026-12-19T20:00:45Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": true,
+        "baseline_source": "stored",
+        "distance": 0.0,
+        "draft": "TreVeyon Henderson (illness) is listed as questionable for Monday's game against the Chiefs.\n\nVia @kcchiefs_matt",
+        "posted": "TreVeyon Henderson (illness) is listed as questionable for Monday's game against the Chiefs.\n\nVia @kcchiefs_matt"
+      },
+      {
+        "posted_at": "2026-12-19T19:59:37Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.5217,
+        "draft": "Rhamondre Stevenson (knee) was upgraded to a full participant on Saturday's practice report.\n\nVia @KCChiefs_Matt",
+        "posted": "Rhamondre Stevenson (knee) does not have an injury designation for Week 15.\n\nVia @KCChiefs_Matt"
+      },
+      {
+        "posted_at": "2026-12-19T19:26:04Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.4819,
+        "draft": "Brian Robinson Jr. (hamstring) is expected to return Sunday against the Commanders.\n\nVia @RapSheet",
+        "posted": "Brian Robinson Jr. (hamstring) is being activated from injured reserve Saturday.\n\nVia @RapSheet"
+      },
+      {
+        "posted_at": "2026-12-19T19:11:49Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.6319,
+        "draft": "Patrick Mahomes (hamstring) is expected to play Monday against the Patriots, per head coach Andy Reid.\n\nVia @SamMcDowell11",
+        "posted": "Patrick Mahomes (knee/hamstring) \"made it through the week healthy,\" and head coach Andy Reid expects he \"will be able to do everything\" Monday against the Chiefs.\n\nVia @SamMcDowell11"
+      },
+      {
+        "posted_at": "2026-12-19T19:05:04Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": true,
+        "baseline_source": "stored",
+        "distance": 0.4091,
+        "draft": "Denzel Boston (concussion) is listed as questionable for Sunday's matchup with the Giants.\n\nVia @Browns",
+        "posted": "Denzel Boston (quadriceps) has cleared concussion protocol but is still listed as questionable for Sunday's game against the Giants.\n\nVia @Browns"
+      },
+      {
+        "posted_at": "2026-12-19T18:12:00Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.3237,
+        "draft": "Tommy DeVito (chest) will be listed as questionable for Monday's game against the Chiefs, and Mike Vrabel is \"hopeful\" there will be no setbacks, per head coach Mike Vrabel.\n\nVia @DougKyed",
+        "posted": "Tommy DeVito (chest) will be listed as questionable for Monday's game against the Chiefs, per head coach Mike Vrabel.\n\nVia @DougKyed"
+      },
+      {
+        "posted_at": "2026-12-19T18:01:36Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.5364,
+        "draft": "Malik Willis (groin) will start Sunday against the Packers.\n\nVia @RapSheet",
+        "posted": "Malik Willis (groin) is expected to be activated from injured reserve and start against the Packers on Sunday.\n\nVia @RapSheet"
+      },
+      {
+        "posted_at": "2026-12-19T16:56:04Z",
+        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
+        "manual": false,
+        "baseline_source": "stored",
+        "distance": 0.0,
+        "draft": "Tommy DeVito (chest/ribs) is practicing Saturday for a third straight day.\n\nVia @MikeReiss",
+        "posted": "Tommy DeVito (chest/ribs) is practicing Saturday for a third straight day.\n\nVia @MikeReiss"
+      },
       {
         "posted_at": "2026-12-18T22:13:50Z",
         "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
@@ -3081,217 +3296,28 @@
         "distance": 0.0,
         "draft": "Caleb Douglas (quadriceps) was upgraded to a full participant on Thursday's practice report.\n\nVia @flasportsbuzz",
         "posted": "Caleb Douglas (quadriceps) was upgraded to a full participant on Thursday's practice report.\n\nVia @flasportsbuzz"
-      },
-      {
-        "posted_at": "2026-12-17T21:24:39Z",
-        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
-        "manual": true,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Patrick Mahomes (knee/hamstring) was listed as a full participant on Thursday's injury report.\n\nVia @Chiefs",
-        "posted": "Patrick Mahomes (knee/hamstring) was listed as a full participant on Thursday's injury report.\n\nVia @Chiefs"
-      },
-      {
-        "posted_at": "2026-12-17T21:22:32Z",
-        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Jahmyr Gibbs (ankle) remained a limited participant on Thursday's practice report.\n\nVia @ttwentyman",
-        "posted": "Jahmyr Gibbs (ankle) remained a limited participant on Thursday's practice report.\n\nVia @ttwentyman"
-      },
-      {
-        "posted_at": "2026-12-17T21:19:51Z",
-        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Zay Flowers (foot) remained a limited participant on Thursday's injury report.\n\nVia @Ravens",
-        "posted": "Zay Flowers (foot) remained a limited participant on Thursday's injury report.\n\nVia @Ravens"
-      },
-      {
-        "posted_at": "2026-12-17T21:16:04Z",
-        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
-        "manual": true,
-        "baseline_source": "stored",
-        "distance": 0.1034,
-        "draft": "Bucky Irving (ankle) remained a non-participant on Thursday's practice report.\n\nVia @ScottSBucs",
-        "posted": "Bucky Irving (ankle/personal) remained a non-participant on Thursday's practice report.\n\nVia @ScottSBucs"
-      },
-      {
-        "posted_at": "2026-12-17T21:13:54Z",
-        "generate_prompt_version": "generate_v44_2026_12_16+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Harold Fannin (groin) remained a limited participant on Thursday's injury report.\n\nVia @ScottPetrak",
-        "posted": "Harold Fannin (groin) remained a limited participant on Thursday's injury report.\n\nVia @ScottPetrak"
-      },
-      {
-        "posted_at": "2026-12-16T23:59:32Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": true,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Jeremiyah Love (ankle) was listed as a limited participant on Wednesday's injury report.\n\nVia @Cardschatter",
-        "posted": "Jeremiyah Love (ankle) was listed as a limited participant on Wednesday's injury report.\n\nVia @Cardschatter"
-      },
-      {
-        "posted_at": "2026-12-16T23:31:39Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Adonai Mitchell (hip) was listed as a limited participant on Wednesday's practice report.\n\nVia @nyjets",
-        "posted": "Adonai Mitchell (hip) was listed as a limited participant on Wednesday's practice report.\n\nVia @nyjets"
-      },
-      {
-        "posted_at": "2026-12-16T23:03:57Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Trevor Lawrence (concussion) was listed as a non-participant on Wednesday's injury report.\n\nVia @Jaguars",
-        "posted": "Trevor Lawrence (concussion) was listed as a non-participant on Wednesday's injury report.\n\nVia @Jaguars"
-      },
-      {
-        "posted_at": "2026-12-16T23:03:45Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Bhayshul Tuten (ankle/foot) was listed as a limited participant on Wednesday's practice report.\n\nVia @Jaguars",
-        "posted": "Bhayshul Tuten (ankle/foot) was listed as a limited participant on Wednesday's practice report.\n\nVia @Jaguars"
-      },
-      {
-        "posted_at": "2026-12-16T23:03:30Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Parker Washington (shoulder) was listed as a limited participant on Wednesday's injury report.\n\nVia @Jaguars",
-        "posted": "Parker Washington (shoulder) was listed as a limited participant on Wednesday's injury report.\n\nVia @Jaguars"
-      },
-      {
-        "posted_at": "2026-12-16T22:54:36Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Brock Bowers (ankle) was listed as a limited participant on Wednesday's practice report.\n\nVia @ryanmcfadden_",
-        "posted": "Brock Bowers (ankle) was listed as a limited participant on Wednesday's practice report.\n\nVia @ryanmcfadden_"
-      },
-      {
-        "posted_at": "2026-12-16T22:22:45Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Dallas Goedert (shoulder) remained a limited participant on Wednesday's injury report.\n\nVia @Eagles",
-        "posted": "Dallas Goedert (shoulder) remained a limited participant on Wednesday's injury report.\n\nVia @Eagles"
-      },
-      {
-        "posted_at": "2026-12-16T22:02:49Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Zay Flowers (foot) was listed as a limited participant on Wednesday's practice report.\n\nVia @Ravens",
-        "posted": "Zay Flowers (foot) was listed as a limited participant on Wednesday's practice report.\n\nVia @Ravens"
-      },
-      {
-        "posted_at": "2026-12-16T21:53:06Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Caleb Douglas (quadriceps) was listed as a limited participant on Wednesday's injury report.\n\nVia @RobDemovsky",
-        "posted": "Caleb Douglas (quadriceps) was listed as a limited participant on Wednesday's injury report.\n\nVia @RobDemovsky"
-      },
-      {
-        "posted_at": "2026-12-16T21:52:46Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Josh Jacobs (finger/quadricep) was listed as a limited participant on Wednesday's practice report.\n\nVia @RobDemovsky",
-        "posted": "Josh Jacobs (finger/quadricep) was listed as a limited participant on Wednesday's practice report.\n\nVia @RobDemovsky"
-      },
-      {
-        "posted_at": "2026-12-16T21:40:05Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0989,
-        "draft": "Bucky Irving (ankle) was listed as a non-participant on Wednesday's injury report.\n\nVia @ScottSBucs",
-        "posted": "Bucky Irving (ankle/personal) was listed as a non-participant on Wednesday's injury report.\n\nVia @ScottSBucs"
-      },
-      {
-        "posted_at": "2026-12-16T21:34:37Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.5714,
-        "draft": "Justin Tucker signed with the Chiefs Wednesday.\n\nVia @MikeGarafolo",
-        "posted": "The Chiefs signed Justin Tucker to the active roster Wednesday.\n\nVia @MikeGarafolo"
-      },
-      {
-        "posted_at": "2026-12-16T21:33:48Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": true,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Deebo Samuel (shoulder) is listed as questionable for Thursday's game against the Chargers.\n\nVia @MaioccoNBCS",
-        "posted": "Deebo Samuel (shoulder) is listed as questionable for Thursday's game against the Chargers.\n\nVia @MaioccoNBCS"
-      },
-      {
-        "posted_at": "2026-12-16T21:33:22Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": true,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Mike Evans (Achilles) is listed as questionable for Thursday's matchup with the Chargers.\n\nVia @MaioccoNBCS",
-        "posted": "Mike Evans (Achilles) is listed as questionable for Thursday's matchup with the Chargers.\n\nVia @MaioccoNBCS"
-      },
-      {
-        "posted_at": "2026-12-16T21:18:18Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Denzel Boston (concussion/quad) was listed as a non-participant on Wednesday's practice report.\n\nVia @ceasterlingABJ",
-        "posted": "Denzel Boston (concussion/quad) was listed as a non-participant on Wednesday's practice report.\n\nVia @ceasterlingABJ"
-      },
-      {
-        "posted_at": "2026-12-16T21:18:01Z",
-        "generate_prompt_version": "generate_v41_2026_11_06+nfl_catalog_v12_2026_12_14",
-        "manual": false,
-        "baseline_source": "stored",
-        "distance": 0.0,
-        "draft": "Harold Fannin (groin) was listed as a limited participant on Wednesday's injury report.\n\nVia @ceasterlingABJ",
-        "posted": "Harold Fannin (groin) was listed as a limited participant on Wednesday's injury report.\n\nVia @ceasterlingABJ"
       }
     ],
     "last30": {
-      "posts": 1022,
-      "scored": 1022,
-      "edited_pct": 75.6,
-      "change_pct": 29.7,
+      "posts": 994,
+      "scored": 994,
+      "edited_pct": 75.3,
+      "change_pct": 29.5,
       "stored_pct": 100.0
     },
     "by_path": {
       "monitor": {
-        "posts": 820,
-        "scored": 820,
-        "edited_pct": 77.3,
-        "change_pct": 30.5,
+        "posts": 795,
+        "scored": 795,
+        "edited_pct": 76.9,
+        "change_pct": 30.2,
         "stored_pct": 100.0
       },
       "manual": {
-        "posts": 202,
-        "scored": 202,
+        "posts": 199,
+        "scored": 199,
         "edited_pct": 68.8,
-        "change_pct": 26.6,
+        "change_pct": 26.9,
         "stored_pct": 100.0
       }
     },
@@ -3737,6 +3763,20 @@
         "drafted_by_template": 8,
         "posted_in_template_form": 5,
         "untouched": 9
+      },
+      {
+        "day": "2026-12-19",
+        "sampled": 13,
+        "drafted_by_template": 3,
+        "posted_in_template_form": 2,
+        "untouched": 4
+      },
+      {
+        "day": "2026-12-20",
+        "sampled": 8,
+        "drafted_by_template": 3,
+        "posted_in_template_form": 3,
+        "untouched": 3
       }
     ],
     "breakdown": {
@@ -4934,13 +4974,12 @@
       "key": false,
       "paths": {
         "all": {
-          "posts": 219,
+          "posts": 182,
           "race": {
-            "n": 75,
-            "median_gap": 30,
-            "underdog_first_pct": 69.3,
+            "n": 63,
+            "median_gap": 24,
+            "underdog_first_pct": 66.7,
             "gaps": [
-              -1759,
               -161,
               -158,
               -142,
@@ -4949,7 +4988,6 @@
               -57,
               -53,
               -50,
-              -45,
               -29,
               -26,
               -24,
@@ -4971,13 +5009,9 @@
               14,
               18,
               19,
-              19,
-              20,
               20,
               20,
               24,
-              27,
-              30,
               30,
               32,
               42,
@@ -4985,13 +5019,9 @@
               44,
               46,
               46,
-              48,
               49,
               51,
-              51,
               52,
-              52,
-              61,
               64,
               65,
               70,
@@ -5008,34 +5038,31 @@
               129,
               142,
               143,
-              151,
               183,
               441,
               479,
               491,
-              576,
-              1008
+              576
             ],
-            "underdog_before_source_pct": 11.0,
+            "underdog_before_source_pct": 11.3,
             "before_source": {
-              "n": 8,
+              "n": 7,
               "monitor_had_earlier": 5,
-              "monitor_never_had": 3
+              "monitor_never_had": 2
             }
           },
           "from_source": {
-            "median": 84,
-            "n": 73
+            "median": 89,
+            "n": 62
           }
         },
         "monitor": {
-          "posts": 161,
+          "posts": 132,
           "race": {
-            "n": 56,
-            "median_gap": 22,
-            "underdog_first_pct": 64.3,
+            "n": 46,
+            "median_gap": 20,
+            "underdog_first_pct": 60.9,
             "gaps": [
-              -1759,
               -161,
               -158,
               -142,
@@ -5043,7 +5070,6 @@
               -59,
               -57,
               -50,
-              -45,
               -24,
               -22,
               -16,
@@ -5060,21 +5086,15 @@
               3,
               4,
               19,
-              19,
-              20,
               20,
               24,
-              27,
               30,
               32,
               43,
               46,
               46,
-              48,
               49,
               52,
-              52,
-              61,
               64,
               70,
               75,
@@ -5085,54 +5105,52 @@
               121,
               126,
               142,
-              151,
               183,
               441,
               479,
-              576,
-              1008
+              576
             ],
-            "underdog_before_source_pct": 14.3,
+            "underdog_before_source_pct": 15.2,
             "before_source": {
-              "n": 8,
+              "n": 7,
               "monitor_had_earlier": 5,
-              "monitor_never_had": 3
+              "monitor_never_had": 2
             }
           },
           "from_source": {
-            "median": 79,
-            "n": 56
+            "median": 80,
+            "n": 46
           },
           "steps": {
             "sent_to_monitor": {
               "median": 17,
-              "n": 173
+              "n": 142
             },
             "monitor_to_open": {
-              "median": 36,
-              "n": 171
+              "median": 38,
+              "n": 140
             },
             "open_to_x": {
               "median": 16,
-              "n": 171
+              "n": 140
             },
             "monitor_to_x": {
               "median": 64,
-              "n": 173
+              "n": 142
             },
             "split": true,
             "edited": {
-              "pct": 71.7,
-              "n": 173
+              "pct": 72.5,
+              "n": 142
             }
           }
         },
         "manual": {
-          "posts": 52,
+          "posts": 45,
           "race": {
-            "n": 17,
-            "median_gap": 44,
-            "underdog_first_pct": 82.4,
+            "n": 16,
+            "median_gap": 43,
+            "underdog_first_pct": 81.2,
             "gaps": [
               -53,
               -29,
@@ -5143,7 +5161,6 @@
               20,
               42,
               44,
-              51,
               51,
               65,
               70,
@@ -5160,22 +5177,21 @@
             }
           },
           "from_source": {
-            "median": 98,
-            "n": 16
+            "median": 104,
+            "n": 15
           },
           "add_line_to_x": {
             "median": 37,
-            "n": 52
+            "n": 45
           }
         },
         "other": {
-          "posts": 6,
+          "posts": 5,
           "race": {
-            "n": 2,
-            "median_gap": 260,
+            "n": 1,
+            "median_gap": 491,
             "underdog_first_pct": 100.0,
             "gaps": [
-              30,
               491
             ]
           },
@@ -5184,7 +5200,7 @@
             "n": 1
           }
         },
-        "manual_pct": 23.7,
+        "manual_pct": 24.7,
         "other_pct": 2.7
       }
     },
@@ -5578,11 +5594,11 @@
       "key": false,
       "paths": {
         "all": {
-          "posts": 61,
+          "posts": 81,
           "race": {
-            "n": 46,
-            "median_gap": 15,
-            "underdog_first_pct": 60.9,
+            "n": 59,
+            "median_gap": 20,
+            "underdog_first_pct": 64.4,
             "gaps": [
               -1052,
               -182,
@@ -5592,6 +5608,8 @@
               -49,
               -46,
               -34,
+              -28,
+              -26,
               -23,
               -22,
               -22,
@@ -5602,8 +5620,10 @@
               -13,
               -7,
               -5,
+              -2,
               1,
               1,
+              6,
               11,
               13,
               15,
@@ -5615,45 +5635,56 @@
               23,
               25,
               27,
+              27,
               28,
+              29,
               34,
               37,
               37,
               37,
               39,
+              52,
               55,
+              62,
               67,
               93,
               95,
               96,
+              102,
               118,
+              126,
               135,
               161,
-              266
+              266,
+              274,
+              336,
+              670
             ],
-            "underdog_before_source_pct": 0.0,
+            "underdog_before_source_pct": 3.8,
             "before_source": {
-              "n": 0,
-              "monitor_had_earlier": 0,
+              "n": 2,
+              "monitor_had_earlier": 2,
               "monitor_never_had": 0
             }
           },
           "from_source": {
             "median": 84,
-            "n": 43
+            "n": 56
           }
         },
         "monitor": {
-          "posts": 46,
+          "posts": 59,
           "race": {
-            "n": 37,
-            "median_gap": 20,
-            "underdog_first_pct": 67.6,
+            "n": 47,
+            "median_gap": 21,
+            "underdog_first_pct": 68.1,
             "gaps": [
               -52,
               -51,
               -49,
               -34,
+              -28,
+              -26,
               -22,
               -22,
               -20,
@@ -5662,8 +5693,10 @@
               -14,
               -7,
               -5,
+              -2,
               1,
               1,
+              6,
               11,
               13,
               15,
@@ -5674,66 +5707,73 @@
               23,
               25,
               27,
+              27,
               28,
+              29,
               34,
               37,
               37,
               37,
               39,
+              52,
               55,
               67,
               93,
               95,
               96,
+              126,
               135,
-              161
+              161,
+              274,
+              336
             ],
-            "underdog_before_source_pct": 0.0,
+            "underdog_before_source_pct": 4.3,
             "before_source": {
-              "n": 0,
-              "monitor_had_earlier": 0,
+              "n": 2,
+              "monitor_had_earlier": 2,
               "monitor_never_had": 0
             }
           },
           "from_source": {
-            "median": 83,
-            "n": 37
+            "median": 80,
+            "n": 47
           },
           "steps": {
             "sent_to_monitor": {
               "median": 14,
-              "n": 54
+              "n": 71
             },
             "monitor_to_open": {
-              "median": 35,
-              "n": 51
+              "median": 36,
+              "n": 66
             },
             "open_to_x": {
-              "median": 24,
-              "n": 51
+              "median": 28,
+              "n": 66
             },
             "monitor_to_x": {
-              "median": 76,
-              "n": 54
+              "median": 74,
+              "n": 71
             },
             "split": true,
             "edited": {
-              "pct": 85.2,
-              "n": 54
+              "pct": 81.7,
+              "n": 71
             }
           }
         },
         "manual": {
-          "posts": 7,
+          "posts": 10,
           "race": {
-            "n": 4,
-            "median_gap": -18,
-            "underdog_first_pct": 25.0,
+            "n": 5,
+            "median_gap": -13,
+            "underdog_first_pct": 40.0,
             "gaps": [
               -46,
               -23,
               -13,
-              15
+              15,
+              62
             ],
             "underdog_before_source_pct": 0.0,
             "before_source": {
@@ -5743,35 +5783,37 @@
             }
           },
           "from_source": {
-            "median": 106,
-            "n": 4
+            "median": 115,
+            "n": 5
           },
           "add_line_to_x": {
-            "median": 34,
-            "n": 8
+            "median": 41,
+            "n": 12
           }
         },
         "other": {
-          "posts": 8,
+          "posts": 12,
           "race": {
-            "n": 5,
-            "median_gap": -67,
-            "underdog_first_pct": 40.0,
+            "n": 7,
+            "median_gap": 102,
+            "underdog_first_pct": 57.1,
             "gaps": [
               -1052,
               -182,
               -67,
+              102,
               118,
-              266
+              266,
+              670
             ]
           },
           "from_source": {
-            "median": 194,
-            "n": 2
+            "median": 231,
+            "n": 4
           }
         },
-        "manual_pct": 11.5,
-        "other_pct": 13.1
+        "manual_pct": 12.3,
+        "other_pct": 14.8
       }
     }
   ],
@@ -40370,6 +40412,182 @@
       "total": 65,
       "edited": "yes",
       "src": "https://x.com/samwarren83/status/2134049253219872823"
+    },
+    "2134351054628135350": {
+      "hand": false,
+      "monitor": 18,
+      "open": 25,
+      "post": 28,
+      "draft": 16,
+      "wait": 9,
+      "total": 71,
+      "edited": "yes",
+      "src": "https://x.com/DougKyed/status/2134350755926872380"
+    },
+    "2134369693158805971": {
+      "hand": false,
+      "monitor": 10,
+      "open": 23,
+      "post": 16,
+      "draft": 15,
+      "wait": 8,
+      "total": 49,
+      "edited": "yes",
+      "src": "https://x.com/RapSheet/status/2134369487801688112"
+    },
+    "2134378137311903748": {
+      "hand": false,
+      "monitor": 19,
+      "open": 29,
+      "post": 28,
+      "draft": 9,
+      "wait": 20,
+      "total": 76,
+      "edited": "yes",
+      "src": "https://x.com/KCChiefs_Matt/status/2134377817521475710"
+    },
+    "2134378422658891954": {
+      "hand": true,
+      "monitor": 125,
+      "open": null,
+      "post": 6,
+      "draft": 11,
+      "wait": 2,
+      "total": 144,
+      "edited": "no",
+      "src": "https://x.com/kcchiefs_matt/status/2134377817521475710?a=55dPQcybC43vIoXKboM&s=46"
+    },
+    "2134386296453799957": {
+      "hand": false,
+      "monitor": 19,
+      "open": 12,
+      "post": 5,
+      "draft": 10,
+      "wait": 2,
+      "total": 36,
+      "edited": "no",
+      "src": "https://x.com/seahawksPR/status/2134386145672782091"
+    },
+    "2134416041648255373": {
+      "hand": true,
+      "monitor": 4450,
+      "open": null,
+      "post": 93,
+      "draft": 5,
+      "wait": 2,
+      "total": 4550,
+      "edited": "yes",
+      "src": "https://x.com/nflonfox/status/2134396958676533424?a=ikxJi612jTFA8Oy7ea0&s=46"
+    },
+    "2134424391685431708": {
+      "hand": false,
+      "monitor": 14,
+      "open": 124,
+      "post": 900,
+      "draft": 12,
+      "wait": 112,
+      "total": 1038,
+      "edited": "yes",
+      "src": "https://x.com/MikeGarafolo/status/2134420040573141359"
+    },
+    "2134431151678722329": {
+      "hand": false,
+      "monitor": 16,
+      "open": 36,
+      "post": 9,
+      "draft": 12,
+      "wait": 24,
+      "total": 61,
+      "edited": "no",
+      "src": "https://x.com/Eagles/status/2134430899651461401"
+    },
+    "2134441792766456087": {
+      "hand": false,
+      "monitor": 13,
+      "open": 29,
+      "post": 58,
+      "draft": 14,
+      "wait": 15,
+      "total": 100,
+      "edited": "yes",
+      "src": "https://x.com/BKubena/status/2134441375886364769"
+    },
+    "2134444224082800840": {
+      "hand": false,
+      "monitor": 14,
+      "open": 41,
+      "post": 8,
+      "draft": 14,
+      "wait": 27,
+      "total": 63,
+      "edited": "no",
+      "src": "https://x.com/BKubena/status/2134443964581449811"
+    },
+    "2134446073917624454": {
+      "hand": false,
+      "monitor": 21,
+      "open": null,
+      "post": 19,
+      "draft": null,
+      "wait": null,
+      "total": 55,
+      "edited": "yes",
+      "src": "https://x.com/gbellseattle/status/2134445847152578593"
+    },
+    "2134446850551738732": {
+      "hand": false,
+      "monitor": 15,
+      "open": 46,
+      "post": 12,
+      "draft": 15,
+      "wait": 31,
+      "total": 73,
+      "edited": "no",
+      "src": "https://x.com/seahawksPR/status/2134446548272513239"
+    },
+    "2134447325082759535": {
+      "hand": false,
+      "monitor": 10,
+      "open": 82,
+      "post": 25,
+      "draft": 16,
+      "wait": 66,
+      "total": 117,
+      "edited": "yes",
+      "src": "https://x.com/ReinerOlivia/status/2134446835649466872"
+    },
+    "2134449266953162774": {
+      "hand": true,
+      "monitor": 112,
+      "open": null,
+      "post": 6,
+      "draft": 10,
+      "wait": 2,
+      "total": 130,
+      "edited": "no",
+      "src": "https://x.com/EJSmith94/status/2134448722235044133"
+    },
+    "2134460203886125257": {
+      "hand": false,
+      "monitor": 15,
+      "open": 476,
+      "post": null,
+      "draft": 21,
+      "wait": 455,
+      "total": 356,
+      "edited": "yes",
+      "src": "https://x.com/JimmyKempski/status/2134458710814568784"
+    },
+    "2134463424956407816": {
+      "hand": false,
+      "monitor": 13,
+      "open": 68,
+      "post": 72,
+      "draft": 10,
+      "wait": 58,
+      "total": 153,
+      "edited": "yes",
+      "src": "https://x.com/EJSmith94/status/2134462782946849119"
     }
   },
   "sheets": [
@@ -40424,35 +40642,28 @@
   "summary": {
     "margin": {
       "last30": {
-        "n": 604,
+        "n": 605,
         "median": 40,
-        "rw_first_pct": 4.3,
-        "tie_pct": 58.9,
-        "ud_first_pct": 36.8,
-        "ud_mid_pct": 31.1,
-        "ud_blowout_pct": 5.6,
-        "rw_early_n": 80,
-        "ud_early_n": 17
+        "rw_first_pct": 4.1,
+        "tie_pct": 58.7,
+        "ud_first_pct": 37.2,
+        "ud_mid_pct": 31.4,
+        "ud_blowout_pct": 5.8,
+        "rw_early_n": 70,
+        "ud_early_n": 18
       },
       "prior30": {
-        "n": 672,
-        "median": 76,
-        "rw_first_pct": 2.1,
-        "tie_pct": 40.3,
-        "ud_first_pct": 57.6,
-        "ud_mid_pct": 44.9,
-        "ud_blowout_pct": 12.6,
-        "rw_early_n": 77,
+        "n": 679,
+        "median": 75,
+        "rw_first_pct": 2.2,
+        "tie_pct": 40.6,
+        "ud_first_pct": 57.1,
+        "ud_mid_pct": 44.5,
+        "ud_blowout_pct": 12.7,
+        "rw_early_n": 87,
         "ud_early_n": 28
       },
       "rolling": [
-        [
-          "2026-09-20",
-          112,
-          123,
-          116,
-          45
-        ],
         [
           "2026-09-21",
           103,
@@ -41078,7 +41289,14 @@
         ],
         [
           "2026-12-19",
+          41,
           40,
+          52,
+          13
+        ],
+        [
+          "2026-12-20",
+          32,
           40,
           null,
           0
@@ -41130,11 +41348,11 @@
       "on": {
         "arrival": {
           "median": 15,
-          "n": 1937
+          "n": 1954
         },
         "margin": {
           "median": 64,
-          "n": 1530
+          "n": 1543
         }
       },
       "off": {
@@ -41154,7 +41372,7 @@
         "covers": [],
         "label": "Turbo mode",
         "live": "2026-10-05",
-        "days_since": 75,
+        "days_since": 76,
         "too_soon": false,
         "metrics": [
           {
@@ -41171,7 +41389,7 @@
             },
             "after": {
               "value": 15,
-              "n": 1937,
+              "n": 1954,
               "unit": "s"
             }
           }
@@ -41182,7 +41400,7 @@
         "covers": [],
         "label": "Turbo all day",
         "live": "2026-10-19",
-        "days_since": 61,
+        "days_since": 62,
         "too_soon": false,
         "metrics": [
           {
@@ -41199,7 +41417,7 @@
             },
             "after": {
               "value": 15,
-              "n": 1729,
+              "n": 1746,
               "unit": "s"
             }
           },
@@ -41217,7 +41435,7 @@
             },
             "after": {
               "value": 57,
-              "n": 1302,
+              "n": 1315,
               "unit": "s"
             }
           }
@@ -41232,7 +41450,7 @@
         ],
         "label": "Templates added",
         "live": "2026-10-09",
-        "days_since": 71,
+        "days_since": 72,
         "too_soon": false,
         "metrics": [
           {
@@ -41248,8 +41466,8 @@
               "unit": "%"
             },
             "after": {
-              "value": 82.9,
-              "n": 2563,
+              "value": 82.8,
+              "n": 2576,
               "unit": "%"
             }
           },
@@ -41267,7 +41485,7 @@
             },
             "after": {
               "value": 34.9,
-              "n": 2563,
+              "n": 2576,
               "unit": "%"
             }
           }
@@ -41281,7 +41499,7 @@
         ],
         "label": "First round of template improvements",
         "live": "2026-10-16",
-        "days_since": 64,
+        "days_since": 65,
         "too_soon": false,
         "metrics": [
           {
@@ -41297,8 +41515,8 @@
               "unit": "%"
             },
             "after": {
-              "value": 109.8,
-              "n": 459,
+              "value": 110.0,
+              "n": 461,
               "unit": "%"
             }
           },
@@ -41315,8 +41533,8 @@
               "unit": "%"
             },
             "after": {
-              "value": 81.2,
-              "n": 2301,
+              "value": 81.1,
+              "n": 2314,
               "unit": "%"
             }
           }
@@ -41327,7 +41545,7 @@
         "covers": [],
         "label": "Flag drafts from sources it can't read",
         "live": "2026-10-17",
-        "days_since": 63,
+        "days_since": 64,
         "too_soon": false,
         "metrics": [
           {
@@ -41344,7 +41562,7 @@
             },
             "after": {
               "value": 33.4,
-              "n": 2246,
+              "n": 2259,
               "unit": "%"
             }
           },
@@ -41361,8 +41579,8 @@
               "unit": "%"
             },
             "after": {
-              "value": 81.0,
-              "n": 2246,
+              "value": 80.9,
+              "n": 2259,
               "unit": "%"
             }
           }
@@ -41373,7 +41591,7 @@
         "covers": [],
         "label": "Auto active posts for game-time decisions",
         "live": "2026-10-20",
-        "days_since": 60,
+        "days_since": 61,
         "too_soon": false,
         "metrics": [
           {
@@ -41390,7 +41608,7 @@
             },
             "after": {
               "value": 19.9,
-              "n": 2150,
+              "n": 2170,
               "unit": "%"
             }
           },
@@ -41407,8 +41625,8 @@
               "unit": "s"
             },
             "after": {
-              "value": 56,
-              "n": 1282,
+              "value": 55,
+              "n": 1295,
               "unit": "s"
             }
           }
@@ -41423,7 +41641,7 @@
         ],
         "label": "Best-fitting template instead of falling back",
         "live": "2026-11-03",
-        "days_since": 46,
+        "days_since": 47,
         "too_soon": false,
         "metrics": [
           {
@@ -41439,8 +41657,8 @@
               "unit": "%"
             },
             "after": {
-              "value": 61.8,
-              "n": 1646,
+              "value": 61.9,
+              "n": 1659,
               "unit": "%"
             }
           },
@@ -41457,8 +41675,8 @@
               "unit": "%"
             },
             "after": {
-              "value": 79.2,
-              "n": 1646,
+              "value": 79.1,
+              "n": 1659,
               "unit": "%"
             }
           }
@@ -41469,7 +41687,7 @@
         "covers": [],
         "label": "Live editor page (no 10s refresh)",
         "live": "2026-10-16T19:20:00",
-        "days_since": 63,
+        "days_since": 64,
         "too_soon": false,
         "metrics": [
           {
@@ -41486,7 +41704,7 @@
             },
             "after": {
               "value": 44,
-              "n": 1737,
+              "n": 1752,
               "unit": "s"
             }
           }
@@ -41494,7 +41712,7 @@
       }
     ],
     "roadmap": {
-      "fetched_at": "2026-12-19T10:31:51.262433+00:00",
+      "fetched_at": "2026-12-20T06:10:41.978294+00:00",
       "steps": [
         {
           "step": "s1",
@@ -41866,7 +42084,7 @@
     "initiative": {
       "root": "RD-8314",
       "label": "Breaking News AI",
-      "fetched_at": "2026-12-19T10:31:51.262433+00:00",
+      "fetched_at": "2026-12-20T06:10:41.978294+00:00",
       "url": "https://gdcgroup.atlassian.net/browse/RD-8314",
       "assignee": "Matthew Kulina",
       "sprints": [
@@ -44670,7 +44888,7 @@
       ]
     },
     "headline": {
-      "through": "2026-12-18",
+      "through": "2026-12-19",
       "windows": [
         7,
         30
@@ -44683,47 +44901,37 @@
       "race": {
         "d7": {
           "cur": {
-            "n": 132,
-            "median": 29,
-            "rw_first_pct": 7.6,
-            "tie_pct": 63.6,
-            "ud_first_pct": 28.8
+            "n": 130,
+            "median": 41,
+            "rw_first_pct": 6.2,
+            "tie_pct": 60.8,
+            "ud_first_pct": 33.1
           },
           "prior": {
-            "n": 135,
-            "median": 40,
-            "rw_first_pct": 3.7,
-            "tie_pct": 58.5,
-            "ud_first_pct": 37.8
+            "n": 138,
+            "median": 36,
+            "rw_first_pct": 4.3,
+            "tie_pct": 60.9,
+            "ud_first_pct": 34.8
           }
         },
         "d30": {
           "cur": {
-            "n": 604,
+            "n": 605,
             "median": 40,
-            "rw_first_pct": 4.3,
-            "tie_pct": 58.9,
-            "ud_first_pct": 36.8
+            "rw_first_pct": 4.1,
+            "tie_pct": 58.7,
+            "ud_first_pct": 37.2
           },
           "prior": {
-            "n": 672,
-            "median": 76,
-            "rw_first_pct": 2.1,
-            "tie_pct": 40.3,
-            "ud_first_pct": 57.6
+            "n": 679,
+            "median": 75,
+            "rw_first_pct": 2.2,
+            "tie_pct": 40.6,
+            "ud_first_pct": 57.1
           }
         },
         "rolling": [
-          [
-            "2026-09-19",
-            110,
-            126,
-            2.7,
-            7.4,
-            74,
-            16.7,
-            6
-          ],
           [
             "2026-09-20",
             112,
@@ -45623,6 +45831,16 @@
             52,
             0.0,
             21
+          ],
+          [
+            "2026-12-19",
+            41,
+            40,
+            6.2,
+            4.1,
+            52,
+            0.0,
+            13
           ]
         ]
       },
@@ -45630,38 +45848,38 @@
         "since": "2026-10-28",
         "d7": {
           "cur": {
-            "template_posts": 204,
-            "freeform_posts": 31,
-            "share": 86.8,
-            "template_unedited": 44.6,
+            "template_posts": 201,
+            "freeform_posts": 30,
+            "share": 87.0,
+            "template_unedited": 44.3,
             "freeform_unedited": 0.0,
-            "automated": 38.7
+            "automated": 38.5
           },
           "prior": {
             "template_posts": 237,
-            "freeform_posts": 21,
-            "share": 91.9,
-            "template_unedited": 24.5,
-            "freeform_unedited": 4.8,
-            "automated": 22.5
+            "freeform_posts": 25,
+            "share": 90.5,
+            "template_unedited": 26.6,
+            "freeform_unedited": 4.0,
+            "automated": 24.0
           }
         },
         "d30": {
           "cur": {
-            "template_posts": 837,
-            "freeform_posts": 222,
-            "share": 79.0,
-            "template_unedited": 30.0,
-            "freeform_unedited": 3.2,
-            "automated": 23.7
+            "template_posts": 831,
+            "freeform_posts": 204,
+            "share": 80.3,
+            "template_unedited": 29.6,
+            "freeform_unedited": 3.4,
+            "automated": 23.8
           },
           "prior": {
-            "template_posts": 223,
-            "freeform_posts": 619,
-            "share": 26.5,
-            "template_unedited": 34.5,
-            "freeform_unedited": 8.6,
-            "automated": 9.1
+            "template_posts": 239,
+            "freeform_posts": 640,
+            "share": 27.2,
+            "template_unedited": 36.0,
+            "freeform_unedited": 8.3,
+            "automated": 9.8
           }
         },
         "daily": [
@@ -46444,69 +46662,70 @@
             17,
             2,
             0
+          ],
+          [
+            "2026-12-19",
+            10,
+            3,
+            87.0,
+            44.3,
+            0.0,
+            80.3,
+            29.6,
+            3.4,
+            10,
+            4,
+            3,
+            0
           ]
         ]
       },
       "steps": {
         "d7": {
           "cur": {
-            "s1": 16,
-            "s2": 37,
+            "s1": 15,
+            "s2": 38,
             "s2a": 14,
-            "s2b": 20,
-            "s3": 15,
-            "total": 79,
+            "s2b": 24,
+            "s3": 16,
+            "total": 81,
             "n": 180,
-            "hand_pct": 20.2
+            "hand_pct": 20.9
           },
           "prior": {
             "s1": 15,
             "s2": 34,
             "s2a": 12,
-            "s2b": 21,
-            "s3": 18,
-            "total": 74,
-            "n": 200,
-            "hand_pct": 18.1
+            "s2b": 20,
+            "s3": 17,
+            "total": 72,
+            "n": 203,
+            "hand_pct": 18.0
           }
         },
         "d30": {
           "cur": {
             "s1": 15,
-            "s2": 36,
-            "s2a": 11,
+            "s2": 37,
+            "s2a": 12,
             "s2b": 25,
             "s3": 19,
             "total": 81,
-            "n": 819,
+            "n": 803,
             "hand_pct": 19.2
           },
           "prior": {
             "s1": 15,
-            "s2": 54,
+            "s2": 53,
             "s2a": 7,
             "s2b": 47,
-            "s3": 24,
-            "total": 104,
-            "n": 847,
-            "hand_pct": 20.6
+            "s3": 23,
+            "total": 102,
+            "n": 869,
+            "hand_pct": 20.7
           }
         },
         "daily": [
-          [
-            "2026-09-20",
-            45,
-            null,
-            null,
-            null,
-            169,
-            null,
-            null,
-            null,
-            null,
-            null,
-            2
-          ],
           [
             "2026-09-21",
             45,
@@ -47752,52 +47971,75 @@
             14,
             68,
             26
+          ],
+          [
+            "2026-12-19",
+            15,
+            14,
+            24,
+            16,
+            81,
+            14,
+            14,
+            27,
+            28,
+            76,
+            17
           ]
         ]
       },
       "by_template": {
         "d7": {
           "template": {
-            "s3": 11,
-            "s3_n": 97,
-            "gap": 42,
-            "gap_n": 74
+            "s3": 13,
+            "s3_n": 98,
+            "gap": 44,
+            "gap_n": 75
           },
           "freeform": {
-            "s3": 60,
+            "s3": 65,
             "s3_n": 13,
-            "gap": 20,
-            "gap_n": 9
+            "gap": 22,
+            "gap_n": 6
           }
         },
         "d30": {
           "template": {
             "s3": 14,
-            "s3_n": 417,
+            "s3_n": 419,
             "gap": 41,
-            "gap_n": 295
+            "gap_n": 302
           },
           "freeform": {
-            "s3": 36,
-            "s3_n": 90,
+            "s3": 42,
+            "s3_n": 89,
             "gap": 28,
-            "gap_n": 70
+            "gap_n": 67
           }
         }
       },
       "edit_time": {
         "d7": {
-          "sampled": 110,
-          "total": 3339,
-          "posts": 181,
+          "sampled": 111,
+          "total": 4334,
+          "posts": 182,
           "items": [
+            {
+              "template": "freeform",
+              "case": "Other",
+              "n": 5,
+              "median": 65,
+              "total": 1107,
+              "share": 25.5,
+              "edited_pct": 100
+            },
             {
               "template": "catalog",
               "case": "outlook/play",
               "n": 13,
-              "median": 69,
-              "total": 999,
-              "share": 29.9,
+              "median": 65,
+              "total": 939,
+              "share": 21.7,
               "edited_pct": 92
             },
             {
@@ -47806,25 +48048,16 @@
               "n": 4,
               "median": 60,
               "total": 275,
-              "share": 8.2,
+              "share": 6.3,
               "edited_pct": 100
             },
             {
               "template": "freeform",
               "case": "Return & Recovery Status",
-              "n": 5,
-              "median": 34,
-              "total": 267,
-              "share": 8.0,
-              "edited_pct": 100
-            },
-            {
-              "template": "freeform",
-              "case": "Other",
               "n": 4,
-              "median": 60,
-              "total": 207,
-              "share": 6.2,
+              "median": 54,
+              "total": 233,
+              "share": 5.4,
               "edited_pct": 100
             },
             {
@@ -47832,8 +48065,8 @@
               "case": "Injury Status & Availability",
               "n": 3,
               "median": 64,
-              "total": 159,
-              "share": 4.8,
+              "total": 192,
+              "share": 4.4,
               "edited_pct": 100
             },
             {
@@ -47842,26 +48075,26 @@
               "n": 16,
               "median": 8,
               "total": 141,
-              "share": 4.2,
+              "share": 3.3,
               "edited_pct": 38
-            },
-            {
-              "template": "catalog",
-              "case": "designation/listed",
-              "n": 4,
-              "median": 8,
-              "total": 108,
-              "share": 3.2,
-              "edited_pct": 25
             },
             {
               "template": "practice_report",
               "case": "report",
-              "n": 14,
+              "n": 15,
               "median": 6,
-              "total": 100,
+              "total": 128,
               "share": 3.0,
-              "edited_pct": 0
+              "edited_pct": 7
+            },
+            {
+              "template": "catalog",
+              "case": "designation/listed",
+              "n": 3,
+              "median": 28,
+              "total": 120,
+              "share": 2.8,
+              "edited_pct": 67
             },
             {
               "template": "catalog",
@@ -47869,7 +48102,7 @@
               "n": 2,
               "median": 44,
               "total": 87,
-              "share": 2.6,
+              "share": 2.0,
               "edited_pct": 100
             },
             {
@@ -47878,7 +48111,16 @@
               "n": 1,
               "median": 84,
               "total": 84,
-              "share": 2.5,
+              "share": 1.9,
+              "edited_pct": 100
+            },
+            {
+              "template": "catalog",
+              "case": "ingame/sustained",
+              "n": 2,
+              "median": 41,
+              "total": 82,
+              "share": 1.9,
               "edited_pct": 100
             },
             {
@@ -47887,7 +48129,7 @@
               "n": 3,
               "median": 6,
               "total": 81,
-              "share": 2.4,
+              "share": 1.9,
               "edited_pct": 33
             },
             {
@@ -47896,8 +48138,26 @@
               "n": 1,
               "median": 81,
               "total": 81,
-              "share": 2.4,
+              "share": 1.9,
               "edited_pct": 100
+            },
+            {
+              "template": "freeform",
+              "case": "Injury Sustained",
+              "n": 1,
+              "median": 72,
+              "total": 72,
+              "share": 1.7,
+              "edited_pct": 100
+            },
+            {
+              "template": "game_day",
+              "case": "inferred_active",
+              "n": 5,
+              "median": 11,
+              "total": 71,
+              "share": 1.6,
+              "edited_pct": 60
             },
             {
               "template": "catalog",
@@ -47905,26 +48165,26 @@
               "n": 2,
               "median": 34,
               "total": 68,
-              "share": 2.0,
+              "share": 1.6,
               "edited_pct": 100
             },
             {
-              "template": "game_day",
-              "case": "inferred_active",
-              "n": 4,
-              "median": 16,
-              "total": 66,
-              "share": 2.0,
-              "edited_pct": 75
+              "template": "catalog",
+              "case": "depth/starter",
+              "n": 2,
+              "median": 32,
+              "total": 63,
+              "share": 1.5,
+              "edited_pct": 100
             },
             {
-              "template": "freeform",
-              "case": "Contract & Roster Moves",
-              "n": 1,
-              "median": 60,
-              "total": 60,
-              "share": 1.8,
-              "edited_pct": 100
+              "template": "catalog",
+              "case": "gameday/out_rest",
+              "n": 6,
+              "median": 10,
+              "total": 58,
+              "share": 1.3,
+              "edited_pct": 17
             },
             {
               "template": "catalog",
@@ -47932,7 +48192,7 @@
               "n": 1,
               "median": 55,
               "total": 55,
-              "share": 1.6,
+              "share": 1.3,
               "edited_pct": 100
             },
             {
@@ -47941,7 +48201,16 @@
               "n": 1,
               "median": 55,
               "total": 55,
-              "share": 1.6,
+              "share": 1.3,
+              "edited_pct": 100
+            },
+            {
+              "template": "catalog",
+              "case": "ingame/left",
+              "n": 2,
+              "median": 26,
+              "total": 51,
+              "share": 1.2,
               "edited_pct": 100
             },
             {
@@ -47950,7 +48219,7 @@
               "n": 2,
               "median": 24,
               "total": 47,
-              "share": 1.4,
+              "share": 1.1,
               "edited_pct": 50
             },
             {
@@ -47959,35 +48228,17 @@
               "n": 1,
               "median": 44,
               "total": 44,
-              "share": 1.3,
+              "share": 1.0,
               "edited_pct": 100
             },
             {
               "template": "catalog",
-              "case": "transaction/activated",
-              "n": 3,
-              "median": 9,
-              "total": 44,
-              "share": 1.3,
-              "edited_pct": 33
-            },
-            {
-              "template": "catalog",
-              "case": "depth/starter",
+              "case": "sighting/participating",
               "n": 2,
-              "median": 20,
-              "total": 40,
-              "share": 1.2,
+              "median": 18,
+              "total": 35,
+              "share": 0.8,
               "edited_pct": 50
-            },
-            {
-              "template": "catalog",
-              "case": "gameday/out_rest",
-              "n": 4,
-              "median": 8,
-              "total": 37,
-              "share": 1.1,
-              "edited_pct": 25
             },
             {
               "template": "catalog",
@@ -47995,17 +48246,8 @@
               "n": 5,
               "median": 5,
               "total": 33,
-              "share": 1.0,
+              "share": 0.8,
               "edited_pct": 20
-            },
-            {
-              "template": "catalog",
-              "case": "ingame/left",
-              "n": 1,
-              "median": 32,
-              "total": 32,
-              "share": 1.0,
-              "edited_pct": 100
             },
             {
               "template": "catalog",
@@ -48013,16 +48255,16 @@
               "n": 1,
               "median": 27,
               "total": 27,
-              "share": 0.8,
+              "share": 0.6,
               "edited_pct": 100
             },
             {
               "template": "catalog",
-              "case": "ingame/sustained",
+              "case": "ingame/tent",
               "n": 1,
-              "median": 24,
-              "total": 24,
-              "share": 0.7,
+              "median": 25,
+              "total": 25,
+              "share": 0.6,
               "edited_pct": 100
             },
             {
@@ -48031,24 +48273,6 @@
               "n": 1,
               "median": 23,
               "total": 23,
-              "share": 0.7,
-              "edited_pct": 100
-            },
-            {
-              "template": "catalog",
-              "case": "sighting/not_seen",
-              "n": 1,
-              "median": 17,
-              "total": 17,
-              "share": 0.5,
-              "edited_pct": 100
-            },
-            {
-              "template": "catalog",
-              "case": "sighting/participating",
-              "n": 2,
-              "median": 8,
-              "total": 16,
               "share": 0.5,
               "edited_pct": 100
             },
@@ -48058,7 +48282,7 @@
               "n": 1,
               "median": 16,
               "total": 16,
-              "share": 0.5,
+              "share": 0.4,
               "edited_pct": 100
             },
             {
@@ -48067,17 +48291,8 @@
               "n": 1,
               "median": 13,
               "total": 13,
-              "share": 0.4,
+              "share": 0.3,
               "edited_pct": 100
-            },
-            {
-              "template": "catalog",
-              "case": "designation/ruled_out",
-              "n": 2,
-              "median": 6,
-              "total": 13,
-              "share": 0.4,
-              "edited_pct": 50
             },
             {
               "template": "catalog",
@@ -48094,33 +48309,42 @@
               "n": 1,
               "median": 9,
               "total": 9,
-              "share": 0.3,
+              "share": 0.2,
               "edited_pct": 100
+            },
+            {
+              "template": "catalog",
+              "case": "gameday/returned",
+              "n": 1,
+              "median": 8,
+              "total": 8,
+              "share": 0.2,
+              "edited_pct": 0
             }
           ]
         },
         "d30": {
-          "sampled": 507,
-          "total": 15952,
-          "posts": 830,
+          "sampled": 508,
+          "total": 17047,
+          "posts": 815,
           "items": [
             {
               "template": "catalog",
               "case": "outlook/play",
-              "n": 46,
+              "n": 48,
               "median": 32,
-              "total": 2578,
-              "share": 16.2,
+              "total": 2659,
+              "share": 15.6,
               "edited_pct": 96
             },
             {
               "template": "freeform",
               "case": "Other",
-              "n": 18,
-              "median": 44,
-              "total": 1361,
-              "share": 8.5,
-              "edited_pct": 94
+              "n": 19,
+              "median": 46,
+              "total": 2261,
+              "share": 13.3,
+              "edited_pct": 95
             },
             {
               "template": "freeform",
@@ -48128,7 +48352,7 @@
               "n": 19,
               "median": 57,
               "total": 1187,
-              "share": 7.4,
+              "share": 7.0,
               "edited_pct": 100
             },
             {
@@ -48137,35 +48361,35 @@
               "n": 16,
               "median": 52,
               "total": 1145,
-              "share": 7.2,
+              "share": 6.7,
               "edited_pct": 100
             },
             {
               "template": "freeform",
               "case": "Training & Practice",
-              "n": 16,
-              "median": 27,
-              "total": 1078,
-              "share": 6.8,
-              "edited_pct": 94
-            },
-            {
-              "template": "practice_report",
-              "case": "report",
-              "n": 83,
-              "median": 10,
-              "total": 963,
-              "share": 6.0,
-              "edited_pct": 51
+              "n": 12,
+              "median": 31,
+              "total": 1000,
+              "share": 5.9,
+              "edited_pct": 92
             },
             {
               "template": "freeform",
               "case": "Injury Status & Availability",
-              "n": 22,
-              "median": 40,
-              "total": 942,
-              "share": 5.9,
+              "n": 23,
+              "median": 43,
+              "total": 986,
+              "share": 5.8,
               "edited_pct": 91
+            },
+            {
+              "template": "practice_report",
+              "case": "report",
+              "n": 73,
+              "median": 10,
+              "total": 817,
+              "share": 4.8,
+              "edited_pct": 53
             },
             {
               "template": "catalog",
@@ -48173,7 +48397,7 @@
               "n": 57,
               "median": 10,
               "total": 735,
-              "share": 4.6,
+              "share": 4.3,
               "edited_pct": 51
             },
             {
@@ -48182,7 +48406,7 @@
               "n": 19,
               "median": 21,
               "total": 501,
-              "share": 3.1,
+              "share": 2.9,
               "edited_pct": 84
             },
             {
@@ -48191,17 +48415,17 @@
               "n": 9,
               "median": 48,
               "total": 413,
-              "share": 2.6,
+              "share": 2.4,
               "edited_pct": 100
             },
             {
               "template": "catalog",
               "case": "designation/listed",
-              "n": 14,
+              "n": 15,
               "median": 6,
-              "total": 295,
-              "share": 1.8,
-              "edited_pct": 36
+              "total": 323,
+              "share": 1.9,
+              "edited_pct": 40
             },
             {
               "template": "freeform",
@@ -48209,7 +48433,7 @@
               "n": 7,
               "median": 18,
               "total": 277,
-              "share": 1.7,
+              "share": 1.6,
               "edited_pct": 100
             },
             {
@@ -48218,7 +48442,7 @@
               "n": 5,
               "median": 56,
               "total": 271,
-              "share": 1.7,
+              "share": 1.6,
               "edited_pct": 100
             },
             {
@@ -48227,7 +48451,7 @@
               "n": 4,
               "median": 65,
               "total": 254,
-              "share": 1.6,
+              "share": 1.5,
               "edited_pct": 100
             },
             {
@@ -48236,7 +48460,7 @@
               "n": 3,
               "median": 94,
               "total": 239,
-              "share": 1.5,
+              "share": 1.4,
               "edited_pct": 100
             },
             {
@@ -48245,7 +48469,7 @@
               "n": 14,
               "median": 6,
               "total": 206,
-              "share": 1.3,
+              "share": 1.2,
               "edited_pct": 29
             },
             {
@@ -48254,8 +48478,35 @@
               "n": 6,
               "median": 20,
               "total": 206,
-              "share": 1.3,
+              "share": 1.2,
               "edited_pct": 100
+            },
+            {
+              "template": "catalog",
+              "case": "ingame/sustained",
+              "n": 4,
+              "median": 50,
+              "total": 202,
+              "share": 1.2,
+              "edited_pct": 100
+            },
+            {
+              "template": "catalog",
+              "case": "gameday/out_rest",
+              "n": 13,
+              "median": 11,
+              "total": 186,
+              "share": 1.1,
+              "edited_pct": 38
+            },
+            {
+              "template": "catalog",
+              "case": "gameday/returned",
+              "n": 8,
+              "median": 20,
+              "total": 171,
+              "share": 1.0,
+              "edited_pct": 75
             },
             {
               "template": "catalog",
@@ -48263,26 +48514,8 @@
               "n": 3,
               "median": 23,
               "total": 168,
-              "share": 1.1,
+              "share": 1.0,
               "edited_pct": 67
-            },
-            {
-              "template": "catalog",
-              "case": "gameday/out_rest",
-              "n": 11,
-              "median": 11,
-              "total": 165,
-              "share": 1.0,
-              "edited_pct": 45
-            },
-            {
-              "template": "catalog",
-              "case": "gameday/returned",
-              "n": 7,
-              "median": 23,
-              "total": 163,
-              "share": 1.0,
-              "edited_pct": 86
             },
             {
               "template": "catalog",
@@ -48299,7 +48532,25 @@
               "n": 4,
               "median": 40,
               "total": 159,
-              "share": 1.0,
+              "share": 0.9,
+              "edited_pct": 100
+            },
+            {
+              "template": "freeform",
+              "case": "Injury Sustained",
+              "n": 4,
+              "median": 35,
+              "total": 158,
+              "share": 0.9,
+              "edited_pct": 100
+            },
+            {
+              "template": "catalog",
+              "case": "ingame/tent",
+              "n": 5,
+              "median": 25,
+              "total": 147,
+              "share": 0.9,
               "edited_pct": 100
             },
             {
@@ -48313,15 +48564,6 @@
             },
             {
               "template": "catalog",
-              "case": "ingame/sustained",
-              "n": 3,
-              "median": 41,
-              "total": 144,
-              "share": 0.9,
-              "edited_pct": 100
-            },
-            {
-              "template": "catalog",
               "case": "sighting/not_seen",
               "n": 8,
               "median": 14,
@@ -48331,21 +48573,30 @@
             },
             {
               "template": "catalog",
+              "case": "sighting/participating",
+              "n": 6,
+              "median": 22,
+              "total": 129,
+              "share": 0.8,
+              "edited_pct": 83
+            },
+            {
+              "template": "catalog",
               "case": "transaction/plan_activate",
               "n": 2,
               "median": 64,
               "total": 127,
-              "share": 0.8,
+              "share": 0.7,
               "edited_pct": 100
             },
             {
               "template": "catalog",
-              "case": "ingame/tent",
-              "n": 4,
-              "median": 25,
-              "total": 122,
-              "share": 0.8,
-              "edited_pct": 100
+              "case": "depth/starter",
+              "n": 6,
+              "median": 20,
+              "total": 118,
+              "share": 0.7,
+              "edited_pct": 50
             },
             {
               "template": "catalog",
@@ -48362,7 +48613,7 @@
               "n": 4,
               "median": 22,
               "total": 108,
-              "share": 0.7,
+              "share": 0.6,
               "edited_pct": 75
             },
             {
@@ -48371,15 +48622,6 @@
               "n": 3,
               "median": 30,
               "total": 103,
-              "share": 0.6,
-              "edited_pct": 100
-            },
-            {
-              "template": "catalog",
-              "case": "sighting/participating",
-              "n": 5,
-              "median": 17,
-              "total": 101,
               "share": 0.6,
               "edited_pct": 100
             },
@@ -48402,31 +48644,13 @@
               "edited_pct": 60
             },
             {
-              "template": "catalog",
-              "case": "depth/starter",
-              "n": 5,
-              "median": 10,
-              "total": 88,
-              "share": 0.6,
-              "edited_pct": 40
-            },
-            {
               "template": "game_day",
               "case": "inferred_active",
-              "n": 6,
-              "median": 12,
-              "total": 86,
+              "n": 7,
+              "median": 11,
+              "total": 91,
               "share": 0.5,
-              "edited_pct": 67
-            },
-            {
-              "template": "freeform",
-              "case": "Injury Sustained",
-              "n": 3,
-              "median": 27,
-              "total": 86,
-              "share": 0.5,
-              "edited_pct": 100
+              "edited_pct": 57
             },
             {
               "template": "catalog",
@@ -48479,8 +48703,17 @@
               "n": 3,
               "median": 9,
               "total": 56,
-              "share": 0.4,
+              "share": 0.3,
               "edited_pct": 67
+            },
+            {
+              "template": "catalog",
+              "case": "ingame/left",
+              "n": 2,
+              "median": 26,
+              "total": 51,
+              "share": 0.3,
+              "edited_pct": 100
             },
             {
               "template": "catalog",
@@ -48519,15 +48752,6 @@
               "edited_pct": 100
             },
             {
-              "template": "catalog",
-              "case": "ingame/left",
-              "n": 1,
-              "median": 32,
-              "total": 32,
-              "share": 0.2,
-              "edited_pct": 100
-            },
-            {
               "template": "game_day",
               "case": "exit",
               "n": 1,
@@ -48560,7 +48784,7 @@
               "n": 2,
               "median": 12,
               "total": 25,
-              "share": 0.2,
+              "share": 0.1,
               "edited_pct": 100
             },
             {
@@ -48569,7 +48793,7 @@
               "n": 2,
               "median": 12,
               "total": 24,
-              "share": 0.2,
+              "share": 0.1,
               "edited_pct": 50
             },
             {
@@ -48578,7 +48802,7 @@
               "n": 1,
               "median": 24,
               "total": 24,
-              "share": 0.2,
+              "share": 0.1,
               "edited_pct": 100
             },
             {
@@ -48658,14 +48882,6 @@
       },
       "source_race": {
         "daily": [
-          [
-            "2026-09-20",
-            148,
-            39,
-            130,
-            32,
-            34
-          ],
           [
             "2026-09-21",
             144,
@@ -49377,15 +49593,23 @@
             81,
             30,
             11
+          ],
+          [
+            "2026-12-19",
+            86,
+            50,
+            72,
+            51,
+            11
           ]
         ],
         "d7": {
-          "n": 89,
+          "n": 86,
           "rw": 86,
-          "ud": 52
+          "ud": 50
         },
         "d30": {
-          "n": 426,
+          "n": 429,
           "rw": 82,
           "ud": 40
         }
@@ -49398,86 +49622,186 @@
           "other": "Other"
         },
         "d7": {
-          "judged": 70,
-          "edited": 113,
-          "template": 15,
-          "wrong_match": 22,
-          "style": 33,
+          "judged": 69,
+          "edited": 112,
+          "template": 16,
+          "wrong_match": 24,
+          "style": 29,
           "other": 0
         },
         "p7": {
-          "judged": 131,
-          "edited": 179,
-          "template": 29,
-          "wrong_match": 32,
-          "style": 70,
+          "judged": 126,
+          "edited": 174,
+          "template": 27,
+          "wrong_match": 26,
+          "style": 73,
           "other": 0
         },
         "d30": {
           "judged": 358,
-          "edited": 586,
-          "template": 79,
-          "wrong_match": 81,
-          "style": 197,
+          "edited": 585,
+          "template": 80,
+          "wrong_match": 85,
+          "style": 192,
           "other": 1
         },
         "p30": {
-          "judged": 85,
-          "edited": 146,
+          "judged": 91,
+          "edited": 153,
           "template": 26,
           "wrong_match": 7,
-          "style": 51,
+          "style": 57,
           "other": 1
         },
         "weeks": [
           {
-            "start": "2026-11-21",
-            "judged": 61,
-            "edited": 101,
-            "template": 8,
-            "wrong_match": 10,
-            "style": 42,
+            "start": "2026-11-22",
+            "judged": 66,
+            "edited": 106,
+            "template": 9,
+            "wrong_match": 12,
+            "style": 44,
             "other": 1
           },
           {
-            "start": "2026-11-28",
-            "judged": 84,
-            "edited": 178,
+            "start": "2026-11-29",
+            "judged": 87,
+            "edited": 181,
+            "template": 28,
+            "wrong_match": 18,
+            "style": 41,
+            "other": 0
+          },
+          {
+            "start": "2026-12-06",
+            "judged": 126,
+            "edited": 174,
             "template": 27,
-            "wrong_match": 13,
-            "style": 44,
+            "wrong_match": 26,
+            "style": 73,
             "other": 0
           },
           {
-            "start": "2026-12-05",
-            "judged": 131,
-            "edited": 179,
-            "template": 29,
-            "wrong_match": 32,
-            "style": 70,
-            "other": 0
-          },
-          {
-            "start": "2026-12-12",
-            "judged": 70,
-            "edited": 113,
-            "template": 15,
-            "wrong_match": 22,
-            "style": 33,
+            "start": "2026-12-13",
+            "judged": 69,
+            "edited": 112,
+            "template": 16,
+            "wrong_match": 24,
+            "style": 29,
             "other": 0
           }
         ],
         "since": {
           "start": "2026-11-16",
           "label": "Send as-is",
-          "judged": 368,
-          "edited": 596,
-          "template": 83,
-          "wrong_match": 82,
-          "style": 202,
+          "judged": 378,
+          "edited": 602,
+          "template": 85,
+          "wrong_match": 88,
+          "style": 204,
           "other": 1
         },
         "posts": [
+          {
+            "posted_at": "2026-12-20T01:25:43Z",
+            "template": "catalog",
+            "template_case": "postgame/sighting",
+            "manual": false,
+            "draft": "Joe Milton (ankle) was spotted on crutches following Saturday's loss to the Seahawks.\n\nVia @JimmyKempski",
+            "posted": "Joe Milton (ankle) was spotted on crutches without a walking boot following Saturday's loss to the Seahawks.\n\nVia @JimmyKempski",
+            "reason": "template",
+            "why": "Editor added 'without a walking boot', a detail from the source."
+          },
+          {
+            "posted_at": "2026-12-20T00:34:33Z",
+            "template": "catalog",
+            "template_case": "ingame/tent",
+            "manual": false,
+            "draft": "Joe Milton went to the medical tent during Saturday's game against the Seahawks.\n\nVia @ReinerOlivia",
+            "posted": "Joe Milton (undisclosed) was carted to the locker room during Saturday's game against the Seahawks.\n\nVia @ReinerOlivia",
+            "reason": "wrong_match",
+            "why": "Draft says 'medical tent' but post says 'carted to locker room', different event."
+          },
+          {
+            "posted_at": "2026-12-20T00:29:35Z",
+            "template": "catalog",
+            "template_case": "ingame/left",
+            "manual": false,
+            "draft": "Zach Charbonnet went to the locker room during Saturday's game against the Eagles.\n\nVia @gbellseattle",
+            "posted": "Zach Charbonnet (undisclosed) went to the locker room during Saturday's game against the Eagles.\n\nVia @gbellseattle",
+            "reason": "style",
+            "why": "Editor added '(undisclosed)' injury designation to the post."
+          },
+          {
+            "posted_at": "2026-12-20T00:12:34Z",
+            "template": "catalog",
+            "template_case": "ingame/sustained",
+            "manual": false,
+            "draft": "DeVonta Smith sustained an apparent tailbone injury in Saturday's game against the Seahawks.\n\nVia @BKubena",
+            "posted": "DeVonta Smith was favoring his back on the sideline after taking a big hit during Saturday's game against the Seahawks.\n\nVia @BKubena",
+            "reason": "wrong_match",
+            "why": "Draft says 'sustained injury'; post says 'favoring his back', indicating not yet confirmed injured"
+          },
+          {
+            "posted_at": "2026-12-19T19:59:37Z",
+            "template": "practice_report",
+            "template_case": "report",
+            "manual": false,
+            "draft": "Rhamondre Stevenson (knee) was upgraded to a full participant on Saturday's practice report.\n\nVia @KCChiefs_Matt",
+            "posted": "Rhamondre Stevenson (knee) does not have an injury designation for Week 15.\n\nVia @KCChiefs_Matt",
+            "reason": "wrong_match",
+            "why": "Draft says upgraded to full participant; post says no injury designation."
+          },
+          {
+            "posted_at": "2026-12-19T19:26:04Z",
+            "template": "catalog",
+            "template_case": "outlook/play",
+            "manual": false,
+            "draft": "Brian Robinson Jr. (hamstring) is expected to return Sunday against the Commanders.\n\nVia @RapSheet",
+            "posted": "Brian Robinson Jr. (hamstring) is being activated from injured reserve Saturday.\n\nVia @RapSheet",
+            "reason": "wrong_match",
+            "why": "Draft says 'expected to return Sunday' but post says 'activating from IR Saturday'"
+          },
+          {
+            "posted_at": "2026-12-19T19:11:49Z",
+            "template": "catalog",
+            "template_case": "outlook/play",
+            "manual": false,
+            "draft": "Patrick Mahomes (hamstring) is expected to play Monday against the Patriots, per head coach Andy Reid.\n\nVia @SamMcDowell11",
+            "posted": "Patrick Mahomes (knee/hamstring) \"made it through the week healthy,\" and head coach Andy Reid expects he \"will be able to do everything\" Monday against the Chiefs.\n\nVia @SamMcDowell11",
+            "reason": "wrong_match",
+            "why": "Draft says 'against the Patriots' but posted says 'against the Chiefs'; also missing knee injury and direct quotes"
+          },
+          {
+            "posted_at": "2026-12-19T19:05:04Z",
+            "template": "catalog",
+            "template_case": "designation/listed",
+            "manual": true,
+            "draft": "Denzel Boston (concussion) is listed as questionable for Sunday's matchup with the Giants.\n\nVia @Browns",
+            "posted": "Denzel Boston (quadriceps) has cleared concussion protocol but is still listed as questionable for Sunday's game against the Giants.\n\nVia @Browns",
+            "reason": "wrong_match",
+            "why": "Draft says concussion injury; posted clarifies he cleared protocol, injury is quadriceps"
+          },
+          {
+            "posted_at": "2026-12-19T18:12:00Z",
+            "template": "catalog",
+            "template_case": "designation/listed",
+            "manual": false,
+            "draft": "Tommy DeVito (chest) will be listed as questionable for Monday's game against the Chiefs, and Mike Vrabel is \"hopeful\" there will be no setbacks, per head coach Mike Vrabel.\n\nVia @DougKyed",
+            "posted": "Tommy DeVito (chest) will be listed as questionable for Monday's game against the Chiefs, per head coach Mike Vrabel.\n\nVia @DougKyed",
+            "reason": "style",
+            "why": "Removed redundant 'and Mike Vrabel is hopeful there will be no setbacks' clause"
+          },
+          {
+            "posted_at": "2026-12-19T18:01:36Z",
+            "template": "catalog",
+            "template_case": "depth/starter",
+            "manual": false,
+            "draft": "Malik Willis (groin) will start Sunday against the Packers.\n\nVia @RapSheet",
+            "posted": "Malik Willis (groin) is expected to be activated from injured reserve and start against the Packers on Sunday.\n\nVia @RapSheet",
+            "reason": "template",
+            "why": "Editor added 'expected to be activated from injured reserve' detail from source"
+          },
           {
             "posted_at": "2026-12-18T22:13:50Z",
             "template": "catalog",
@@ -52997,66 +53321,6 @@
             "posted": "Brock Bowers (ankle/quadriceps) will be listed as questionable for Week 11, per head coach Klint Kubiak.\n\nVia @samwarren83",
             "reason": "style",
             "why": "Added 'quadriceps' to injury, changed 'for Sunday' to 'for Week 11', added 'listed as'"
-          },
-          {
-            "posted_at": "2026-11-19T23:06:29Z",
-            "template": "practice_report",
-            "template_case": "report",
-            "manual": false,
-            "draft": "Ladd McConkey (back) remained a limited participant on Thursday's practice report.\n\nVia @chargers",
-            "posted": "Ladd McConkey (back) remained a limited participant on Thursday's injury report.\n\nVia @chargers",
-            "reason": "style",
-            "why": "Changed 'practice report' to 'injury report'"
-          },
-          {
-            "posted_at": "2026-11-19T22:31:01Z",
-            "template": "practice_report",
-            "template_case": "report",
-            "manual": false,
-            "draft": "Omar Cooper (ankle/hip) remained a non-participant on Thursday's practice report.\n\nVia @nyjets",
-            "posted": "Omar Cooper (ankle/hip) remained a non-participant on Thursday's injury report.\n\nVia @nyjets",
-            "reason": "style",
-            "why": "Changed 'practice report' to 'injury report'"
-          },
-          {
-            "posted_at": "2026-11-19T22:26:32Z",
-            "template": "practice_report",
-            "template_case": "report",
-            "manual": false,
-            "draft": "Brock Bowers (ankle/quadricep) was upgraded to a limited participant on Thursday's practice report.\n\nVia @ryanmcfadden_",
-            "posted": "Brock Bowers (ankle/quadriceps) was upgraded to a limited participant on Thursday's practice report.\n\nVia @ryanmcfadden_",
-            "reason": "style",
-            "why": "Changed 'quadricep' to 'quadriceps' (correct spelling)."
-          },
-          {
-            "posted_at": "2026-11-19T21:17:44Z",
-            "template": "practice_report",
-            "template_case": "report",
-            "manual": false,
-            "draft": "Joe Burrow was listed as a full participant on Thursday's practice report.\n\nVia @Ben_Baby",
-            "posted": "Joe Burrow (illness) was listed as a full participant on Thursday's injury report.\n\nVia @Ben_Baby",
-            "reason": "style",
-            "why": "Added '(illness)' injury tag and changed 'practice report' to 'injury report'"
-          },
-          {
-            "posted_at": "2026-11-19T21:02:00Z",
-            "template": "practice_report",
-            "template_case": "report",
-            "manual": true,
-            "draft": "Jacory Croskey-Merritt (groin) was listed as a full participant on Thursday's practice report.\n\nVia @Commanders",
-            "posted": "Jacory Croskey-Merritt (groin) was listed as a full participant on Thursday's injury report.\n\nVia @Commanders",
-            "reason": "style",
-            "why": "Changed 'practice report' to 'injury report'"
-          },
-          {
-            "posted_at": "2026-11-19T00:13:47Z",
-            "template": "practice_report",
-            "template_case": "report",
-            "manual": false,
-            "draft": "Ladd McConkey (back) was listed as a limited participant on Wednesday's injury report.\n\nVia @chargers",
-            "posted": "Ladd McConkey (back) was listed as a limited participant on Wednesday's practice report.\n\nVia @chargers",
-            "reason": "style",
-            "why": "Changed 'injury report' to 'practice report'"
           }
         ]
       },
@@ -53082,26 +53346,26 @@
     }
   },
   "notes": {
-    "through": "2026-12-18",
+    "through": "2026-12-19",
     "cur": {
-      "median": 578,
+      "median": 535,
       "n": 177,
-      "posted": 185,
-      "no_note": 8,
-      "p25": 336,
-      "p75": 974,
+      "posted": 186,
+      "no_note": 9,
+      "p25": 290,
+      "p75": 877,
       "p95": 2523,
       "slow": 12,
       "handoff": {
-        "other": 154,
+        "other": 151,
         "known": 177
       }
     },
     "prior": {
-      "median": 546,
-      "n": 184,
-      "posted": 210,
-      "no_note": 26
+      "median": 572,
+      "n": 189,
+      "posted": 213,
+      "no_note": 24
     },
     "slow_minutes": 30,
     "day_min": 10,
@@ -53670,6 +53934,12 @@
         564,
         578,
         25
+      ],
+      [
+        "2026-12-19",
+        270,
+        535,
+        15
       ]
     ]
   }

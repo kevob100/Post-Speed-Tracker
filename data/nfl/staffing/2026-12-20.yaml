@@ -1,0 +1,84 @@
+# Generated from the x_watcher staffing sheet; edit the sheet, not this file.
+date: '2026-12-20'
+timezone: America/Chicago
+source: x_watcher
+roles: {tweets: Tweets (L1-2), distributor: Distributor (L3-5), writers: Writers}
+slots:
+- start: 05:00
+  tweets: [KOB]
+  distributor: [KOB]
+  writers: [KOB]
+- start: 06:00
+  tweets: [KOB]
+  distributor: [KOB]
+  writers: [Mike]
+- start: 07:00
+  tweets: [KOB]
+  distributor: [KOB]
+  writers: [KOB]
+- start: 08:00
+  tweets: [Adam]
+  distributor: [Adam]
+  writers: [Adam]
+- start: 09:00
+  tweets: [KOB, Adam]
+  distributor: [Eric C.]
+  writers: [Mike]
+- start: '10:00'
+  tweets: [KOB, Adam]
+  distributor:
+  - {name: Eric C., until: '10:15'}
+  - Adam
+  writers: [Eric C., Mike]
+- start: '11:00'
+  tweets: [Adam]
+  distributor: [Adam]
+  writers: [Eric C., Mike]
+- start: '12:00'
+  tweets: [Adam]
+  distributor: [Ryan W.]
+  writers: [Eric C.]
+- start: '13:00'
+  tweets: [Adam]
+  distributor: [Ryan W.]
+  writers: [Mike]
+- start: '14:00'
+  tweets: [Adam]
+  distributor: [Ryan W.]
+  writers: [Eric C.]
+- start: '15:00'
+  tweets: [Adam]
+  distributor: [Ryan W.]
+  writers: [Mike]
+- start: '16:00'
+  tweets: [KOB]
+  distributor: [Ryan W.]
+  writers: [Mike]
+- start: '17:00'
+  tweets: [KOB]
+  distributor: [Ryan W.]
+  writers: [Nick B.]
+- start: '18:00'
+  tweets: [KOB]
+  distributor: [Sasha]
+  writers: [Nick B., Sasha]
+- start: '19:00'
+  tweets: [KOB]
+  distributor: [Sasha]
+  writers: [Nick B., Sasha]
+- start: '20:00'
+  tweets: [Sasha]
+  distributor: [Sasha]
+  writers: [Nick B., Sasha]
+- start: '21:00'
+  tweets: [Sasha]
+  distributor: [Sasha]
+  writers: [Nick B., Sasha]
+- start: '22:00'
+  tweets: [Sasha]
+  distributor: [Nick B.]
+  writers: [Nick B., Sasha]
+- start: '23:00'
+  tweets: [Sasha]
+  distributor: [Nick B.]
+  writers: [Nick B., Sasha]
