@@ -1,12 +1,14 @@
 name: review-refresh
 
 # Manual: re-run only the Review tab's AI labelling (edit reasons, style patterns, freeform fit)
-# and rebuild its encrypted data. No X, no Slack. Pages deploys from the push below.
+# and rebuild its encrypted data, then publish. No X, no Slack. Started by hand, or Mondays
+# by Nick's Mac (~/.local/bin/pst-review-monday.sh) after it refreshes the template catalog.
 on:
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  actions: write            # dispatch deploy-pages: a GITHUB_TOKEN push doesn't trigger it
 
 concurrency:
   group: daily-pipeline
@@ -46,3 +48,7 @@ jobs:
           git add data/nfl docs/data/nfl/review.enc.json
           git commit -m "review-refresh: relabel edits, rebuild review data" || exit 0
           git pull --rebase -q && git push
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
