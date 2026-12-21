@@ -233,6 +233,11 @@ def build(data_dir: Path, docs_dir: Path, now: datetime, cfg: dict | None = None
     for r in tl:
         if r["posted_to_x_at"][:10] >= start and r.get("tweet_edited") in ("yes", "no"):
             otx.append([r["posted_to_x_at"][:10], r["tweet_edited"] == "yes", r["open_to_x_seconds"]])
+    # By day of week: every Monitor post as [Eastern day, edited yes/no, source tweet -> on X seconds].
+    from zoneinfo import ZoneInfo
+    et = ZoneInfo("America/New_York")
+    wk = [[parse_dt(r["posted_to_x_at"]).astimezone(et).date().isoformat(), r["tweet_edited"] == "yes", r.get("tweet_to_x_seconds")]
+          for r in tl if r["posted_to_x_at"][:10] >= start and r.get("tweet_edited") in ("yes", "no")]
     if tl:
         import bisect
         tl.sort(key=lambda r: r["posted_to_x_at"])
@@ -244,7 +249,7 @@ def build(data_dir: Path, docs_dir: Path, now: datetime, cfg: dict | None = None
             if len(hits) == 1:
                 p["ox"] = hits[0]["open_to_x_seconds"]
 
-    payload = {"generated": now.isoformat(), "otx": otx, "days": DAYS, "cases": cases, "posts": posts, "editors": eds, "races": races,
+    payload = {"generated": now.isoformat(), "otx": otx, "wk": wk, "days": DAYS, "cases": cases, "posts": posts, "editors": eds, "races": races,
                "catalog": catalog_mod.load(data_dir),
                "standing": (cfg or {}).get("review_standing_calls") or [],
                "goals": (cfg or {}).get("goals") or {}}

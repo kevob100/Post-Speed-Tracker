@@ -496,6 +496,23 @@
   }
 
   // ------------------------------------------------------------ render
+  // By day of week (Eastern days, every Monitor post): the last 4 full weeks vs the 4 before, whatever range is picked.
+  function weekTable(last) {
+    const W = R.wk || []; if (!W.length) return "";
+    const to = last, from = addD(to, -27), pto = addD(from, -1), pfrom = addD(pto, -27);
+    const names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], dow = d => (new Date(d + "T12:00:00Z").getUTCDay() + 6) % 7;
+    const agg = (f, t) => { const o = names.map(() => ({ n: 0, un: 0, sp: [] }));
+      W.forEach(([d, ed, s]) => { if (d < f || d > t) return; const a = o[dow(d)]; a.n++; if (!ed) a.un++; if (s != null) a.sp.push(s); }); return o; };
+    const cur = agg(from, to), prev = agg(pfrom, pto), all = cur.reduce((a, o) => ({ n: a.n + o.n, un: a.un + o.un }), { n: 0, un: 0 });
+    const avg = pct(all.un, all.n), hasPrev = prev.some(o => o.n);
+    return `<div class="rv-cases-h"><h4 class="rv-h4">By day of week</h4><span class="rv-sub">${day(from)}–${day(to)}, Eastern time, every Monitor post</span></div>
+      <div class="sm-card hl-tbl rv-cases"><table>
+        <thead><tr><th>Day</th><th>Posts</th><th>Sent unedited</th>${hasPrev ? `<th>4 weeks before</th>` : ""}<th>Source to X (median)</th></tr></thead>
+        <tbody>${cur.map((o, i) => { const u = pct(o.un, o.n), pu = pct(prev[i].un, prev[i].n), low = o.n >= 10 && u != null && avg != null && u <= avg - 10;
+          return `<tr><td>${names[i]}</td><td>${o.n}</td><td class="${low ? "rv-bad" : ""}">${fp(u)}</td>${hasPrev ? `<td>${fp(pu)}${prev[i].n ? ` <span class="rv-sub">(${prev[i].n})</span>` : ""}</td>` : ""}<td>${dur(median(o.sp))}</td></tr>`; }).join("")}</tbody></table>
+        <p class="rv-sub">All posts, template or freeform, so the unedited share runs below the template-only number above. Days 10+ points under the ${fp(avg)} average are marked red.</p></div>`;
+  }
+
   function render() {
     const host = $("rev"); if (!host || !R) return;
     const b = bounds(), n = span(b.from, b.to), pfrom = addD(b.from, -n), pto = addD(b.from, -1);
@@ -578,6 +595,7 @@
       <div class="rv-cases-h"><h4 class="rv-h4">By template case</h4>${reasonKey}</div>
       <div class="sm-card hl-tbl rv-cases" id="rv-cases"></div>
       ${editorTable(b, judged, reasonKey)}
+      ${weekTable(b.last)}
     </section>
 
 
