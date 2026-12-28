@@ -36,44 +36,48 @@ slots:
   writers: [Eric C., Mike]
 - start: '12:00'
   tweets: [Adam]
-  distributor: [Ryan W.]
+  distributor: [Cullum]
   writers: [Eric C., Mike]
 - start: '13:00'
   tweets: [Adam]
-  distributor: [Ryan W.]
-  writers: [Eric C., Mike, Paul]
+  distributor:
+  - {name: Cullum, until: '13:30'}
+  - Adam
+  writers: [Eric C., Mike]
 - start: '14:00'
   tweets: [Adam]
-  distributor: [Ryan W.]
-  writers: [Eric C., Mike, Paul]
+  distributor:
+  - {name: Adam, until: '14:15'}
+  - Cullum
+  writers: [Eric C., Mike]
 - start: '15:00'
   tweets: [Adam]
-  distributor: [Ryan W.]
-  writers: [Mike, Paul]
+  distributor: [Cullum]
+  writers: [Eric C., Mike]
 - start: '16:00'
   tweets: [KOB]
-  distributor: [Ryan W.]
+  distributor: [Cullum]
   writers: [Eric C., Mike]
 - start: '17:00'
   tweets: [KOB]
-  distributor: [Ryan W.]
+  distributor: [Cullum]
   writers: [Eric C., Nick B.]
 - start: '18:00'
   tweets: [KOB]
   distributor: [Sasha]
-  writers: [Nick B., Sasha]
+  writers: [Mensio, Nick B.]
 - start: '19:00'
   tweets: [KOB]
   distributor: [Sasha]
-  writers: [Nick B., Sasha]
+  writers: [Mensio, Nick B.]
 - start: '20:00'
   tweets: [Sasha]
   distributor: [Sasha]
-  writers: [Nick B., Sasha]
+  writers: [Mensio, Nick B.]
 - start: '21:00'
   tweets: [Sasha]
   distributor: [Sasha]
-  writers: [Nick B., Sasha]
+  writers: [Mensio, Nick B.]
 - start: '22:00'
   tweets: [Sasha]
   distributor: [Nick B.]
