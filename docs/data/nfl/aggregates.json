@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-28T13:57:09.395250+00:00",
+  "generated_at": "2026-12-29T06:08:31.195095+00:00",
   "analysis_start": null,
   "summary": {
-    "matched": 2894,
-    "rotowire_first": 336,
-    "rotowire_first_rate": 0.1161,
-    "median_lead_seconds": -81.0,
+    "matched": 2915,
+    "rotowire_first": 337,
+    "rotowire_first_rate": 0.1156,
+    "median_lead_seconds": -82,
     "mean_lead_seconds": -145.5,
-    "avg_lead_seconds": 186.7,
-    "avg_trail_seconds": 189.3,
-    "median_win_lead_seconds": 43.0,
+    "avg_lead_seconds": 187.4,
+    "avg_trail_seconds": 189.2,
+    "median_win_lead_seconds": 43,
     "median_win_trail_seconds": 100,
-    "rotowire_only": 1444,
-    "underdog_only": 1622,
+    "rotowire_only": 1447,
+    "underdog_only": 1629,
     "roundup_only": 433,
     "rotowire_update_only": 211,
-    "underdog_update_only": 200,
-    "rotowire_duplicate": 417,
-    "underdog_duplicate": 664
+    "underdog_update_only": 203,
+    "rotowire_duplicate": 419,
+    "underdog_duplicate": 667
   },
   "headline": {
     "days": 30,
     "tie_seconds": 60,
-    "since": "2026-11-28",
-    "matched": 588,
-    "rotowire_first": 27,
-    "ties": 330,
-    "underdog_first": 231,
-    "rotowire_first_rate": 0.0459,
-    "tie_rate": 0.5612,
-    "underdog_first_rate": 0.3929,
-    "median_lead_seconds": -42.0,
-    "stories": 1124,
-    "matched_rate": 0.5231,
-    "rotowire_missed": 289,
-    "rotowire_missed_rate": 0.2571,
-    "underdog_missed": 247,
-    "underdog_missed_rate": 0.2198
+    "since": "2026-11-29",
+    "matched": 602,
+    "rotowire_first": 28,
+    "ties": 327,
+    "underdog_first": 247,
+    "rotowire_first_rate": 0.0465,
+    "tie_rate": 0.5432,
+    "underdog_first_rate": 0.4103,
+    "median_lead_seconds": -44.0,
+    "stories": 1141,
+    "matched_rate": 0.5276,
+    "rotowire_missed": 291,
+    "rotowire_missed_rate": 0.255,
+    "underdog_missed": 248,
+    "underdog_missed_rate": 0.2174
   },
   "weekly": [
     {
@@ -782,22 +782,22 @@
     },
     {
       "period": "2026-W53",
-      "matched": 2,
-      "rotowire_first": 0,
-      "rotowire_first_rate": 0.0,
-      "median_lead_seconds": -182.0,
-      "mean_lead_seconds": -182,
-      "avg_lead_seconds": null,
-      "avg_trail_seconds": 182,
-      "median_win_lead_seconds": null,
-      "median_win_trail_seconds": 182.0,
-      "rotowire_only": 0,
-      "underdog_only": 2,
+      "matched": 23,
+      "rotowire_first": 1,
+      "rotowire_first_rate": 0.0435,
+      "median_lead_seconds": -150,
+      "mean_lead_seconds": -154.5,
+      "avg_lead_seconds": 412,
+      "avg_trail_seconds": 180.2,
+      "median_win_lead_seconds": 412,
+      "median_win_trail_seconds": 164.0,
+      "rotowire_only": 3,
+      "underdog_only": 9,
       "roundup_only": 0,
       "rotowire_update_only": 0,
-      "underdog_update_only": 1,
-      "rotowire_duplicate": 0,
-      "underdog_duplicate": 1
+      "underdog_update_only": 4,
+      "rotowire_duplicate": 2,
+      "underdog_duplicate": 4
     }
   ],
   "monthly": [
@@ -955,22 +955,22 @@
     },
     {
       "period": "2026-12",
-      "matched": 535,
-      "rotowire_first": 91,
-      "rotowire_first_rate": 0.1701,
-      "median_lead_seconds": -41,
-      "mean_lead_seconds": -78.2,
-      "avg_lead_seconds": 116.8,
-      "avg_trail_seconds": 118.1,
-      "median_win_lead_seconds": 28,
-      "median_win_trail_seconds": 52.0,
-      "rotowire_only": 236,
-      "underdog_only": 316,
+      "matched": 556,
+      "rotowire_first": 92,
+      "rotowire_first_rate": 0.1655,
+      "median_lead_seconds": -43.0,
+      "mean_lead_seconds": -81.0,
+      "avg_lead_seconds": 120.0,
+      "avg_trail_seconds": 120.8,
+      "median_win_lead_seconds": 28.5,
+      "median_win_trail_seconds": 54.0,
+      "rotowire_only": 239,
+      "underdog_only": 323,
       "roundup_only": 60,
       "rotowire_update_only": 60,
-      "underdog_update_only": 34,
-      "rotowire_duplicate": 70,
-      "underdog_duplicate": 125
+      "underdog_update_only": 37,
+      "rotowire_duplicate": 72,
+      "underdog_duplicate": 128
     }
   ],
   "trend": {
@@ -11508,32 +11508,71 @@
       {
         "period": "2026-12-28",
         "label": "Dec 28",
+        "matched": 21,
+        "rotowire_first": 1,
+        "median_lead_seconds": -150,
+        "rolling1_median_seconds": -150,
+        "rolling1_matched": 21,
+        "rolling1_days": 1.0,
+        "rolling1_sourced": 19,
+        "rolling1_rw_from_source": 201,
+        "rolling1_ud_from_source": 45,
+        "rolling7_median_seconds": -50,
+        "rolling7_matched": 125,
+        "rolling7_days": 7.0,
+        "rolling7_sourced": 84,
+        "rolling7_rw_from_source": 91.0,
+        "rolling7_ud_from_source": 45.5,
+        "rolling30_median_seconds": -44.0,
+        "rolling30_matched": 602,
+        "rolling30_days": 30.0,
+        "rolling30_sourced": 447,
+        "rolling30_rw_from_source": 90,
+        "rolling30_ud_from_source": 40,
+        "sourced": 19,
+        "rw_from_source": 201,
+        "ud_from_source": 45,
+        "rolling_median_seconds": -50,
+        "rolling_matched": 125,
+        "detail": {
+          "rotowire_first": 1,
+          "ties": 2,
+          "underdog_first": 18,
+          "median_win_lead_seconds": 412,
+          "median_win_trail_seconds": 164.0,
+          "rotowire_only": 3,
+          "underdog_only": 7
+        }
+      },
+      {
+        "period": "2026-12-29",
+        "label": "Dec 29",
         "matched": 0,
         "rotowire_first": 0,
         "median_lead_seconds": null,
-        "rolling1_median_seconds": -66.0,
+        "rolling1_median_seconds": -115.5,
         "rolling1_matched": 10,
         "rolling1_days": 1.5,
         "rolling1_sourced": 10,
-        "rolling1_rw_from_source": 124.0,
-        "rolling1_ud_from_source": 34.5,
-        "rolling7_median_seconds": -38.5,
-        "rolling7_matched": 104,
+        "rolling1_rw_from_source": 196.5,
+        "rolling1_ud_from_source": 49.0,
+        "rolling7_median_seconds": -54.5,
+        "rolling7_matched": 114,
         "rolling7_days": 7.0,
-        "rolling7_sourced": 65,
-        "rolling7_rw_from_source": 78,
-        "rolling7_ud_from_source": 46,
-        "rolling30_median_seconds": -42,
-        "rolling30_matched": 581,
+        "rolling7_sourced": 78,
+        "rolling7_rw_from_source": 91.0,
+        "rolling7_ud_from_source": 44.5,
+        "rolling30_median_seconds": -44.0,
+        "rolling30_matched": 580,
         "rolling30_days": 30.0,
-        "rolling30_sourced": 428,
-        "rolling30_rw_from_source": 86.0,
-        "rolling30_ud_from_source": 40.0,
+        "rolling30_sourced": 429,
+        "rolling30_rw_from_source": 91,
+        "rolling30_ud_from_source": 40,
         "sourced": 10,
-        "rw_from_source": 124.0,
-        "ud_from_source": 34.5,
-        "rolling_median_seconds": -38.5,
-        "rolling_matched": 104,
+        "rw_from_source": 196.5,
+        "ud_from_source": 49.0,
+        "rolling_median_seconds": -54.5,
+        "rolling_matched": 114,
         "detail": {
           "rotowire_first": 0,
           "ties": 0,
@@ -12233,19 +12272,37 @@
       {
         "period": "2026-12-22",
         "label": "Week 16",
-        "matched": 104,
-        "rotowire_first": 18,
-        "median_lead_seconds": -38.5,
-        "rolling_median_seconds": -41,
-        "rolling_matched": 535,
+        "matched": 125,
+        "rotowire_first": 19,
+        "median_lead_seconds": -50,
+        "rolling_median_seconds": -43.0,
+        "rolling_matched": 556,
         "detail": {
-          "rotowire_first": 5,
-          "ties": 59,
-          "underdog_first": 40,
-          "median_win_lead_seconds": 32.0,
-          "median_win_trail_seconds": 51.5,
-          "rotowire_only": 42,
-          "underdog_only": 67
+          "rotowire_first": 6,
+          "ties": 61,
+          "underdog_first": 58,
+          "median_win_lead_seconds": 35,
+          "median_win_trail_seconds": 68.0,
+          "rotowire_only": 45,
+          "underdog_only": 74
+        }
+      },
+      {
+        "period": "2026-12-29",
+        "label": "Week 17",
+        "matched": 0,
+        "rotowire_first": 0,
+        "median_lead_seconds": null,
+        "rolling_median_seconds": -42.0,
+        "rolling_matched": 378,
+        "detail": {
+          "rotowire_first": 0,
+          "ties": 0,
+          "underdog_first": 0,
+          "median_win_lead_seconds": null,
+          "median_win_trail_seconds": null,
+          "rotowire_only": 0,
+          "underdog_only": 0
         }
       }
     ],
@@ -12397,19 +12454,19 @@
       {
         "period": "2026-12",
         "label": "Dec 2026",
-        "matched": 535,
-        "rotowire_first": 91,
-        "median_lead_seconds": -41,
-        "rolling_median_seconds": -66,
-        "rolling_matched": 1931,
+        "matched": 556,
+        "rotowire_first": 92,
+        "median_lead_seconds": -43.0,
+        "rolling_median_seconds": -67.0,
+        "rolling_matched": 1952,
         "detail": {
-          "rotowire_first": 26,
-          "ties": 306,
-          "underdog_first": 203,
-          "median_win_lead_seconds": 28,
-          "median_win_trail_seconds": 52.0,
-          "rotowire_only": 236,
-          "underdog_only": 314
+          "rotowire_first": 27,
+          "ties": 308,
+          "underdog_first": 221,
+          "median_win_lead_seconds": 28.5,
+          "median_win_trail_seconds": 54.0,
+          "rotowire_only": 239,
+          "underdog_only": 321
         }
       }
     ]
@@ -13308,6 +13365,16 @@
       "date": "2026-12-28",
       "account": "underdog",
       "followers_count": 442615
+    },
+    {
+      "date": "2026-12-29",
+      "account": "rotowire",
+      "followers_count": 148975
+    },
+    {
+      "date": "2026-12-29",
+      "account": "underdog",
+      "followers_count": 442758
     }
   ],
   "season_weeks": [
@@ -13684,23 +13751,23 @@
       "week": 16,
       "start": "2026-12-22",
       "end": "2026-12-28",
-      "matched": 104,
-      "rotowire_first": 18,
-      "rotowire_first_rate": 0.1731,
-      "median_lead_seconds": -38.5,
-      "mean_lead_seconds": -112,
-      "avg_lead_seconds": 85.9,
-      "avg_trail_seconds": 153.4,
-      "median_win_lead_seconds": 32.0,
-      "median_win_trail_seconds": 51.5,
-      "rotowire_only": 42,
-      "underdog_only": 67,
+      "matched": 125,
+      "rotowire_first": 19,
+      "rotowire_first_rate": 0.152,
+      "median_lead_seconds": -50,
+      "mean_lead_seconds": -118.7,
+      "avg_lead_seconds": 103.1,
+      "avg_trail_seconds": 158.4,
+      "median_win_lead_seconds": 35,
+      "median_win_trail_seconds": 68.0,
+      "rotowire_only": 45,
+      "underdog_only": 74,
       "roundup_only": 3,
       "rotowire_update_only": 9,
-      "underdog_update_only": 9,
-      "rotowire_duplicate": 8,
-      "underdog_duplicate": 24,
-      "followups": 32
+      "underdog_update_only": 12,
+      "rotowire_duplicate": 10,
+      "underdog_duplicate": 27,
+      "followups": 37
     }
   ],
   "news_types": {
@@ -13727,9 +13794,9 @@
         "key": "injury_report",
         "label": "Practice / injury report",
         "season": {
-          "matched": 594,
-          "rotowire_first_rate": 0.1027,
-          "median_lead_seconds": -78.5
+          "matched": 595,
+          "rotowire_first_rate": 0.1025,
+          "median_lead_seconds": -78
         },
         "weeks": {
           "Week 1": {
@@ -13808,9 +13875,9 @@
             "median_lead_seconds": -18.5
           },
           "Week 16": {
-            "matched": 36,
-            "rotowire_first_rate": 0.1111,
-            "median_lead_seconds": -33.0
+            "matched": 37,
+            "rotowire_first_rate": 0.1081,
+            "median_lead_seconds": -32
           }
         }
       },
@@ -13818,9 +13885,9 @@
         "key": "game_status",
         "label": "Game status",
         "season": {
-          "matched": 573,
-          "rotowire_first_rate": 0.0855,
-          "median_lead_seconds": -68
+          "matched": 578,
+          "rotowire_first_rate": 0.0848,
+          "median_lead_seconds": -69.5
         },
         "weeks": {
           "Week 1": {
@@ -13899,9 +13966,9 @@
             "median_lead_seconds": -63.5
           },
           "Week 16": {
-            "matched": 28,
-            "rotowire_first_rate": 0.25,
-            "median_lead_seconds": -34.5
+            "matched": 33,
+            "rotowire_first_rate": 0.2121,
+            "median_lead_seconds": -45
           }
         }
       },
@@ -13909,8 +13976,8 @@
         "key": "in_game",
         "label": "In-game",
         "season": {
-          "matched": 452,
-          "rotowire_first_rate": 0.0863,
+          "matched": 454,
+          "rotowire_first_rate": 0.0859,
           "median_lead_seconds": -80.0
         },
         "weeks": {
@@ -13990,9 +14057,9 @@
             "median_lead_seconds": -64
           },
           "Week 16": {
-            "matched": 15,
-            "rotowire_first_rate": 0.0667,
-            "median_lead_seconds": -69
+            "matched": 17,
+            "rotowire_first_rate": 0.0588,
+            "median_lead_seconds": -74
           }
         }
       },
@@ -14000,8 +14067,8 @@
         "key": "comments",
         "label": "Coach / reporter comments",
         "season": {
-          "matched": 242,
-          "rotowire_first_rate": 0.1529,
+          "matched": 248,
+          "rotowire_first_rate": 0.1532,
           "median_lead_seconds": -77.5
         },
         "weeks": {
@@ -14081,9 +14148,9 @@
             "median_lead_seconds": -28.5
           },
           "Week 16": {
-            "matched": 8,
-            "rotowire_first_rate": 0.0,
-            "median_lead_seconds": -73.5
+            "matched": 14,
+            "rotowire_first_rate": 0.0714,
+            "median_lead_seconds": -75.5
           }
         }
       },
@@ -14091,9 +14158,9 @@
         "key": "practice_obs",
         "label": "Practice observation",
         "season": {
-          "matched": 237,
-          "rotowire_first_rate": 0.173,
-          "median_lead_seconds": -71
+          "matched": 240,
+          "rotowire_first_rate": 0.1708,
+          "median_lead_seconds": -72.0
         },
         "weeks": {
           "Week 1": {
@@ -14172,9 +14239,9 @@
             "median_lead_seconds": -10
           },
           "Week 16": {
-            "matched": 7,
-            "rotowire_first_rate": 0.5714,
-            "median_lead_seconds": 13
+            "matched": 10,
+            "rotowire_first_rate": 0.4,
+            "median_lead_seconds": -53.5
           }
         }
       },
@@ -14273,8 +14340,8 @@
         "key": "diagnosis",
         "label": "Diagnosis / timeline",
         "season": {
-          "matched": 132,
-          "rotowire_first_rate": 0.053,
+          "matched": 136,
+          "rotowire_first_rate": 0.0515,
           "median_lead_seconds": -94.0
         },
         "weeks": {
@@ -14354,9 +14421,9 @@
             "median_lead_seconds": -27
           },
           "Week 16": {
-            "matched": 6,
+            "matched": 10,
             "rotowire_first_rate": 0.0,
-            "median_lead_seconds": -34.0
+            "median_lead_seconds": -80.5
           }
         }
       }
@@ -14426,7 +14493,7 @@
       },
       "Week 16": {
         "rotowire": 0,
-        "underdog": 35
+        "underdog": 49
       }
     },
     "kinds": {
@@ -14435,10 +14502,10 @@
         "soundbite": 8
       },
       "underdog": {
-        "soundbite": 431,
-        "other": 153,
+        "soundbite": 441,
+        "other": 156,
         "rumor": 44,
-        "in_game_note": 29,
+        "in_game_note": 30,
         "non_fantasy": 13
       }
     }
@@ -14545,7 +14612,7 @@
       "rotowire_posts": 90,
       "underdog_posts": 119,
       "rotowire_all": 180,
-      "underdog_all": 194,
+      "underdog_all": 197,
       "rotowire_links": 69,
       "underdog_links": 0,
       "matched": 40,
@@ -14554,71 +14621,71 @@
     },
     {
       "hour": 9,
-      "rotowire_posts": 119,
-      "underdog_posts": 163,
-      "rotowire_all": 210,
-      "underdog_all": 228,
-      "rotowire_links": 89,
+      "rotowire_posts": 120,
+      "underdog_posts": 165,
+      "rotowire_all": 212,
+      "underdog_all": 231,
+      "rotowire_links": 90,
       "underdog_links": 0,
-      "matched": 86,
+      "matched": 87,
       "rotowire_first": 12,
-      "median_lead_seconds": -72.0
+      "median_lead_seconds": -76
     },
     {
       "hour": 10,
-      "rotowire_posts": 286,
-      "underdog_posts": 293,
-      "rotowire_all": 551,
-      "underdog_all": 377,
-      "rotowire_links": 262,
+      "rotowire_posts": 290,
+      "underdog_posts": 299,
+      "rotowire_all": 557,
+      "underdog_all": 387,
+      "rotowire_links": 264,
       "underdog_links": 0,
-      "matched": 170,
+      "matched": 174,
       "rotowire_first": 19,
-      "median_lead_seconds": -62.0
+      "median_lead_seconds": -63.5
     },
     {
       "hour": 11,
-      "rotowire_posts": 393,
-      "underdog_posts": 375,
-      "rotowire_all": 752,
-      "underdog_all": 493,
-      "rotowire_links": 350,
+      "rotowire_posts": 395,
+      "underdog_posts": 378,
+      "rotowire_all": 758,
+      "underdog_all": 496,
+      "rotowire_links": 354,
       "underdog_links": 0,
-      "matched": 229,
-      "rotowire_first": 34,
+      "matched": 231,
+      "rotowire_first": 35,
       "median_lead_seconds": -68
     },
     {
       "hour": 12,
-      "rotowire_posts": 387,
-      "underdog_posts": 433,
-      "rotowire_all": 789,
-      "underdog_all": 584,
-      "rotowire_links": 395,
+      "rotowire_posts": 393,
+      "underdog_posts": 437,
+      "rotowire_all": 801,
+      "underdog_all": 588,
+      "rotowire_links": 401,
       "underdog_links": 0,
-      "matched": 263,
+      "matched": 268,
       "rotowire_first": 32,
-      "median_lead_seconds": -73
+      "median_lead_seconds": -76.0
     },
     {
       "hour": 13,
-      "rotowire_posts": 415,
-      "underdog_posts": 469,
-      "rotowire_all": 815,
-      "underdog_all": 620,
+      "rotowire_posts": 416,
+      "underdog_posts": 471,
+      "rotowire_all": 816,
+      "underdog_all": 622,
       "rotowire_links": 395,
       "underdog_links": 0,
-      "matched": 284,
+      "matched": 285,
       "rotowire_first": 28,
-      "median_lead_seconds": -61.5
+      "median_lead_seconds": -62
     },
     {
       "hour": 14,
-      "rotowire_posts": 508,
+      "rotowire_posts": 509,
       "underdog_posts": 560,
-      "rotowire_all": 948,
-      "underdog_all": 765,
-      "rotowire_links": 437,
+      "rotowire_all": 950,
+      "underdog_all": 767,
+      "rotowire_links": 438,
       "underdog_links": 0,
       "matched": 343,
       "rotowire_first": 37,
@@ -14626,58 +14693,58 @@
     },
     {
       "hour": 15,
-      "rotowire_posts": 735,
-      "underdog_posts": 784,
-      "rotowire_all": 1441,
-      "underdog_all": 972,
-      "rotowire_links": 701,
+      "rotowire_posts": 737,
+      "underdog_posts": 786,
+      "rotowire_all": 1445,
+      "underdog_all": 975,
+      "rotowire_links": 703,
       "underdog_links": 0,
-      "matched": 443,
+      "matched": 444,
       "rotowire_first": 40,
-      "median_lead_seconds": -79
+      "median_lead_seconds": -79.0
     },
     {
       "hour": 16,
-      "rotowire_posts": 267,
-      "underdog_posts": 315,
-      "rotowire_all": 653,
-      "underdog_all": 457,
-      "rotowire_links": 383,
+      "rotowire_posts": 268,
+      "underdog_posts": 317,
+      "rotowire_all": 656,
+      "underdog_all": 459,
+      "rotowire_links": 385,
       "underdog_links": 0,
-      "matched": 147,
+      "matched": 148,
       "rotowire_first": 8,
-      "median_lead_seconds": -78
+      "median_lead_seconds": -77.0
     },
     {
       "hour": 17,
-      "rotowire_posts": 230,
-      "underdog_posts": 284,
-      "rotowire_all": 431,
-      "underdog_all": 393,
-      "rotowire_links": 197,
+      "rotowire_posts": 234,
+      "underdog_posts": 291,
+      "rotowire_all": 436,
+      "underdog_all": 400,
+      "rotowire_links": 198,
       "underdog_links": 0,
-      "matched": 132,
+      "matched": 136,
       "rotowire_first": 11,
-      "median_lead_seconds": -84.0
+      "median_lead_seconds": -84.5
     },
     {
       "hour": 18,
-      "rotowire_posts": 97,
-      "underdog_posts": 141,
-      "rotowire_all": 263,
-      "underdog_all": 271,
-      "rotowire_links": 152,
+      "rotowire_posts": 98,
+      "underdog_posts": 142,
+      "rotowire_all": 266,
+      "underdog_all": 274,
+      "rotowire_links": 154,
       "underdog_links": 0,
-      "matched": 58,
+      "matched": 59,
       "rotowire_first": 9,
-      "median_lead_seconds": -95.5
+      "median_lead_seconds": -93
     },
     {
       "hour": 19,
       "rotowire_posts": 62,
-      "underdog_posts": 88,
+      "underdog_posts": 91,
       "rotowire_all": 143,
-      "underdog_all": 183,
+      "underdog_all": 186,
       "rotowire_links": 56,
       "underdog_links": 0,
       "matched": 32,
@@ -14689,7 +14756,7 @@
       "rotowire_posts": 42,
       "underdog_posts": 109,
       "rotowire_all": 97,
-      "underdog_all": 225,
+      "underdog_all": 228,
       "rotowire_links": 44,
       "underdog_links": 0,
       "matched": 37,
@@ -14699,10 +14766,10 @@
     {
       "hour": 21,
       "rotowire_posts": 32,
-      "underdog_posts": 72,
-      "rotowire_all": 74,
-      "underdog_all": 179,
-      "rotowire_links": 38,
+      "underdog_posts": 76,
+      "rotowire_all": 76,
+      "underdog_all": 185,
+      "rotowire_links": 40,
       "underdog_links": 0,
       "matched": 24,
       "rotowire_first": 1,
@@ -14710,23 +14777,23 @@
     },
     {
       "hour": 22,
-      "rotowire_posts": 23,
-      "underdog_posts": 70,
-      "rotowire_all": 66,
-      "underdog_all": 197,
-      "rotowire_links": 28,
+      "rotowire_posts": 25,
+      "underdog_posts": 72,
+      "rotowire_all": 69,
+      "underdog_all": 203,
+      "rotowire_links": 29,
       "underdog_links": 0,
-      "matched": 20,
+      "matched": 21,
       "rotowire_first": 3,
-      "median_lead_seconds": -178.0
+      "median_lead_seconds": -146
     },
     {
       "hour": 23,
-      "rotowire_posts": 11,
-      "underdog_posts": 14,
-      "rotowire_all": 29,
-      "underdog_all": 38,
-      "rotowire_links": 16,
+      "rotowire_posts": 12,
+      "underdog_posts": 16,
+      "rotowire_all": 32,
+      "underdog_all": 42,
+      "rotowire_links": 18,
       "underdog_links": 0,
       "matched": 4,
       "rotowire_first": 1,
@@ -14735,17 +14802,17 @@
   ],
   "practice": {
     "days": 30,
-    "since": "2026-11-28",
+    "since": "2026-11-29",
     "tie_seconds": 60,
     "phases": {
       "pre": {
-        "days": 183,
-        "rotowire_posted": 170,
+        "days": 182,
+        "rotowire_posted": 169,
         "underdog_posted": 66,
-        "rotowire_posted_rate": 0.929,
-        "underdog_posted_rate": 0.3607,
+        "rotowire_posted_rate": 0.9286,
+        "underdog_posted_rate": 0.3626,
         "both": 53,
-        "rotowire_only": 117,
+        "rotowire_only": 116,
         "underdog_only": 13,
         "rotowire_first": 8,
         "ties": 32,
@@ -14753,18 +14820,18 @@
         "median_lead_seconds": -22
       },
       "post": {
-        "days": 304,
-        "rotowire_posted": 212,
-        "underdog_posted": 218,
-        "rotowire_posted_rate": 0.6974,
-        "underdog_posted_rate": 0.7171,
-        "both": 126,
+        "days": 305,
+        "rotowire_posted": 213,
+        "underdog_posted": 219,
+        "rotowire_posted_rate": 0.6984,
+        "underdog_posted_rate": 0.718,
+        "both": 127,
         "rotowire_only": 86,
         "underdog_only": 92,
         "rotowire_first": 10,
-        "ties": 73,
+        "ties": 74,
         "underdog_first": 43,
-        "median_lead_seconds": -31.5
+        "median_lead_seconds": -31
       }
     },
     "weekly": [
@@ -15492,58 +15559,44 @@
           "beat_pct": 0.6667,
           "median_lead_seconds": 134
         }
+      },
+      {
+        "week": "2026-12-28",
+        "days": 0,
+        "rotowire_posted": 0,
+        "underdog_posted": 0,
+        "rotowire_posted_rate": null,
+        "underdog_posted_rate": null,
+        "both": 0,
+        "rotowire_only": 0,
+        "underdog_only": 0,
+        "rotowire_first": 0,
+        "ties": 0,
+        "underdog_first": 0,
+        "median_lead_seconds": null,
+        "head_start": {
+          "days": 0,
+          "ud_later": 0,
+          "ud_none": 0,
+          "tie": 0,
+          "ud_first": 0,
+          "beat": 0,
+          "beat_pct": null,
+          "median_lead_seconds": null
+        }
       }
     ],
     "head_start": {
-      "days": 170,
+      "days": 169,
       "ud_later": 8,
-      "ud_none": 117,
+      "ud_none": 116,
       "tie": 32,
       "ud_first": 13,
-      "beat": 125,
-      "beat_pct": 0.7353,
+      "beat": 124,
+      "beat_pct": 0.7337,
       "median_lead_seconds": 146
     },
     "recent": [
-      {
-        "player_key": "deebo samuel",
-        "date": "2026-12-14",
-        "player": "Deebo Samuel",
-        "pre": {},
-        "post": {
-          "rotowire": {
-            "tweet_id": "2132605115223740568",
-            "created_at": "2026-12-14T22:34:16.000Z",
-            "text": "Deebo Samuel (shoulder) was listed as a limited participant on Monday's injury report.\n\nVia @mattbarrows https://t.co/OPI36ELZ68"
-          }
-        }
-      },
-      {
-        "player_key": "michael evans",
-        "date": "2026-12-14",
-        "player": "Mike Evans",
-        "pre": {},
-        "post": {
-          "rotowire": {
-            "tweet_id": "2132604957840797922",
-            "created_at": "2026-12-14T22:33:38.000Z",
-            "text": "Mike Evans (Achilles) was listed as a non-participant on Monday's practice report.\n\nVia @mattbarrows https://t.co/5uhn6qH0hR"
-          }
-        }
-      },
-      {
-        "player_key": "tre harris",
-        "date": "2026-12-14",
-        "player": "Tre Harris",
-        "pre": {},
-        "post": {
-          "underdog": {
-            "tweet_id": "2132595030183301619",
-            "created_at": "2026-12-14T21:54:11.000Z",
-            "text": "Tre Harris (back) listed as limited in practice Monday."
-          }
-        }
-      },
       {
         "player_key": "dallas goedert",
         "date": "2026-12-15",
@@ -18441,12 +18494,30 @@
           }
         },
         "post": {}
+      },
+      {
+        "player_key": "chase brown",
+        "date": "2026-12-28",
+        "player": "Chase Brown",
+        "pre": {},
+        "post": {
+          "underdog": {
+            "tweet_id": "2137702399628185752",
+            "created_at": "2026-12-29T00:09:03.000Z",
+            "text": "Chase Brown (ankle) listed as full practice participant Monday, via @CharlieG__."
+          },
+          "rotowire": {
+            "tweet_id": "2137702450609926211",
+            "created_at": "2026-12-29T00:09:15.000Z",
+            "text": "Chase Brown (ankle) was listed as a full participant on Monday's injury report.\n\nVia @CharlieG__ https://t.co/jvRdJVbg5S"
+          }
+        }
       }
     ]
   },
   "focus": {
     "days": 30,
-    "since": "2026-11-28",
+    "since": "2026-11-29",
     "tie_seconds": 60,
     "groups": [
       {
@@ -18457,16 +18528,16 @@
         "rotowire_first": 2,
         "ties": 82,
         "underdog_first": 46,
-        "median_lead_seconds": -36.5,
-        "minutes_behind": 203,
-        "share_of_time_behind": 0.2126,
+        "median_lead_seconds": -35.5,
+        "minutes_behind": 202,
+        "share_of_time_behind": 0.2007,
         "missed": 78,
         "missed_rate": 0.2826,
-        "share_of_misses": 0.2699,
+        "share_of_misses": 0.268,
         "steps_skipped": 5,
         "rotowire_only": 68,
-        "underdog_median_views": 106125,
-        "priority": 0.4825,
+        "underdog_median_views": 105860,
+        "priority": 0.4687,
         "slowest": [
           {
             "story_id": "st_2132998667397103924_2132992883003183231",
@@ -18557,21 +18628,21 @@
       {
         "key": "game_status",
         "label": "Game status",
-        "stories": 208,
-        "matched": 127,
+        "stories": 213,
+        "matched": 130,
         "rotowire_first": 2,
         "ties": 78,
-        "underdog_first": 47,
-        "median_lead_seconds": -45,
-        "minutes_behind": 146,
-        "share_of_time_behind": 0.1524,
-        "missed": 67,
-        "missed_rate": 0.3221,
-        "share_of_misses": 0.2318,
+        "underdog_first": 50,
+        "median_lead_seconds": -48.5,
+        "minutes_behind": 157,
+        "share_of_time_behind": 0.1555,
+        "missed": 69,
+        "missed_rate": 0.3239,
+        "share_of_misses": 0.2371,
         "steps_skipped": 3,
         "rotowire_only": 14,
-        "underdog_median_views": 117830,
-        "priority": 0.3843,
+        "underdog_median_views": 117838,
+        "priority": 0.3926,
         "slowest": [
           {
             "story_id": "st_2136184425050194222_2136180819538436383",
@@ -18627,6 +18698,26 @@
         ],
         "recent_misses": [
           {
+            "story_id": "st_2137696723937997281",
+            "player": "Isiah Pacheco",
+            "underdog": {
+              "tweet_id": "2137696723937997281",
+              "created_at": "2026-12-28T23:46:30.000Z",
+              "text": "Isiah Pacheco (ankle) inactive for Week 16.",
+              "impression_count": 97626
+            }
+          },
+          {
+            "story_id": "st_2137631938278277600",
+            "player": "Anthony Richardson",
+            "underdog": {
+              "tweet_id": "2137631938278277600",
+              "created_at": "2026-12-28T19:29:04.000Z",
+              "text": "Steichen: Anthony Richardson will remain starting QB for rest of the season.",
+              "impression_count": 127513
+            }
+          },
+          {
             "story_id": "st_2137225856376590545",
             "player": "Darren Waller",
             "underdog": {
@@ -18635,26 +18726,6 @@
               "text": "Darren Waller (knee) inactive for Week 16.",
               "impression_count": 124194
             }
-          },
-          {
-            "story_id": "st_2137225586426970314",
-            "player": "Kimani Vidal",
-            "underdog": {
-              "tweet_id": "2137225586426970314",
-              "created_at": "2026-12-27T16:34:22.000Z",
-              "text": "Kimani Vidal (knee) active for Week 16.",
-              "impression_count": 113337
-            }
-          },
-          {
-            "story_id": "st_2136927067094888562_isiah-pacheco",
-            "player": "Isiah Pacheco",
-            "underdog": {
-              "tweet_id": "2136927067094888562",
-              "created_at": "2026-12-26T20:48:09.000Z",
-              "text": "Amon-Ra St. Brown (rib), Isiah Pacheco (ankle) listed questionable for Week 16.",
-              "impression_count": 114863
-            }
           }
         ],
         "rank": 2
@@ -18662,21 +18733,21 @@
       {
         "key": "insider",
         "label": "Insider reports",
-        "stories": 175,
-        "matched": 97,
+        "stories": 177,
+        "matched": 98,
         "rotowire_first": 7,
-        "ties": 52,
-        "underdog_first": 38,
-        "median_lead_seconds": -39,
-        "minutes_behind": 176,
-        "share_of_time_behind": 0.1845,
-        "missed": 55,
-        "missed_rate": 0.3143,
-        "share_of_misses": 0.1903,
+        "ties": 51,
+        "underdog_first": 40,
+        "median_lead_seconds": -40.5,
+        "minutes_behind": 178,
+        "share_of_time_behind": 0.177,
+        "missed": 56,
+        "missed_rate": 0.3164,
+        "share_of_misses": 0.1924,
         "steps_skipped": 2,
         "rotowire_only": 23,
-        "underdog_median_views": 151606,
-        "priority": 0.3748,
+        "underdog_median_views": 150718,
+        "priority": 0.3694,
         "slowest": [
           {
             "story_id": "st_2136510815041712264_2136507142794305949",
@@ -18732,6 +18803,26 @@
         ],
         "recent_misses": [
           {
+            "story_id": "st_2137614034882945066",
+            "player": "Amon-Ra St. Brown",
+            "underdog": {
+              "tweet_id": "2137614034882945066",
+              "created_at": "2026-12-28T18:17:55.000Z",
+              "text": "Schefter: Amon-Ra St. Brown (rib) is determined to play and planning to play Week 16.\n\nLions still have to figure out his status and it could go \"either way.\"",
+              "impression_count": 501376
+            }
+          },
+          {
+            "story_id": "st_2137604538844549535",
+            "player": "Jauan Jennings",
+            "underdog": {
+              "tweet_id": "2137604538844549535",
+              "created_at": "2026-12-28T17:40:11.000Z",
+              "text": "Schefter: Jauan Jennings to sign with the Commanders practice squad.",
+              "impression_count": 123658
+            }
+          },
+          {
             "story_id": "st_2137245111813562503",
             "player": "Jeremiyah Love",
             "underdog": {
@@ -18739,26 +18830,6 @@
               "created_at": "2026-12-27T17:51:57.000Z",
               "text": "Glazer: Jeremiyah Love (ankle) will take about half the snaps in Week 16.",
               "impression_count": 130392
-            }
-          },
-          {
-            "story_id": "st_2137234731783639271",
-            "player": "Jaxson Dart",
-            "underdog": {
-              "tweet_id": "2137234731783639271",
-              "created_at": "2026-12-27T17:10:42.000Z",
-              "text": "Glazer: Plan is for Jaxson Dart to be Giants QB1 going into next season.",
-              "impression_count": 381339
-            }
-          },
-          {
-            "story_id": "st_2137190732737716565",
-            "player": "Chase Brown",
-            "underdog": {
-              "tweet_id": "2137190732737716565",
-              "created_at": "2026-12-27T14:15:52.000Z",
-              "text": "Rap: Chase Brown (ankle) expected to play Week 17.\n\nBrown was inactive in Week 16. https://t.co/HBUCG1Fue4",
-              "impression_count": 225127
             }
           }
         ],
@@ -18774,14 +18845,14 @@
         "underdog_first": 45,
         "median_lead_seconds": -56.0,
         "minutes_behind": 145,
-        "share_of_time_behind": 0.1518,
+        "share_of_time_behind": 0.1438,
         "missed": 29,
         "missed_rate": 0.2358,
-        "share_of_misses": 0.1003,
+        "share_of_misses": 0.0997,
         "steps_skipped": 17,
         "rotowire_only": 0,
         "underdog_median_views": 112493,
-        "priority": 0.2521,
+        "priority": 0.2435,
         "slowest": [
           {
             "story_id": "st_2131213053710500227_2131210639104483638",
@@ -18843,7 +18914,7 @@
               "tweet_id": "2137404730343071946",
               "created_at": "2026-12-28T04:26:13.000Z",
               "text": "Status alert: Brian Thomas Jr. (hamstring) questionable to return Sunday.",
-              "impression_count": 82574
+              "impression_count": 103301
             }
           },
           {
@@ -18872,21 +18943,21 @@
       {
         "key": "comments",
         "label": "Coach / reporter comments",
-        "stories": 142,
-        "matched": 44,
-        "rotowire_first": 4,
+        "stories": 151,
+        "matched": 49,
+        "rotowire_first": 5,
         "ties": 21,
-        "underdog_first": 19,
-        "median_lead_seconds": -39.0,
-        "minutes_behind": 78,
-        "share_of_time_behind": 0.0816,
-        "missed": 38,
-        "missed_rate": 0.2676,
-        "share_of_misses": 0.1315,
-        "steps_skipped": 4,
-        "rotowire_only": 60,
-        "underdog_median_views": 137717,
-        "priority": 0.2131,
+        "underdog_first": 23,
+        "median_lead_seconds": -58,
+        "minutes_behind": 88,
+        "share_of_time_behind": 0.0875,
+        "missed": 40,
+        "missed_rate": 0.2649,
+        "share_of_misses": 0.1375,
+        "steps_skipped": 5,
+        "rotowire_only": 62,
+        "underdog_median_views": 138782,
+        "priority": 0.225,
         "slowest": [
           {
             "story_id": "st_2136993483579638217_2136988860953325858",
@@ -18942,6 +19013,26 @@
         ],
         "recent_misses": [
           {
+            "story_id": "st_2137603415144632425_jeremiah-smith",
+            "player": "Jeremiah Smith",
+            "underdog": {
+              "tweet_id": "2137603415144632425",
+              "created_at": "2026-12-28T17:35:43.000Z",
+              "text": "Malik Willis (core, Jeremiah Smith) could be shut down for rest of season.",
+              "impression_count": 615631
+            }
+          },
+          {
+            "story_id": "st_2137584482873938295",
+            "player": "Pat Freiermuth",
+            "underdog": {
+              "tweet_id": "2137584482873938295",
+              "created_at": "2026-12-28T16:20:29.000Z",
+              "text": "Pat Freiermuth hopes to play in Week 17 after suffering hamstring and knee injuries, per @RayFitt1.",
+              "impression_count": 92296
+            }
+          },
+          {
             "story_id": "st_2137030291835244975",
             "player": "Antonio Williams",
             "underdog": {
@@ -18950,26 +19041,6 @@
               "text": "ANTONIO WILLIAMS TO TAKE THE LEAD\n\nhttps://t.co/dvk8WevZV3",
               "impression_count": 228974
             }
-          },
-          {
-            "story_id": "st_2136821911669576189",
-            "player": "Joe Mixon",
-            "underdog": {
-              "tweet_id": "2136821911669576189",
-              "created_at": "2026-12-26T13:50:18.000Z",
-              "text": "GM John Schneider: Joe Mixon's foot injury is similar to what Garrison Hearst dealt with.\n\nHearst had avascular necrosis, a condition that causes bone tissue to die due to a lack of blood supply.\n\n(via @BradyHenderson)",
-              "impression_count": 211388
-            }
-          },
-          {
-            "story_id": "st_2136571194539163923",
-            "player": "Tre Harris",
-            "underdog": {
-              "tweet_id": "2136571194539163923",
-              "created_at": "2026-12-25T21:14:03.000Z",
-              "text": "Tre Harris (back) listed out for Week 16.",
-              "impression_count": 95679
-            }
           }
         ],
         "rank": 5
@@ -18977,21 +19048,21 @@
       {
         "key": "practice_obs",
         "label": "Practice observation",
-        "stories": 126,
-        "matched": 44,
+        "stories": 128,
+        "matched": 46,
         "rotowire_first": 7,
-        "ties": 24,
-        "underdog_first": 13,
-        "median_lead_seconds": -24.5,
-        "minutes_behind": 86,
-        "share_of_time_behind": 0.0896,
+        "ties": 23,
+        "underdog_first": 16,
+        "median_lead_seconds": -35.0,
+        "minutes_behind": 93,
+        "share_of_time_behind": 0.092,
         "missed": 11,
-        "missed_rate": 0.0873,
-        "share_of_misses": 0.0381,
+        "missed_rate": 0.0859,
+        "share_of_misses": 0.0378,
         "steps_skipped": 2,
         "rotowire_only": 71,
-        "underdog_median_views": 142772,
-        "priority": 0.1277,
+        "underdog_median_views": 138508,
+        "priority": 0.1298,
         "slowest": [
           {
             "story_id": "st_2132925016748519586_2132919131007594642",
@@ -19082,21 +19153,21 @@
       {
         "key": "transaction",
         "label": "Transaction",
-        "stories": 36,
-        "matched": 21,
+        "stories": 32,
+        "matched": 20,
         "rotowire_first": 1,
-        "ties": 9,
+        "ties": 8,
         "underdog_first": 11,
-        "median_lead_seconds": -75,
-        "minutes_behind": 78,
-        "share_of_time_behind": 0.0816,
-        "missed": 8,
-        "missed_rate": 0.2222,
-        "share_of_misses": 0.0277,
-        "steps_skipped": 0,
+        "median_lead_seconds": -122.0,
+        "minutes_behind": 77,
+        "share_of_time_behind": 0.0768,
+        "missed": 5,
+        "missed_rate": 0.1562,
+        "share_of_misses": 0.0172,
+        "steps_skipped": 1,
         "rotowire_only": 7,
-        "underdog_median_views": 134378,
-        "priority": 0.1092,
+        "underdog_median_views": 126977,
+        "priority": 0.094,
         "slowest": [
           {
             "story_id": "st_2136196282062356757_2136191285086105630",
@@ -19187,22 +19258,39 @@
       {
         "key": "diagnosis",
         "label": "Diagnosis / timeline",
-        "stories": 18,
-        "matched": 13,
+        "stories": 19,
+        "matched": 15,
         "rotowire_first": 1,
         "ties": 5,
-        "underdog_first": 7,
-        "median_lead_seconds": -75,
-        "minutes_behind": 20,
-        "share_of_time_behind": 0.0208,
+        "underdog_first": 9,
+        "median_lead_seconds": -81,
+        "minutes_behind": 33,
+        "share_of_time_behind": 0.0325,
         "missed": 3,
-        "missed_rate": 0.1667,
-        "share_of_misses": 0.0104,
+        "missed_rate": 0.1579,
+        "share_of_misses": 0.0103,
         "steps_skipped": 1,
-        "rotowire_only": 2,
-        "underdog_median_views": 121250,
-        "priority": 0.0312,
+        "rotowire_only": 1,
+        "underdog_median_views": 119088,
+        "priority": 0.0428,
         "slowest": [
+          {
+            "story_id": "st_2137611617080594732_2137609763777282280_drake-london",
+            "player": "Drake London",
+            "delta_seconds": -442,
+            "rotowire": {
+              "tweet_id": "2137611617080594732",
+              "created_at": "2026-12-28T18:08:19.000Z",
+              "text": "Drake London (concussion) is day-to-day, and head coach Kevin Stefanski will have a \"better update\" Wednesday.\n\nVia @marcraimondi https://t.co/gJGJ2ebyjj",
+              "impression_count": 21464
+            },
+            "underdog": {
+              "tweet_id": "2137609763777282280",
+              "created_at": "2026-12-28T18:00:57.000Z",
+              "text": "Stefanski: Bijan Robinson (knee), Drake London (concussion) remain day-to-day.",
+              "impression_count": 117363
+            }
+          },
           {
             "story_id": "st_2128581468880359639_2128579617229312217",
             "player": "Josh Jacobs",
@@ -19235,23 +19323,6 @@
               "created_at": "2026-12-02T17:32:28.000Z",
               "text": "Quinn: Antonio Williams (knee) underwent successful surgery; expected to return in \"weeks and not months,\" via @NickiJhabvala.",
               "impression_count": 121785
-            }
-          },
-          {
-            "story_id": "st_2131127087448678718_2131126578952233315",
-            "player": "Michael Penix Jr.",
-            "delta_seconds": -121,
-            "rotowire": {
-              "tweet_id": "2131127087448678718",
-              "created_at": "2026-12-10T20:41:06.000Z",
-              "text": "Michael Penix Jr. (shoulder) has a \"Grade 2 AC sprain\" and believes he will be ready to play in Week 18.\n\nVia @JoshTheAthletic https://t.co/c1zQ3wOmYJ",
-              "impression_count": 22900
-            },
-            "underdog": {
-              "tweet_id": "2131126578952233315",
-              "created_at": "2026-12-10T20:39:05.000Z",
-              "text": "Michael Penix Jr. said he has a Grade 2 AC sprain to left shoulder, per @JoePatrick.",
-              "impression_count": 106674
             }
           }
         ],
@@ -19292,22 +19363,39 @@
       {
         "key": "in_game",
         "label": "In-game",
-        "stories": 23,
-        "matched": 18,
+        "stories": 25,
+        "matched": 20,
         "rotowire_first": 1,
         "ties": 12,
-        "underdog_first": 5,
-        "median_lead_seconds": -25.5,
-        "minutes_behind": 24,
-        "share_of_time_behind": 0.0252,
+        "underdog_first": 7,
+        "median_lead_seconds": -34.0,
+        "minutes_behind": 34,
+        "share_of_time_behind": 0.0341,
         "missed": 0,
         "missed_rate": 0.0,
         "share_of_misses": 0.0,
         "steps_skipped": 1,
         "rotowire_only": 5,
         "underdog_median_views": 122272,
-        "priority": 0.0252,
+        "priority": 0.0341,
         "slowest": [
+          {
+            "story_id": "st_2137696353493078181_2137694399844720724",
+            "player": "De'Zhaun Stribling",
+            "delta_seconds": -465,
+            "rotowire": {
+              "tweet_id": "2137696353493078181",
+              "created_at": "2026-12-28T23:45:01.000Z",
+              "text": "De'Zhaun Stribling (ankle) “had a good week,\" and the 49ers hope he can practice Wednesday, per head coach Kyle Shanahan.\n\nVia @harrisonrich_ https://t.co/uMzQReLn3p",
+              "impression_count": 20542
+            },
+            "underdog": {
+              "tweet_id": "2137694399844720724",
+              "created_at": "2026-12-28T23:37:16.000Z",
+              "text": "49ers hopeful De'Zhaun Stribling (ankle) will return to practice this week.",
+              "impression_count": 104056
+            }
+          },
           {
             "story_id": "st_2134762888417980803_2134761257874158003",
             "player": "Carnell Tate",
@@ -19340,23 +19428,6 @@
               "created_at": "2026-12-21T04:54:45.000Z",
               "text": "Campbell: Amon-Ra St. Brown (ribs) not believed to have suffered a long-term injury.",
               "impression_count": 191147
-            }
-          },
-          {
-            "story_id": "st_2134460203886125257_2134459052772016209",
-            "player": "Joe Milton",
-            "delta_seconds": -274,
-            "rotowire": {
-              "tweet_id": "2134460203886125257",
-              "created_at": "2026-12-20T01:25:43.000Z",
-              "text": "Joe Milton (ankle) was spotted on crutches without a walking boot following Saturday's loss to the Seahawks.\n\nVia @JimmyKempski https://t.co/WEyCa5eYUb",
-              "impression_count": 23523
-            },
-            "underdog": {
-              "tweet_id": "2134459052772016209",
-              "created_at": "2026-12-20T01:21:09.000Z",
-              "text": "Joe Milton (ankle) seen on crutches in locker room postgame, via @ReinerOlivia.",
-              "impression_count": 122886
             }
           }
         ],
@@ -21529,6 +21600,10 @@
         {
           "date": "2026-12-28",
           "followers": 149034
+        },
+        {
+          "date": "2026-12-29",
+          "followers": 148975
         }
       ],
       "underdog": [
@@ -21883,27 +21958,31 @@
         {
           "date": "2026-12-28",
           "followers": 442615
+        },
+        {
+          "date": "2026-12-29",
+          "followers": 442758
         }
       ]
     },
     "growth": {
       "rotowire": {
         "first_date": "2026-10-01",
-        "last_date": "2026-12-28",
-        "days": 88,
-        "followers": 149034,
-        "gained": 6513,
-        "gained_rate": 0.0457,
-        "per_day": 74.0
+        "last_date": "2026-12-29",
+        "days": 89,
+        "followers": 148975,
+        "gained": 6454,
+        "gained_rate": 0.04528,
+        "per_day": 72.5
       },
       "underdog": {
         "first_date": "2026-10-01",
-        "last_date": "2026-12-28",
-        "days": 88,
-        "followers": 442615,
-        "gained": 33701,
-        "gained_rate": 0.08242,
-        "per_day": 383.0
+        "last_date": "2026-12-29",
+        "days": 89,
+        "followers": 442758,
+        "gained": 33844,
+        "gained_rate": 0.08277,
+        "per_day": 380.3
       }
     },
     "views_by_week": [
@@ -22125,20 +22204,29 @@
       },
       {
         "week": "2026-12-21",
-        "rotowire_posts": 182,
-        "rotowire_median_views": 25114,
-        "rotowire_total_views": 5402837,
-        "underdog_posts": 224,
-        "underdog_median_views": 117235,
-        "underdog_total_views": 35982299
+        "rotowire_posts": 184,
+        "rotowire_median_views": 25137,
+        "rotowire_total_views": 5467867,
+        "underdog_posts": 231,
+        "underdog_median_views": 117786,
+        "underdog_total_views": 37303755
+      },
+      {
+        "week": "2026-12-28",
+        "rotowire_posts": 8,
+        "rotowire_median_views": 23875,
+        "rotowire_total_views": 295701,
+        "underdog_posts": 13,
+        "underdog_median_views": 111136,
+        "underdog_total_views": 2085034
       }
     ],
     "head_to_head": {
       "rotowire_first": {
-        "stories": 120,
-        "rotowire_median_views": 24582,
-        "underdog_median_views": 140968,
-        "rotowire_share": 0.1761
+        "stories": 121,
+        "rotowire_median_views": 24563,
+        "underdog_median_views": 142818,
+        "rotowire_share": 0.1759
       },
       "tie": {
         "stories": 1059,
@@ -22147,10 +22235,10 @@
         "rotowire_share": 0.2066
       },
       "underdog_first": {
-        "stories": 1566,
-        "rotowire_median_views": 25052,
-        "underdog_median_views": 129258,
-        "rotowire_share": 0.1915
+        "stories": 1575,
+        "rotowire_median_views": 25071,
+        "underdog_median_views": 129195,
+        "rotowire_share": 0.192
       },
       "underdog_first_10m": {
         "stories": 129,
@@ -22159,10 +22247,10 @@
         "rotowire_share": 0.1645
       },
       "all": {
-        "stories": 2745,
-        "rotowire_median_views": 25205,
+        "stories": 2755,
+        "rotowire_median_views": 25207,
         "underdog_median_views": 128789,
-        "rotowire_share": 0.1977
+        "rotowire_share": 0.1978
       }
     },
     "rotowire_account_impressions": [
@@ -23351,18 +23439,18 @@
       },
       {
         "week": "2026-12-21",
-        "days": 6,
-        "new_follows": -9,
+        "days": 7,
+        "new_follows": -25,
         "unfollows": 0,
-        "impressions": 6689346,
-        "likes": 18196,
-        "replies": 567,
-        "reposts": 2167,
-        "link_clicks": 2713,
-        "content_clicks": 39664,
-        "media_views": 12489,
+        "impressions": 7511016,
+        "likes": 19312,
+        "replies": 674,
+        "reposts": 2330,
+        "link_clicks": 2949,
+        "content_clicks": 43139,
+        "media_views": 13762,
         "video_views": 0,
-        "posts": 342
+        "posts": 390
       }
     ],
     "account_sources": [
@@ -23437,30 +23525,30 @@
       "from": "2026-09-29",
       "until": null,
       "first": "2026-09-29",
-      "last": "2026-12-27",
-      "weeks": 12.9,
-      "matched": 1967,
-      "rotowire_first": 203,
-      "rotowire_first_rate": 0.1032,
-      "median_lead_seconds": -67,
-      "mean_lead_seconds": -118.7,
-      "avg_lead_seconds": 128.8,
-      "avg_trail_seconds": 147.4,
-      "median_win_lead_seconds": 29,
+      "last": "2026-12-28",
+      "weeks": 13.1,
+      "matched": 1988,
+      "rotowire_first": 204,
+      "rotowire_first_rate": 0.1026,
+      "median_lead_seconds": -68.0,
+      "mean_lead_seconds": -119.0,
+      "avg_lead_seconds": 130.2,
+      "avg_trail_seconds": 147.8,
+      "median_win_lead_seconds": 29.0,
       "median_win_trail_seconds": 80,
-      "rotowire_only": 751,
-      "underdog_only": 1055,
+      "rotowire_only": 754,
+      "underdog_only": 1062,
       "roundup_only": 270,
       "rotowire_update_only": 163,
-      "underdog_update_only": 140,
-      "rotowire_duplicate": 252,
-      "underdog_duplicate": 443,
-      "rotowire_posts_per_week": 244.5,
-      "underdog_posts_per_week": 285.3,
-      "matched_per_week": 152.1,
-      "sourced": 1425,
-      "rotowire_from_source_seconds": 109,
-      "underdog_from_source_seconds": 39
+      "underdog_update_only": 143,
+      "rotowire_duplicate": 254,
+      "underdog_duplicate": 446,
+      "rotowire_posts_per_week": 243.7,
+      "underdog_posts_per_week": 285.2,
+      "matched_per_week": 152.0,
+      "sourced": 1444,
+      "rotowire_from_source_seconds": 110.0,
+      "underdog_from_source_seconds": 40.0
     }
   ],
   "game_windows": {
@@ -27883,6 +27971,58 @@
         "underdog_update_only": 2,
         "rotowire_duplicate": 2,
         "underdog_duplicate": 4
+      },
+      {
+        "start": "2026-12-28T17:00:00-06:00",
+        "end": "2026-12-29T00:00:00-06:00",
+        "date": "2026-12-28",
+        "label": "Mon Dec 28",
+        "hours": 7.0,
+        "games": [
+          {
+            "name": "NYG @ DET",
+            "kickoff": "2026-12-29T01:15:00+00:00"
+          }
+        ],
+        "story_ids": [
+          "st_2137688784225571162",
+          "st_2137695317080334696_2137694686588371056",
+          "st_2137696353493078181_2137694399844720724",
+          "st_2137696723937997281",
+          "st_2137696761506603423",
+          "st_2137696953290879332_2137696623895642120",
+          "st_2137698490587271353_2137698133974872524",
+          "st_2137702450609926211_2137702399628185752",
+          "st_2137717208981619058",
+          "st_2137726088449011955",
+          "st_2137729582258348038",
+          "st_2137745585381786087",
+          "st_2137746310379790641",
+          "st_2137749361106809247",
+          "st_2137751232252952999",
+          "st_2137766579878154598",
+          "st_2137773539935604869",
+          "st_2137775437421978042",
+          "st_2137775726585679903_2137775111713276016",
+          "st_2137779698063331814",
+          "st_2137780508704522397"
+        ],
+        "matched": 6,
+        "rotowire_first": 0,
+        "rotowire_first_rate": 0.0,
+        "median_lead_seconds": -115.5,
+        "mean_lead_seconds": -156,
+        "avg_lead_seconds": null,
+        "avg_trail_seconds": 156,
+        "median_win_lead_seconds": null,
+        "median_win_trail_seconds": 115.5,
+        "rotowire_only": 1,
+        "underdog_only": 2,
+        "roundup_only": 0,
+        "rotowire_update_only": 0,
+        "underdog_update_only": 2,
+        "rotowire_duplicate": 1,
+        "underdog_duplicate": 3
       }
     ],
     "hours": [
@@ -28097,34 +28237,34 @@
       },
       {
         "hour": 17,
-        "matched": 102,
+        "matched": 106,
         "rotowire_first": 7,
-        "rotowire_first_rate": 0.0686,
-        "median_lead_seconds": -81.0,
-        "mean_lead_seconds": -172.0,
+        "rotowire_first_rate": 0.066,
+        "median_lead_seconds": -82.5,
+        "mean_lead_seconds": -172.8,
         "avg_lead_seconds": 16,
-        "avg_trail_seconds": 185.8,
+        "avg_trail_seconds": 186.2,
         "median_win_lead_seconds": 18,
         "median_win_trail_seconds": 91,
         "rotowire_only": 29,
-        "underdog_only": 64,
+        "underdog_only": 65,
         "roundup_only": 2,
         "rotowire_update_only": 2,
-        "underdog_update_only": 13,
+        "underdog_update_only": 14,
         "rotowire_duplicate": 19,
         "underdog_duplicate": 39
       },
       {
         "hour": 18,
-        "matched": 40,
+        "matched": 41,
         "rotowire_first": 7,
-        "rotowire_first_rate": 0.175,
-        "median_lead_seconds": -94.0,
-        "mean_lead_seconds": -151.0,
+        "rotowire_first_rate": 0.1707,
+        "median_lead_seconds": -90,
+        "mean_lead_seconds": -147.6,
         "avg_lead_seconds": 35.4,
-        "avg_trail_seconds": 190.6,
+        "avg_trail_seconds": 185.3,
         "median_win_lead_seconds": 29,
-        "median_win_trail_seconds": 105,
+        "median_win_trail_seconds": 104.0,
         "rotowire_only": 8,
         "underdog_only": 28,
         "roundup_only": 13,
@@ -28145,10 +28285,10 @@
         "median_win_lead_seconds": null,
         "median_win_trail_seconds": 185.5,
         "rotowire_only": 3,
-        "underdog_only": 13,
+        "underdog_only": 14,
         "roundup_only": 35,
         "rotowire_update_only": 3,
-        "underdog_update_only": 4,
+        "underdog_update_only": 5,
         "rotowire_duplicate": 5,
         "underdog_duplicate": 23
       },
@@ -28188,25 +28328,25 @@
         "rotowire_update_only": 0,
         "underdog_update_only": 6,
         "rotowire_duplicate": 0,
-        "underdog_duplicate": 13
+        "underdog_duplicate": 14
       },
       {
         "hour": 22,
-        "matched": 17,
+        "matched": 18,
         "rotowire_first": 1,
-        "rotowire_first_rate": 0.0588,
-        "median_lead_seconds": -210,
-        "mean_lead_seconds": -226.4,
+        "rotowire_first_rate": 0.0556,
+        "median_lead_seconds": -178.0,
+        "mean_lead_seconds": -221.9,
         "avg_lead_seconds": 9,
-        "avg_trail_seconds": 241.1,
+        "avg_trail_seconds": 235.5,
         "median_win_lead_seconds": 9,
-        "median_win_trail_seconds": 212.5,
-        "rotowire_only": 1,
+        "median_win_trail_seconds": 210,
+        "rotowire_only": 2,
         "underdog_only": 26,
         "roundup_only": 22,
         "rotowire_update_only": 0,
         "underdog_update_only": 3,
-        "rotowire_duplicate": 3,
+        "rotowire_duplicate": 4,
         "underdog_duplicate": 15
       },
       {
@@ -28226,46 +28366,46 @@
         "rotowire_update_only": 0,
         "underdog_update_only": 2,
         "rotowire_duplicate": 2,
-        "underdog_duplicate": 0
+        "underdog_duplicate": 2
       }
     ],
     "inside": {
-      "matched": 742,
+      "matched": 748,
       "rotowire_first": 63,
-      "rotowire_first_rate": 0.0849,
-      "median_lead_seconds": -78.0,
-      "mean_lead_seconds": -140.4,
+      "rotowire_first_rate": 0.0842,
+      "median_lead_seconds": -78.5,
+      "mean_lead_seconds": -140.5,
       "avg_lead_seconds": 108.1,
-      "avg_trail_seconds": 163.7,
+      "avg_trail_seconds": 163.6,
       "median_win_lead_seconds": 28,
       "median_win_trail_seconds": 90.5,
-      "rotowire_only": 123,
-      "underdog_only": 407,
+      "rotowire_only": 124,
+      "underdog_only": 409,
       "roundup_only": 118,
       "rotowire_update_only": 27,
-      "underdog_update_only": 104,
-      "rotowire_duplicate": 85,
-      "underdog_duplicate": 242
+      "underdog_update_only": 106,
+      "rotowire_duplicate": 86,
+      "underdog_duplicate": 245
     },
     "outside": {
-      "matched": 1680,
-      "rotowire_first": 189,
-      "rotowire_first_rate": 0.1125,
-      "median_lead_seconds": -75.0,
-      "mean_lead_seconds": -123.4,
-      "avg_lead_seconds": 162.2,
-      "avg_trail_seconds": 159.8,
-      "median_win_lead_seconds": 41,
+      "matched": 1695,
+      "rotowire_first": 190,
+      "rotowire_first_rate": 0.1121,
+      "median_lead_seconds": -76,
+      "mean_lead_seconds": -123.7,
+      "avg_lead_seconds": 163.5,
+      "avg_trail_seconds": 160.1,
+      "median_win_lead_seconds": 41.5,
       "median_win_trail_seconds": 88,
-      "rotowire_only": 756,
-      "underdog_only": 842,
+      "rotowire_only": 758,
+      "underdog_only": 847,
       "roundup_only": 224,
       "rotowire_update_only": 170,
-      "underdog_update_only": 77,
-      "rotowire_duplicate": 238,
+      "underdog_update_only": 78,
+      "rotowire_duplicate": 239,
       "underdog_duplicate": 335
     },
-    "inside_hours": 524.0
+    "inside_hours": 531.0
   },
   "staffing": {
     "roles": {
@@ -244485,6 +244625,930 @@
               "nfl": [],
               "nfl_news": []
             },
+            "story_ids": [
+              "st_2137566797662732302",
+              "st_2137575566119252277_2137574594529624488"
+            ],
+            "matched": 1,
+            "rotowire_first": 0,
+            "rotowire_first_rate": 0.0,
+            "median_lead_seconds": -231,
+            "mean_lead_seconds": -231,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": 231,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": 231,
+            "rotowire_only": 0,
+            "underdog_only": 0,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 0,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 1,
+            "underdog_posts": 2,
+            "rotowire_links": 1
+          },
+          {
+            "start": "10:00",
+            "roles": {
+              "nfl": [
+                "KOB",
+                "Mike D."
+              ],
+              "nfl_news": [
+                "Paul"
+              ]
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [
+              "st_2137580446300909783_2137580144420090367",
+              "st_2137581315650179127_2137580547107135608",
+              "st_2137583504753860921",
+              "st_2137584482873938295",
+              "st_2137587324036755600_2137586837992636820",
+              "st_2137587623988220070_2137587214804541881"
+            ],
+            "matched": 4,
+            "rotowire_first": 0,
+            "rotowire_first_rate": 0.0,
+            "median_lead_seconds": -106.5,
+            "mean_lead_seconds": -117,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": 117,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": 106.5,
+            "rotowire_only": 0,
+            "underdog_only": 1,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 0,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 4,
+            "underdog_posts": 6,
+            "rotowire_links": 2
+          },
+          {
+            "start": "11:00",
+            "roles": {
+              "nfl": [
+                "KOB",
+                "Mike D."
+              ],
+              "nfl_news": [
+                "Paul"
+              ]
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [
+              "st_2137600267180822950_2137599211478925572",
+              "st_2137601687820906812_2137603415144632425_malik-willis",
+              "st_2137603415144632425_jeremiah-smith",
+              "st_2137604538844549535"
+            ],
+            "matched": 2,
+            "rotowire_first": 1,
+            "rotowire_first_rate": 0.5,
+            "median_lead_seconds": 80.0,
+            "mean_lead_seconds": 80,
+            "avg_lead_seconds": 412,
+            "avg_trail_seconds": 252,
+            "median_win_lead_seconds": 412,
+            "median_win_trail_seconds": 252,
+            "rotowire_only": 0,
+            "underdog_only": 2,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 0,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 2,
+            "underdog_posts": 3,
+            "rotowire_links": 4
+          },
+          {
+            "start": "12:00",
+            "roles": {
+              "nfl": [
+                "Mike D.",
+                "Paul"
+              ],
+              "nfl_news": [
+                "Cullum"
+              ]
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [
+              "st_2137610714776748126_2137609669703274817",
+              "st_2137611164766896532_2137609763777282280_bijan-robinson",
+              "st_2137611617080594732_2137609763777282280_drake-london",
+              "st_2137611701998461173",
+              "st_2137613763167539442_2137613016992493658_dj-moore",
+              "st_2137613956696969239_2137613016992493658_dalton-kincaid",
+              "st_2137614034882945066"
+            ],
+            "matched": 5,
+            "rotowire_first": 0,
+            "rotowire_first_rate": 0.0,
+            "median_lead_seconds": -249,
+            "mean_lead_seconds": -285.4,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": 285.4,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": 249,
+            "rotowire_only": 1,
+            "underdog_only": 1,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 0,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 6,
+            "underdog_posts": 4,
+            "rotowire_links": 6
+          },
+          {
+            "start": "13:00",
+            "roles": {
+              "nfl": [
+                "Eric C.",
+                "Cullum"
+              ],
+              "nfl_news": [
+                "Zoe"
+              ]
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [
+              "st_2137631938278277600",
+              "st_2137637313064603995_2137636550863122917"
+            ],
+            "matched": 1,
+            "rotowire_first": 0,
+            "rotowire_first_rate": 0.0,
+            "median_lead_seconds": -182,
+            "mean_lead_seconds": -182,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": 182,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": 182,
+            "rotowire_only": 0,
+            "underdog_only": 1,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 0,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 1,
+            "underdog_posts": 2,
+            "rotowire_links": 0
+          },
+          {
+            "start": "14:00",
+            "roles": {
+              "nfl": [
+                "Mike D.",
+                "Cullum"
+              ],
+              "nfl_news": [
+                "Zoe"
+              ]
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [
+              "st_2137652983982686259"
+            ],
+            "matched": 0,
+            "rotowire_first": 0,
+            "rotowire_first_rate": null,
+            "median_lead_seconds": null,
+            "mean_lead_seconds": null,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": null,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": null,
+            "rotowire_only": 0,
+            "underdog_only": 0,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 0,
+            "rotowire_duplicate": 1,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 1,
+            "underdog_posts": 0,
+            "rotowire_links": 1
+          },
+          {
+            "start": "15:00",
+            "roles": {
+              "nfl": [
+                "KOB",
+                "Cullum"
+              ],
+              "nfl_news": [
+                "Zoe"
+              ]
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [
+              "st_2137657178823729197_amon-ra-st-brown",
+              "st_2137657178823729197_cedrick-wilson",
+              "st_2137657178823729197_lucky-jackson",
+              "st_2137663873813565453",
+              "st_2137669240857489646_2137668922614878323"
+            ],
+            "matched": 1,
+            "rotowire_first": 0,
+            "rotowire_first_rate": 0.0,
+            "median_lead_seconds": -76,
+            "mean_lead_seconds": -76,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": 76,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": 76,
+            "rotowire_only": 1,
+            "underdog_only": 0,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 1,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 2,
+            "underdog_posts": 2,
+            "rotowire_links": 2
+          },
+          {
+            "start": "16:00",
+            "roles": {
+              "nfl": [
+                "Mike D.",
+                "Cullum"
+              ],
+              "nfl_news": [
+                "Zoe"
+              ]
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [
+              "st_2137674914236707144_2137674793063432383",
+              "st_2137679947103883547"
+            ],
+            "matched": 1,
+            "rotowire_first": 0,
+            "rotowire_first_rate": 0.0,
+            "median_lead_seconds": -29,
+            "mean_lead_seconds": -29,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": 29,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": 29,
+            "rotowire_only": 0,
+            "underdog_only": 0,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 0,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 1,
+            "underdog_posts": 2,
+            "rotowire_links": 2
+          },
+          {
+            "start": "17:00",
+            "roles": {
+              "nfl": [
+                "Eric C.",
+                "Mike D."
+              ],
+              "nfl_news": [
+                "Cullum"
+              ]
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [
+              "st_2137688784225571162",
+              "st_2137695317080334696_2137694686588371056",
+              "st_2137696353493078181_2137694399844720724",
+              "st_2137696723937997281",
+              "st_2137696761506603423",
+              "st_2137696953290879332_2137696623895642120",
+              "st_2137698490587271353_2137698133974872524"
+            ],
+            "matched": 4,
+            "rotowire_first": 0,
+            "rotowire_first_rate": 0.0,
+            "median_lead_seconds": -117.5,
+            "mean_lead_seconds": -194.5,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": 194.5,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": 117.5,
+            "rotowire_only": 0,
+            "underdog_only": 1,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 1,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 4,
+            "underdog_posts": 7,
+            "rotowire_links": 1
+          },
+          {
+            "start": "18:00",
+            "roles": {
+              "nfl": [
+                "Paul"
+              ],
+              "nfl_news": [
+                "Mensio",
+                "Nick B.",
+                "Cullum"
+              ]
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [
+              "st_2137702450609926211_2137702399628185752"
+            ],
+            "matched": 1,
+            "rotowire_first": 0,
+            "rotowire_first_rate": 0.0,
+            "median_lead_seconds": -12,
+            "mean_lead_seconds": -12,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": 12,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": 12,
+            "rotowire_only": 0,
+            "underdog_only": 0,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 0,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 1,
+            "underdog_posts": 1,
+            "rotowire_links": 2
+          },
+          {
+            "start": "19:00",
+            "roles": {
+              "nfl": [
+                "Paul"
+              ],
+              "nfl_news": [
+                "Mensio",
+                "Nick B.",
+                "Cullum"
+              ]
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [
+              "st_2137717208981619058",
+              "st_2137726088449011955",
+              "st_2137729582258348038"
+            ],
+            "matched": 0,
+            "rotowire_first": 0,
+            "rotowire_first_rate": null,
+            "median_lead_seconds": null,
+            "mean_lead_seconds": null,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": null,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": null,
+            "rotowire_only": 0,
+            "underdog_only": 1,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 1,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 1,
+            "rotowire_posts": 0,
+            "underdog_posts": 3,
+            "rotowire_links": 0
+          },
+          {
+            "start": "20:00",
+            "roles": {
+              "nfl": [
+                "Paul"
+              ],
+              "nfl_news": [
+                "Mensio",
+                "Nick B."
+              ]
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [],
+            "matched": 0,
+            "rotowire_first": 0,
+            "rotowire_first_rate": null,
+            "median_lead_seconds": null,
+            "mean_lead_seconds": null,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": null,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": null,
+            "rotowire_only": 0,
+            "underdog_only": 0,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 0,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 0,
+            "underdog_posts": 0,
+            "rotowire_links": 0
+          },
+          {
+            "start": "21:00",
+            "roles": {
+              "nfl": [
+                "Paul"
+              ],
+              "nfl_news": [
+                "Mensio",
+                "Nick B."
+              ]
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [
+              "st_2137745585381786087",
+              "st_2137746310379790641",
+              "st_2137749361106809247",
+              "st_2137751232252952999"
+            ],
+            "matched": 0,
+            "rotowire_first": 0,
+            "rotowire_first_rate": null,
+            "median_lead_seconds": null,
+            "mean_lead_seconds": null,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": null,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": null,
+            "rotowire_only": 0,
+            "underdog_only": 0,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 0,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 1,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 0,
+            "underdog_posts": 4,
+            "rotowire_links": 2
+          },
+          {
+            "start": "22:00",
+            "roles": {
+              "nfl": [
+                "Paul"
+              ],
+              "nfl_news": []
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [
+              "st_2137766579878154598",
+              "st_2137773539935604869",
+              "st_2137775437421978042",
+              "st_2137775726585679903_2137775111713276016"
+            ],
+            "matched": 1,
+            "rotowire_first": 0,
+            "rotowire_first_rate": 0.0,
+            "median_lead_seconds": -146,
+            "mean_lead_seconds": -146,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": 146,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": 146,
+            "rotowire_only": 1,
+            "underdog_only": 0,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 0,
+            "rotowire_duplicate": 1,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 2,
+            "underdog_posts": 2,
+            "rotowire_links": 1
+          },
+          {
+            "start": "23:00",
+            "roles": {
+              "nfl": [
+                "Paul"
+              ],
+              "nfl_news": []
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [
+              "st_2137779698063331814",
+              "st_2137780508704522397"
+            ],
+            "matched": 0,
+            "rotowire_first": 0,
+            "rotowire_first_rate": null,
+            "median_lead_seconds": null,
+            "mean_lead_seconds": null,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": null,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": null,
+            "rotowire_only": 0,
+            "underdog_only": 0,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 0,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 2,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 1,
+            "underdog_posts": 2,
+            "rotowire_links": 2
+          }
+        ],
+        "people": {
+          "nfl": [
+            {
+              "name": "Cullum",
+              "hours": 4.0,
+              "matched": 3,
+              "rotowire_first": 0,
+              "rotowire_first_rate": 0.0,
+              "median_lead_seconds": -76,
+              "mean_lead_seconds": -95.7,
+              "avg_lead_seconds": null,
+              "avg_trail_seconds": 95.7,
+              "median_win_lead_seconds": null,
+              "median_win_trail_seconds": 76,
+              "rotowire_only": 1,
+              "underdog_only": 1,
+              "roundup_only": 0,
+              "rotowire_update_only": 0,
+              "underdog_update_only": 1,
+              "rotowire_duplicate": 1,
+              "underdog_duplicate": 0,
+              "underdog_only_borderline": 0,
+              "rotowire_posts": 5,
+              "underdog_posts": 6,
+              "rotowire_links": 5
+            },
+            {
+              "name": "Eric C.",
+              "hours": 2.0,
+              "matched": 5,
+              "rotowire_first": 0,
+              "rotowire_first_rate": 0.0,
+              "median_lead_seconds": -150,
+              "mean_lead_seconds": -192,
+              "avg_lead_seconds": null,
+              "avg_trail_seconds": 192,
+              "median_win_lead_seconds": null,
+              "median_win_trail_seconds": 150,
+              "rotowire_only": 0,
+              "underdog_only": 2,
+              "roundup_only": 0,
+              "rotowire_update_only": 0,
+              "underdog_update_only": 1,
+              "rotowire_duplicate": 0,
+              "underdog_duplicate": 0,
+              "underdog_only_borderline": 0,
+              "rotowire_posts": 5,
+              "underdog_posts": 9,
+              "rotowire_links": 1
+            },
+            {
+              "name": "KOB",
+              "hours": 5.0,
+              "matched": 8,
+              "rotowire_first": 1,
+              "rotowire_first_rate": 0.125,
+              "median_lead_seconds": -106.5,
+              "mean_lead_seconds": -76.9,
+              "avg_lead_seconds": 412,
+              "avg_trail_seconds": 146.7,
+              "median_win_lead_seconds": 412,
+              "median_win_trail_seconds": 116,
+              "rotowire_only": 1,
+              "underdog_only": 3,
+              "roundup_only": 0,
+              "rotowire_update_only": 0,
+              "underdog_update_only": 1,
+              "rotowire_duplicate": 0,
+              "underdog_duplicate": 0,
+              "underdog_only_borderline": 0,
+              "rotowire_posts": 9,
+              "underdog_posts": 13,
+              "rotowire_links": 9
+            },
+            {
+              "name": "Mike D.",
+              "hours": 6.0,
+              "matched": 16,
+              "rotowire_first": 1,
+              "rotowire_first_rate": 0.0625,
+              "median_lead_seconds": -164.0,
+              "mean_lead_seconds": -158.9,
+              "avg_lead_seconds": 412,
+              "avg_trail_seconds": 196.9,
+              "median_win_lead_seconds": 412,
+              "median_win_trail_seconds": 178,
+              "rotowire_only": 1,
+              "underdog_only": 5,
+              "roundup_only": 0,
+              "rotowire_update_only": 0,
+              "underdog_update_only": 1,
+              "rotowire_duplicate": 1,
+              "underdog_duplicate": 0,
+              "underdog_only_borderline": 0,
+              "rotowire_posts": 18,
+              "underdog_posts": 22,
+              "rotowire_links": 16
+            },
+            {
+              "name": "Paul",
+              "hours": 8.0,
+              "matched": 8,
+              "rotowire_first": 0,
+              "rotowire_first_rate": 0.0,
+              "median_lead_seconds": -227.5,
+              "mean_lead_seconds": -227,
+              "avg_lead_seconds": null,
+              "avg_trail_seconds": 227,
+              "median_win_lead_seconds": null,
+              "median_win_trail_seconds": 227.5,
+              "rotowire_only": 2,
+              "underdog_only": 2,
+              "roundup_only": 0,
+              "rotowire_update_only": 0,
+              "underdog_update_only": 1,
+              "rotowire_duplicate": 1,
+              "underdog_duplicate": 3,
+              "underdog_only_borderline": 1,
+              "rotowire_posts": 11,
+              "underdog_posts": 18,
+              "rotowire_links": 14
+            }
+          ],
+          "nfl_news": [
+            {
+              "name": "Cullum",
+              "hours": 4.0,
+              "matched": 10,
+              "rotowire_first": 0,
+              "rotowire_first_rate": 0.0,
+              "median_lead_seconds": -201.0,
+              "mean_lead_seconds": -221.7,
+              "avg_lead_seconds": null,
+              "avg_trail_seconds": 221.7,
+              "median_win_lead_seconds": null,
+              "median_win_trail_seconds": 201.0,
+              "rotowire_only": 1,
+              "underdog_only": 3,
+              "roundup_only": 0,
+              "rotowire_update_only": 0,
+              "underdog_update_only": 2,
+              "rotowire_duplicate": 0,
+              "underdog_duplicate": 0,
+              "underdog_only_borderline": 1,
+              "rotowire_posts": 11,
+              "underdog_posts": 15,
+              "rotowire_links": 9
+            },
+            {
+              "name": "Mensio",
+              "hours": 4.0,
+              "matched": 1,
+              "rotowire_first": 0,
+              "rotowire_first_rate": 0.0,
+              "median_lead_seconds": -12,
+              "mean_lead_seconds": -12,
+              "avg_lead_seconds": null,
+              "avg_trail_seconds": 12,
+              "median_win_lead_seconds": null,
+              "median_win_trail_seconds": 12,
+              "rotowire_only": 0,
+              "underdog_only": 1,
+              "roundup_only": 0,
+              "rotowire_update_only": 0,
+              "underdog_update_only": 1,
+              "rotowire_duplicate": 0,
+              "underdog_duplicate": 1,
+              "underdog_only_borderline": 1,
+              "rotowire_posts": 1,
+              "underdog_posts": 8,
+              "rotowire_links": 4
+            },
+            {
+              "name": "Nick B.",
+              "hours": 4.0,
+              "matched": 1,
+              "rotowire_first": 0,
+              "rotowire_first_rate": 0.0,
+              "median_lead_seconds": -12,
+              "mean_lead_seconds": -12,
+              "avg_lead_seconds": null,
+              "avg_trail_seconds": 12,
+              "median_win_lead_seconds": null,
+              "median_win_trail_seconds": 12,
+              "rotowire_only": 0,
+              "underdog_only": 1,
+              "roundup_only": 0,
+              "rotowire_update_only": 0,
+              "underdog_update_only": 1,
+              "rotowire_duplicate": 0,
+              "underdog_duplicate": 1,
+              "underdog_only_borderline": 1,
+              "rotowire_posts": 1,
+              "underdog_posts": 8,
+              "rotowire_links": 4
+            },
+            {
+              "name": "Paul",
+              "hours": 2.0,
+              "matched": 6,
+              "rotowire_first": 1,
+              "rotowire_first_rate": 0.1667,
+              "median_lead_seconds": -106.5,
+              "mean_lead_seconds": -51.3,
+              "avg_lead_seconds": 412,
+              "avg_trail_seconds": 144,
+              "median_win_lead_seconds": 412,
+              "median_win_trail_seconds": 116,
+              "rotowire_only": 0,
+              "underdog_only": 3,
+              "roundup_only": 0,
+              "rotowire_update_only": 0,
+              "underdog_update_only": 0,
+              "rotowire_duplicate": 0,
+              "underdog_duplicate": 0,
+              "underdog_only_borderline": 0,
+              "rotowire_posts": 6,
+              "underdog_posts": 9,
+              "rotowire_links": 6
+            },
+            {
+              "name": "Zoe",
+              "hours": 4.0,
+              "matched": 3,
+              "rotowire_first": 0,
+              "rotowire_first_rate": 0.0,
+              "median_lead_seconds": -76,
+              "mean_lead_seconds": -95.7,
+              "avg_lead_seconds": null,
+              "avg_trail_seconds": 95.7,
+              "median_win_lead_seconds": null,
+              "median_win_trail_seconds": 76,
+              "rotowire_only": 1,
+              "underdog_only": 1,
+              "roundup_only": 0,
+              "rotowire_update_only": 0,
+              "underdog_update_only": 1,
+              "rotowire_duplicate": 1,
+              "underdog_duplicate": 0,
+              "underdog_only_borderline": 0,
+              "rotowire_posts": 5,
+              "underdog_posts": 6,
+              "rotowire_links": 5
+            }
+          ]
+        },
+        "total": {
+          "matched": 21,
+          "rotowire_first": 1,
+          "rotowire_first_rate": 0.0476,
+          "median_lead_seconds": -150,
+          "mean_lead_seconds": -151.9,
+          "avg_lead_seconds": 412,
+          "avg_trail_seconds": 180.1,
+          "median_win_lead_seconds": 412,
+          "median_win_trail_seconds": 164.0,
+          "rotowire_only": 3,
+          "underdog_only": 7,
+          "roundup_only": 0,
+          "rotowire_update_only": 0,
+          "underdog_update_only": 3,
+          "rotowire_duplicate": 2,
+          "underdog_duplicate": 3,
+          "underdog_only_borderline": 1,
+          "rotowire_posts": 26,
+          "underdog_posts": 40,
+          "rotowire_links": 26
+        }
+      },
+      {
+        "date": "2026-12-29",
+        "timezone": "America/Chicago",
+        "roles": {
+          "nfl": "NFL desk",
+          "nfl_news": "NFL News"
+        },
+        "slots": [
+          {
+            "start": "08:00",
+            "roles": {
+              "nfl": [
+                "KOB"
+              ],
+              "nfl_news": []
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
+            "story_ids": [],
+            "matched": 0,
+            "rotowire_first": 0,
+            "rotowire_first_rate": null,
+            "median_lead_seconds": null,
+            "mean_lead_seconds": null,
+            "avg_lead_seconds": null,
+            "avg_trail_seconds": null,
+            "median_win_lead_seconds": null,
+            "median_win_trail_seconds": null,
+            "rotowire_only": 0,
+            "underdog_only": 0,
+            "roundup_only": 0,
+            "rotowire_update_only": 0,
+            "underdog_update_only": 0,
+            "rotowire_duplicate": 0,
+            "underdog_duplicate": 0,
+            "underdog_only_borderline": 0,
+            "rotowire_posts": 0,
+            "underdog_posts": 0,
+            "rotowire_links": 0
+          },
+          {
+            "start": "09:00",
+            "roles": {
+              "nfl": [
+                "Adam"
+              ],
+              "nfl_news": []
+            },
+            "handoffs": {
+              "nfl": [],
+              "nfl_news": []
+            },
             "story_ids": [],
             "matched": 0,
             "rotowire_first": 0,
@@ -244511,12 +245575,9 @@
             "start": "10:00",
             "roles": {
               "nfl": [
-                "KOB",
-                "Mike D."
+                "Adam"
               ],
-              "nfl_news": [
-                "Paul"
-              ]
+              "nfl_news": []
             },
             "handoffs": {
               "nfl": [],
@@ -244548,12 +245609,9 @@
             "start": "11:00",
             "roles": {
               "nfl": [
-                "KOB",
-                "Mike D."
+                "Adam"
               ],
-              "nfl_news": [
-                "Paul"
-              ]
+              "nfl_news": []
             },
             "handoffs": {
               "nfl": [],
@@ -244585,11 +245643,10 @@
             "start": "12:00",
             "roles": {
               "nfl": [
-                "Mike D.",
-                "Paul"
+                "Adam"
               ],
               "nfl_news": [
-                "Cullum"
+                "Mensio"
               ]
             },
             "handoffs": {
@@ -244622,11 +245679,10 @@
             "start": "13:00",
             "roles": {
               "nfl": [
-                "Eric C.",
-                "Cullum"
+                "Adam"
               ],
               "nfl_news": [
-                "Zoe"
+                "Mensio"
               ]
             },
             "handoffs": {
@@ -244659,11 +245715,10 @@
             "start": "14:00",
             "roles": {
               "nfl": [
-                "Mike D.",
-                "Cullum"
+                "Adam"
               ],
               "nfl_news": [
-                "Zoe"
+                "Mensio"
               ]
             },
             "handoffs": {
@@ -244696,11 +245751,10 @@
             "start": "15:00",
             "roles": {
               "nfl": [
-                "KOB",
-                "Cullum"
+                "Adam"
               ],
               "nfl_news": [
-                "Zoe"
+                "Mensio"
               ]
             },
             "handoffs": {
@@ -244733,10 +245787,10 @@
             "start": "16:00",
             "roles": {
               "nfl": [
-                "Mike D.",
-                "Cullum"
+                "Adam"
               ],
               "nfl_news": [
+                "Mensio",
                 "Zoe"
               ]
             },
@@ -244770,11 +245824,10 @@
             "start": "17:00",
             "roles": {
               "nfl": [
-                "Eric C.",
-                "Mike D."
+                "KOB"
               ],
               "nfl_news": [
-                "Cullum"
+                "Mensio"
               ]
             },
             "handoffs": {
@@ -244811,8 +245864,7 @@
               ],
               "nfl_news": [
                 "Mensio",
-                "Nick B.",
-                "Cullum"
+                "Nick B."
               ]
             },
             "handoffs": {
@@ -244849,8 +245901,7 @@
               ],
               "nfl_news": [
                 "Mensio",
-                "Nick B.",
-                "Cullum"
+                "Nick B."
               ]
             },
             "handoffs": {
@@ -244887,7 +245938,8 @@
               ],
               "nfl_news": [
                 "Mensio",
-                "Nick B."
+                "Nick B.",
+                "Steven"
               ]
             },
             "handoffs": {
@@ -245025,32 +246077,8 @@
         "people": {
           "nfl": [
             {
-              "name": "Cullum",
-              "hours": 4.0,
-              "matched": 0,
-              "rotowire_first": 0,
-              "rotowire_first_rate": null,
-              "median_lead_seconds": null,
-              "mean_lead_seconds": null,
-              "avg_lead_seconds": null,
-              "avg_trail_seconds": null,
-              "median_win_lead_seconds": null,
-              "median_win_trail_seconds": null,
-              "rotowire_only": 0,
-              "underdog_only": 0,
-              "roundup_only": 0,
-              "rotowire_update_only": 0,
-              "underdog_update_only": 0,
-              "rotowire_duplicate": 0,
-              "underdog_duplicate": 0,
-              "underdog_only_borderline": 0,
-              "rotowire_posts": 0,
-              "underdog_posts": 0,
-              "rotowire_links": 0
-            },
-            {
-              "name": "Eric C.",
-              "hours": 2.0,
+              "name": "Adam",
+              "hours": 8.0,
               "matched": 0,
               "rotowire_first": 0,
               "rotowire_first_rate": null,
@@ -245074,31 +246102,7 @@
             },
             {
               "name": "KOB",
-              "hours": 5.0,
-              "matched": 0,
-              "rotowire_first": 0,
-              "rotowire_first_rate": null,
-              "median_lead_seconds": null,
-              "mean_lead_seconds": null,
-              "avg_lead_seconds": null,
-              "avg_trail_seconds": null,
-              "median_win_lead_seconds": null,
-              "median_win_trail_seconds": null,
-              "rotowire_only": 0,
-              "underdog_only": 0,
-              "roundup_only": 0,
-              "rotowire_update_only": 0,
-              "underdog_update_only": 0,
-              "rotowire_duplicate": 0,
-              "underdog_duplicate": 0,
-              "underdog_only_borderline": 0,
-              "rotowire_posts": 0,
-              "underdog_posts": 0,
-              "rotowire_links": 0
-            },
-            {
-              "name": "Mike D.",
-              "hours": 6.0,
+              "hours": 2.0,
               "matched": 0,
               "rotowire_first": 0,
               "rotowire_first_rate": null,
@@ -245122,7 +246126,7 @@
             },
             {
               "name": "Paul",
-              "hours": 8.0,
+              "hours": 6.0,
               "matched": 0,
               "rotowire_first": 0,
               "rotowire_first_rate": null,
@@ -245147,32 +246151,8 @@
           ],
           "nfl_news": [
             {
-              "name": "Cullum",
-              "hours": 4.0,
-              "matched": 0,
-              "rotowire_first": 0,
-              "rotowire_first_rate": null,
-              "median_lead_seconds": null,
-              "mean_lead_seconds": null,
-              "avg_lead_seconds": null,
-              "avg_trail_seconds": null,
-              "median_win_lead_seconds": null,
-              "median_win_trail_seconds": null,
-              "rotowire_only": 0,
-              "underdog_only": 0,
-              "roundup_only": 0,
-              "rotowire_update_only": 0,
-              "underdog_update_only": 0,
-              "rotowire_duplicate": 0,
-              "underdog_duplicate": 0,
-              "underdog_only_borderline": 0,
-              "rotowire_posts": 0,
-              "underdog_posts": 0,
-              "rotowire_links": 0
-            },
-            {
               "name": "Mensio",
-              "hours": 4.0,
+              "hours": 10.0,
               "matched": 0,
               "rotowire_first": 0,
               "rotowire_first_rate": null,
@@ -245219,8 +246199,8 @@
               "rotowire_links": 0
             },
             {
-              "name": "Paul",
-              "hours": 2.0,
+              "name": "Steven",
+              "hours": 1.0,
               "matched": 0,
               "rotowire_first": 0,
               "rotowire_first_rate": null,
@@ -245244,7 +246224,7 @@
             },
             {
               "name": "Zoe",
-              "hours": 4.0,
+              "hours": 1.0,
               "matched": 0,
               "rotowire_first": 0,
               "rotowire_first_rate": null,
@@ -245297,7 +246277,7 @@
         "nfl": [
           {
             "name": "Adam",
-            "hours": 534.0,
+            "hours": 542.0,
             "matched": 906,
             "rotowire_first": 117,
             "rotowire_first_rate": 0.1291,
@@ -245346,26 +246326,26 @@
           {
             "name": "Cullum",
             "hours": 394.0,
-            "matched": 159,
+            "matched": 162,
             "rotowire_first": 29,
-            "rotowire_first_rate": 0.1824,
-            "median_lead_seconds": -62,
-            "mean_lead_seconds": -122.6,
+            "rotowire_first_rate": 0.179,
+            "median_lead_seconds": -63.0,
+            "mean_lead_seconds": -122.1,
             "avg_lead_seconds": 145.9,
-            "avg_trail_seconds": 182.5,
+            "avg_trail_seconds": 180.5,
             "median_win_lead_seconds": 35,
-            "median_win_trail_seconds": 96.5,
-            "rotowire_only": 76,
-            "underdog_only": 85,
+            "median_win_trail_seconds": 96,
+            "rotowire_only": 77,
+            "underdog_only": 86,
             "roundup_only": 18,
             "rotowire_update_only": 15,
-            "underdog_update_only": 10,
-            "rotowire_duplicate": 11,
+            "underdog_update_only": 11,
+            "rotowire_duplicate": 12,
             "underdog_duplicate": 23,
             "underdog_only_borderline": 16,
-            "rotowire_posts": 261,
-            "underdog_posts": 311,
-            "rotowire_links": 168
+            "rotowire_posts": 266,
+            "underdog_posts": 317,
+            "rotowire_links": 173
           },
           {
             "name": "Dan M.",
@@ -245394,26 +246374,26 @@
           {
             "name": "Eric C.",
             "hours": 848.0,
-            "matched": 1300,
+            "matched": 1305,
             "rotowire_first": 128,
-            "rotowire_first_rate": 0.0985,
-            "median_lead_seconds": -83.0,
-            "mean_lead_seconds": -143.7,
+            "rotowire_first_rate": 0.0981,
+            "median_lead_seconds": -83,
+            "mean_lead_seconds": -143.9,
             "avg_lead_seconds": 150.0,
             "avg_trail_seconds": 175.8,
             "median_win_lead_seconds": 35.0,
-            "median_win_trail_seconds": 96.0,
+            "median_win_trail_seconds": 96,
             "rotowire_only": 625,
-            "underdog_only": 606,
+            "underdog_only": 608,
             "roundup_only": 61,
             "rotowire_update_only": 71,
-            "underdog_update_only": 87,
+            "underdog_update_only": 88,
             "rotowire_duplicate": 216,
             "underdog_duplicate": 322,
             "underdog_only_borderline": 68,
-            "rotowire_posts": 2215,
-            "underdog_posts": 2326,
-            "rotowire_links": 1922
+            "rotowire_posts": 2220,
+            "underdog_posts": 2335,
+            "rotowire_links": 1923
           },
           {
             "name": "Ilango",
@@ -245513,27 +246493,27 @@
           },
           {
             "name": "KOB",
-            "hours": 389.0,
-            "matched": 563,
-            "rotowire_first": 64,
-            "rotowire_first_rate": 0.1137,
+            "hours": 391.0,
+            "matched": 571,
+            "rotowire_first": 65,
+            "rotowire_first_rate": 0.1138,
             "median_lead_seconds": -93,
-            "mean_lead_seconds": -146.2,
-            "avg_lead_seconds": 122.1,
-            "avg_trail_seconds": 180.7,
-            "median_win_lead_seconds": 29.5,
-            "median_win_trail_seconds": 105,
-            "rotowire_only": 247,
-            "underdog_only": 251,
+            "mean_lead_seconds": -145.3,
+            "avg_lead_seconds": 126.5,
+            "avg_trail_seconds": 180.2,
+            "median_win_lead_seconds": 30,
+            "median_win_trail_seconds": 105.5,
+            "rotowire_only": 248,
+            "underdog_only": 254,
             "roundup_only": 58,
             "rotowire_update_only": 34,
-            "underdog_update_only": 22,
+            "underdog_update_only": 23,
             "rotowire_duplicate": 88,
             "underdog_duplicate": 105,
             "underdog_only_borderline": 35,
-            "rotowire_posts": 936,
-            "underdog_posts": 980,
-            "rotowire_links": 749
+            "rotowire_posts": 945,
+            "underdog_posts": 993,
+            "rotowire_links": 758
           },
           {
             "name": "Mario",
@@ -245586,26 +246566,26 @@
           {
             "name": "Mike D.",
             "hours": 665.0,
-            "matched": 802,
-            "rotowire_first": 119,
-            "rotowire_first_rate": 0.1484,
-            "median_lead_seconds": -50.0,
-            "mean_lead_seconds": -117.2,
-            "avg_lead_seconds": 131.3,
-            "avg_trail_seconds": 160.5,
-            "median_win_lead_seconds": 37,
-            "median_win_trail_seconds": 67,
-            "rotowire_only": 555,
-            "underdog_only": 417,
+            "matched": 818,
+            "rotowire_first": 120,
+            "rotowire_first_rate": 0.1467,
+            "median_lead_seconds": -51.5,
+            "mean_lead_seconds": -118.0,
+            "avg_lead_seconds": 133.6,
+            "avg_trail_seconds": 161.3,
+            "median_win_lead_seconds": 37.5,
+            "median_win_trail_seconds": 68.0,
+            "rotowire_only": 556,
+            "underdog_only": 422,
             "roundup_only": 22,
             "rotowire_update_only": 90,
-            "underdog_update_only": 36,
-            "rotowire_duplicate": 147,
+            "underdog_update_only": 37,
+            "rotowire_duplicate": 148,
             "underdog_duplicate": 213,
             "underdog_only_borderline": 51,
-            "rotowire_posts": 1585,
-            "underdog_posts": 1495,
-            "rotowire_links": 1183
+            "rotowire_posts": 1603,
+            "underdog_posts": 1517,
+            "rotowire_links": 1199
           },
           {
             "name": "Nick B.",
@@ -245633,27 +246613,27 @@
           },
           {
             "name": "Paul",
-            "hours": 640.0,
-            "matched": 71,
+            "hours": 646.0,
+            "matched": 79,
             "rotowire_first": 3,
-            "rotowire_first_rate": 0.0423,
-            "median_lead_seconds": -117,
-            "mean_lead_seconds": -214.9,
+            "rotowire_first_rate": 0.038,
+            "median_lead_seconds": -126,
+            "mean_lead_seconds": -216.1,
             "avg_lead_seconds": 24.7,
-            "avg_trail_seconds": 225.4,
+            "avg_trail_seconds": 225.6,
             "median_win_lead_seconds": 28,
-            "median_win_trail_seconds": 125.0,
-            "rotowire_only": 34,
-            "underdog_only": 53,
+            "median_win_trail_seconds": 137.5,
+            "rotowire_only": 36,
+            "underdog_only": 55,
             "roundup_only": 74,
             "rotowire_update_only": 3,
-            "underdog_update_only": 11,
-            "rotowire_duplicate": 13,
-            "underdog_duplicate": 34,
-            "underdog_only_borderline": 20,
-            "rotowire_posts": 132,
-            "underdog_posts": 204,
-            "rotowire_links": 99
+            "underdog_update_only": 12,
+            "rotowire_duplicate": 14,
+            "underdog_duplicate": 37,
+            "underdog_only_borderline": 21,
+            "rotowire_posts": 143,
+            "underdog_posts": 222,
+            "rotowire_links": 113
           },
           {
             "name": "Ryan W.",
@@ -245708,26 +246688,26 @@
           {
             "name": "Cullum",
             "hours": 398.5,
-            "matched": 265,
+            "matched": 275,
             "rotowire_first": 33,
-            "rotowire_first_rate": 0.1245,
-            "median_lead_seconds": -95,
-            "mean_lead_seconds": -153.5,
+            "rotowire_first_rate": 0.12,
+            "median_lead_seconds": -99,
+            "mean_lead_seconds": -156.0,
             "avg_lead_seconds": 190.7,
-            "avg_trail_seconds": 203.3,
+            "avg_trail_seconds": 204.1,
             "median_win_lead_seconds": 29,
-            "median_win_trail_seconds": 113,
-            "rotowire_only": 86,
-            "underdog_only": 122,
+            "median_win_trail_seconds": 117,
+            "rotowire_only": 87,
+            "underdog_only": 125,
             "roundup_only": 126,
             "rotowire_update_only": 9,
-            "underdog_update_only": 34,
+            "underdog_update_only": 36,
             "rotowire_duplicate": 47,
             "underdog_duplicate": 93,
-            "underdog_only_borderline": 34,
-            "rotowire_posts": 423,
-            "underdog_posts": 545,
-            "rotowire_links": 393
+            "underdog_only_borderline": 35,
+            "rotowire_posts": 434,
+            "underdog_posts": 560,
+            "rotowire_links": 402
           },
           {
             "name": "Cullum {1:30)",
@@ -245875,51 +246855,51 @@
           },
           {
             "name": "Mensio",
-            "hours": 208.0,
-            "matched": 179,
+            "hours": 218.0,
+            "matched": 180,
             "rotowire_first": 19,
-            "rotowire_first_rate": 0.1061,
-            "median_lead_seconds": -70,
-            "mean_lead_seconds": -132.8,
+            "rotowire_first_rate": 0.1056,
+            "median_lead_seconds": -69.5,
+            "mean_lead_seconds": -132.1,
             "avg_lead_seconds": 232.1,
-            "avg_trail_seconds": 176.1,
+            "avg_trail_seconds": 175.1,
             "median_win_lead_seconds": 43,
-            "median_win_trail_seconds": 83.5,
+            "median_win_trail_seconds": 82,
             "rotowire_only": 96,
-            "underdog_only": 113,
+            "underdog_only": 114,
             "roundup_only": 51,
             "rotowire_update_only": 8,
-            "underdog_update_only": 19,
+            "underdog_update_only": 20,
             "rotowire_duplicate": 37,
-            "underdog_duplicate": 65,
-            "underdog_only_borderline": 26,
-            "rotowire_posts": 324,
-            "underdog_posts": 383,
-            "rotowire_links": 304
+            "underdog_duplicate": 66,
+            "underdog_only_borderline": 27,
+            "rotowire_posts": 325,
+            "underdog_posts": 391,
+            "rotowire_links": 308
           },
           {
             "name": "Nick B.",
-            "hours": 253.0,
-            "matched": 129,
+            "hours": 257.0,
+            "matched": 130,
             "rotowire_first": 10,
-            "rotowire_first_rate": 0.0775,
-            "median_lead_seconds": -130,
-            "mean_lead_seconds": -232.4,
+            "rotowire_first_rate": 0.0769,
+            "median_lead_seconds": -128.0,
+            "mean_lead_seconds": -230.7,
             "avg_lead_seconds": 42.5,
-            "avg_trail_seconds": 255.5,
+            "avg_trail_seconds": 253.5,
             "median_win_lead_seconds": 29.5,
-            "median_win_trail_seconds": 143,
+            "median_win_trail_seconds": 140.5,
             "rotowire_only": 41,
-            "underdog_only": 98,
+            "underdog_only": 99,
             "roundup_only": 100,
             "rotowire_update_only": 7,
-            "underdog_update_only": 25,
+            "underdog_update_only": 26,
             "rotowire_duplicate": 16,
-            "underdog_duplicate": 71,
-            "underdog_only_borderline": 36,
-            "rotowire_posts": 208,
-            "underdog_posts": 370,
-            "rotowire_links": 190
+            "underdog_duplicate": 72,
+            "underdog_only_borderline": 37,
+            "rotowire_posts": 209,
+            "underdog_posts": 378,
+            "rotowire_links": 194
           },
           {
             "name": "Nick R.",
@@ -245948,26 +246928,26 @@
           {
             "name": "Paul",
             "hours": 125.75,
-            "matched": 79,
-            "rotowire_first": 7,
-            "rotowire_first_rate": 0.0886,
+            "matched": 85,
+            "rotowire_first": 8,
+            "rotowire_first_rate": 0.0941,
             "median_lead_seconds": -110,
-            "mean_lead_seconds": -149.8,
-            "avg_lead_seconds": 204.7,
-            "avg_trail_seconds": 184.2,
-            "median_win_lead_seconds": 20,
-            "median_win_trail_seconds": 114.5,
+            "mean_lead_seconds": -142.8,
+            "avg_lead_seconds": 230.6,
+            "avg_trail_seconds": 181.6,
+            "median_win_lead_seconds": 34.5,
+            "median_win_trail_seconds": 116,
             "rotowire_only": 30,
-            "underdog_only": 40,
+            "underdog_only": 43,
             "roundup_only": 33,
             "rotowire_update_only": 3,
             "underdog_update_only": 14,
             "rotowire_duplicate": 10,
             "underdog_duplicate": 39,
             "underdog_only_borderline": 23,
-            "rotowire_posts": 129,
-            "underdog_posts": 194,
-            "rotowire_links": 101
+            "rotowire_posts": 135,
+            "underdog_posts": 203,
+            "rotowire_links": 107
           },
           {
             "name": "Sasha",
@@ -245995,7 +246975,7 @@
           },
           {
             "name": "Steven",
-            "hours": 112.5,
+            "hours": 113.5,
             "matched": 47,
             "rotowire_first": 3,
             "rotowire_first_rate": 0.0638,
@@ -246019,27 +246999,27 @@
           },
           {
             "name": "Zoe",
-            "hours": 92.75,
-            "matched": 211,
+            "hours": 93.75,
+            "matched": 214,
             "rotowire_first": 22,
-            "rotowire_first_rate": 0.1043,
-            "median_lead_seconds": -52,
-            "mean_lead_seconds": -110.0,
+            "rotowire_first_rate": 0.1028,
+            "median_lead_seconds": -52.0,
+            "mean_lead_seconds": -109.8,
             "avg_lead_seconds": 67.3,
-            "avg_trail_seconds": 131.4,
+            "avg_trail_seconds": 130.8,
             "median_win_lead_seconds": 19.5,
-            "median_win_trail_seconds": 58.0,
-            "rotowire_only": 102,
-            "underdog_only": 95,
+            "median_win_trail_seconds": 58,
+            "rotowire_only": 103,
+            "underdog_only": 96,
             "roundup_only": 19,
             "rotowire_update_only": 18,
-            "underdog_update_only": 17,
-            "rotowire_duplicate": 48,
+            "underdog_update_only": 18,
+            "rotowire_duplicate": 49,
             "underdog_duplicate": 68,
             "underdog_only_borderline": 8,
-            "rotowire_posts": 383,
-            "underdog_posts": 370,
-            "rotowire_links": 347
+            "rotowire_posts": 388,
+            "underdog_posts": 376,
+            "rotowire_links": 352
           }
         ],
         "tweets": [
@@ -246674,23 +247654,23 @@
         ]
       },
       "total": {
-        "matched": 2808,
-        "rotowire_first": 326,
-        "rotowire_first_rate": 0.1161,
-        "median_lead_seconds": -80.0,
+        "matched": 2829,
+        "rotowire_first": 327,
+        "rotowire_first_rate": 0.1156,
+        "median_lead_seconds": -80,
         "mean_lead_seconds": -143.9,
-        "avg_lead_seconds": 167.0,
+        "avg_lead_seconds": 167.7,
         "avg_trail_seconds": 184.9,
-        "median_win_lead_seconds": 41.0,
-        "median_win_trail_seconds": 98,
-        "rotowire_only": 1399,
-        "underdog_only": 1502,
+        "median_win_lead_seconds": 41,
+        "median_win_trail_seconds": 99,
+        "rotowire_only": 1402,
+        "underdog_only": 1509,
         "roundup_only": 376,
         "rotowire_update_only": 207,
-        "underdog_update_only": 196,
-        "rotowire_duplicate": 407,
-        "underdog_duplicate": 649,
-        "underdog_only_borderline": 335
+        "underdog_update_only": 199,
+        "rotowire_duplicate": 409,
+        "underdog_duplicate": 652,
+        "underdog_only_borderline": 336
       }
     }
   }
